@@ -30,6 +30,27 @@ def index():
     return render_template("settings/index.html",company=company,address_text=formatted_address(company),settings_unlocked=settings_unlocked())
 
 
+@bp.post("/language")
+@login_required
+def set_language():
+    lang = request.form.get("language", "English").strip()
+    if lang not in ("English", "Bengali"):
+        lang = "English"
+    session["app_language"] = lang
+    company = Company.query.filter_by(is_active=True).first()
+    if company:
+        with db.session.no_autoflush:
+            financial = company.financial or CompanyFinancialSettings(company=company)
+            financial.language = lang
+            db.session.add(financial)
+            db.session.commit()
+    if lang == "Bengali":
+        flash("ভাষা বাংলায় পরিবর্তন করা হয়েছে।", "success")
+    else:
+        flash("Language updated to English.", "success")
+    return redirect(url_for("settings.index"))
+
+
 @bp.route("/unlock", methods=["GET", "POST"])
 @login_required
 def unlock():
@@ -67,8 +88,14 @@ def edit():
             address.country_code=request.form.get("country_code","IN")
             financial=company.financial or CompanyFinancialSettings(company=company)
             _,currency,symbol=COUNTRIES.get(address.country_code,COUNTRIES["IN"]); financial.currency_code=currency; financial.currency_symbol=symbol
-            for field in ("timezone","date_format","time_format","language","default_payment_method"):
+            for field in ("timezone","date_format","time_format","default_payment_method"):
                 setattr(financial,field,request.form.get(field,"").strip() or None)
+            chosen_lang = request.form.get("language", "").strip()
+            if chosen_lang in ("English", "Bengali"):
+                financial.language = chosen_lang
+                session["app_language"] = chosen_lang
+            elif not financial.language:
+                financial.language = "English"
             financial.invoice_due_days=max(0,int(request.form.get("invoice_due_days",15) or 15)); financial.financial_year_start_month=int(request.form.get("financial_year_start_month",4)); financial.financial_year_start_day=1
             tax=company.tax or CompanyTaxSettings(company=company); tax.country_code=address.country_code; tax.is_tax_registered=bool(request.form.get("is_tax_registered")); tax.gst_registration_type=request.form.get("gst_registration_type") or None; tax.tax_registration_number=request.form.get("tax_registration_number","").upper() or None; tax.pan=request.form.get("pan","").upper() or None
             if address.country_code=="IN" and tax.tax_registration_number and not re.fullmatch(r"\d{2}[A-Z]{5}\d{4}[A-Z]\d[Z][A-Z\d]",tax.tax_registration_number): flash("GSTIN must have a valid 15-character structure.","error"); return render_template("settings/edit.html",company=company,countries=COUNTRIES)

@@ -1,13 +1,15 @@
 import calendar
+import os
 from datetime import date, timedelta
 from decimal import Decimal
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import login_required
 from flask_login import current_user
+from werkzeug.utils import secure_filename
 from app.extensions import db
 from app.models import Attendance, Expense, ExpenseCategory, Labour, LabourPayment, Project
 from sqlalchemy import or_
-from app.labour.services import create_labour, employee_id_preview, update_labour
+from app.labour.services import create_labour, delete_labour, employee_id_preview, update_labour
 from app.attendance.services import WORK_TIMES
 
 bp = Blueprint("labour", __name__, url_prefix="/labour")
@@ -25,12 +27,29 @@ def index():
     labours = query.order_by(Labour.employee_id.asc()).all()
     return render_template("labour/index.html", labours=labours, search=search)
 
+def _save_labour_photo(labour, upload):
+    if not upload or not upload.filename:
+        return
+    if upload.mimetype not in ("image/png", "image/jpeg", "image/webp"):
+        raise ValueError("Labour image must be PNG, JPG, or WebP.")
+    filename = f"labour_{labour.employee_id}_{secure_filename(upload.filename)}"
+    path = os.path.join(bp.root_path, "..", "static", "uploads")
+    os.makedirs(path, exist_ok=True)
+    upload.save(os.path.join(path, filename))
+    labour.photo_path = "uploads/" + filename
+    db.session.commit()
+
+
 @bp.route("/new", methods=["GET", "POST"])
 @login_required
 def new():
     if request.method == "POST":
         try:
+            upload = request.files.get("photo")
+            if upload and upload.filename and upload.mimetype not in ("image/png", "image/jpeg", "image/webp"):
+                raise ValueError("Labour image must be PNG, JPG, or WebP.")
             labour = create_labour(request.form)
+            _save_labour_photo(labour, upload)
             flash("Labour registered successfully!", "success")
             return redirect(url_for("labour.detail", employee_id=labour.employee_id))
         except ValueError as exc:
@@ -268,9 +287,40 @@ def edit(employee_id):
     if not labour: abort(404)
     if request.method == "POST":
         try:
+            upload = request.files.get("photo")
+            if upload and upload.filename and upload.mimetype not in ("image/png", "image/jpeg", "image/webp"):
+                raise ValueError("Labour image must be PNG, JPG, or WebP.")
             update_labour(labour, request.form)
+            _save_labour_photo(labour, upload)
             flash("Labour details updated.", "success")
             return redirect(url_for("labour.detail", employee_id=labour.employee_id))
         except ValueError as exc:
             flash(str(exc), "error")
     return render_template("labour/form.html", labour=labour, employee_id=labour.employee_id)
+
+
+@bp.post("/<string:employee_id>/photo")
+@login_required
+def upload_photo(employee_id):
+    labour = Labour.query.filter_by(employee_id=employee_id.upper()).first()
+    if not labour: abort(404)
+    try:
+        upload = request.files.get("photo")
+        if not upload or not upload.filename:
+            raise ValueError("Choose an image file to upload.")
+        _save_labour_photo(labour, upload)
+        flash("Labour photo updated successfully!", "success")
+    except ValueError as exc:
+        flash(str(exc), "error")
+    return redirect(url_for("labour.detail", employee_id=labour.employee_id))
+
+
+@bp.post("/<string:employee_id>/delete")
+@login_required
+def delete(employee_id):
+    labour = Labour.query.filter_by(employee_id=employee_id.upper()).first()
+    if not labour: abort(404)
+    name, emp_id = labour.name, labour.employee_id
+    delete_labour(labour)
+    flash(f"Labour {name} ({emp_id}) deleted successfully.", "success")
+    return redirect(url_for("labour.index"))

@@ -16,7 +16,45 @@
   <div class="glass"><span>Country</span><strong>{{ company.address.country_code if company and company.address else 'IN' }}</strong></div>
   <div class="glass"><span>Currency</span><strong>{{ company.financial.currency_code if company and company.financial else 'INR' }} ({{ company.financial.currency_symbol if company and company.financial else '₹' }})</strong></div>
   <div class="glass"><span>Timezone</span><strong>{{ company.financial.timezone if company and company.financial else 'Asia/Kolkata' }}</strong></div>
-  <div class="glass"><span>Financial year</span><strong>Apr – Mar</strong></div>
+  <div class="glass"><span>Language</span><strong>{{ 'বাংলা (Bengali)' if app_language == 'Bengali' else 'English' }}</strong></div>
+</section>
+<style>
+  .language-setting-card {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    gap:14px; padding:16px 20px; margin:0 auto 14px; border-radius:20px;
+    max-width:1180px;
+  }
+  .language-setting-info { display:flex; align-items:center; gap:13px; }
+  .language-setting-info > i, .language-setting-info > svg {
+    width:40px; height:40px; padding:9px; border-radius:12px;
+    background:rgba(245,158,11,.15); color:#d97706; flex-shrink:0;
+  }
+  .theme-dark .language-setting-info > i, .theme-dark .language-setting-info > svg {
+    color:#fbbf24;
+  }
+  .language-setting-info strong { display:block; font-size:14px; }
+  .language-setting-info span { display:block; margin-top:2px; color:var(--muted); font-size:12px; }
+  .language-setting-form { display:flex; align-items:center; gap:10px; margin:0; }
+  .language-setting-form select {
+    min-width:190px; min-height:42px; padding:8px 14px; border-radius:12px;
+    font-weight:700; font-size:13px; cursor:pointer;
+  }
+</style>
+<section class="language-setting-card glass">
+  <div class="language-setting-info">
+    <i data-lucide="languages"></i>
+    <div>
+      <strong>Language Setting</strong>
+      <span>Choose application display language (Default: English)</span>
+    </div>
+  </div>
+  <form method="post" action="{{ url_for('settings.set_language') }}" class="language-setting-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="language" aria-label="Application language" onchange="this.form.requestSubmit()" data-no-i18n="true">
+      <option value="English" {% if app_language != 'Bengali' %}selected{% endif %}>English (Default)</option>
+      <option value="Bengali" {% if app_language == 'Bengali' %}selected{% endif %}>বাংলা (Bengali)</option>
+    </select>
+  </form>
 </section>
 <section class="settings-list glass">
   {% for icon,title,detail in [('building-2','Company Information','Business identity and registration'),('map-pin','Address & Contact','Address, phone and email'),('indian-rupee','Country & Currency','Currency, timezone and regional formats'),('receipt-text','Tax & GST Configuration','GSTIN, PAN and tax preferences'),('landmark','Bank Accounts','Payment and bank details'),('file-text','Quotation & Invoices','Document numbering and templates'),('palette','Branding','Logo, document colors and footer')] %}

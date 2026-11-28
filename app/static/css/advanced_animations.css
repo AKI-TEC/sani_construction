@@ -24,6 +24,19 @@
   --bg: #09111e;
 }
 
+html[data-app-lang="Bengali"] body,
+html[data-app-lang="Bengali"] input,
+html[data-app-lang="Bengali"] select,
+html[data-app-lang="Bengali"] textarea,
+html[data-app-lang="Bengali"] button {
+  font-family: 'Noto Sans Bengali', 'DM Sans', sans-serif !important;
+}
+html[data-app-lang="Bengali"] h1,
+html[data-app-lang="Bengali"] h2,
+html[data-app-lang="Bengali"] strong {
+  font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif !important;
+}
+
 body {
   background: radial-gradient(circle at 4% 0, #dbeafe 0, transparent 35rem),
               radial-gradient(circle at 96% 20%, #fef3c7 0, transparent 28rem),
@@ -184,6 +197,35 @@ body {
 .back:active,
 .header-icon:active {
   transform: scale(0.95);
+}
+
+/* Strictly center SVG icons inside all KPI and card icon badges */
+.accounting-kpi-icon,
+.accounting-hero-icon,
+.receivable-icon,
+.sales-stat-icon,
+.sales-card-icon,
+.sales-document-icon,
+.transaction-icon,
+.cal-kpi-icon,
+.payment-dialog-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 0 !important;
+}
+.accounting-kpi-icon svg,
+.accounting-hero-icon svg,
+.receivable-icon svg,
+.sales-stat-icon svg,
+.sales-card-icon svg,
+.sales-document-icon svg,
+.transaction-icon svg,
+.cal-kpi-icon svg,
+.payment-dialog-icon svg {
+  display: block !important;
+  margin: 0 !important;
+  flex-shrink: 0;
 }
 
 /* 3. Hero Cards & Summary Banners with Shimmer Sweep */

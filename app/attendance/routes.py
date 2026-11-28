@@ -13,10 +13,37 @@ bp = Blueprint("attendance", __name__, url_prefix="/attendance")
 def index():
     month = request.args.get("month", date.today().strftime("%Y-%m"))
     try: year, mon = map(int, month.split("-")); first = date(year, mon, 1)
-    except ValueError: first = date.today().replace(day=1)
-    recorded = {x[0] for x in Attendance.query.with_entities(Attendance.attendance_date).filter(Attendance.attendance_date.between(first, date(year, mon, calendar.monthrange(year, mon)[1]))).distinct()}
-    previous = (first - timedelta(days=1)).strftime("%Y-%m"); following = (first.replace(day=28) + timedelta(days=4)).replace(day=1).strftime("%Y-%m")
-    return render_template("attendance/calendar.html", year=year, month=mon, month_name=calendar.month_name[mon], weeks=calendar.monthcalendar(year, mon), recorded=recorded, previous=previous, following=following, today=date.today(), date=date)
+    except ValueError:
+        first = date.today().replace(day=1)
+        year, mon = first.year, first.month
+    days_in_month = calendar.monthrange(year, mon)[1]
+    last_day = date(year, mon, days_in_month)
+    month_rows = Attendance.query.filter(Attendance.attendance_date.between(first, last_day)).all()
+    recorded = {row.attendance_date for row in month_rows}
+    day_counts = {}
+    for row in month_rows:
+        day_counts[row.attendance_date] = day_counts.get(row.attendance_date, 0) + 1
+    month_overtime = sum((float(row.overtime_hours or 0) for row in month_rows), 0.0)
+    active_team_count = Labour.query.filter(Labour.employee_id.isnot(None), Labour.is_active == True).count()
+    previous = (first - timedelta(days=1)).strftime("%Y-%m")
+    following = (first.replace(day=28) + timedelta(days=4)).replace(day=1).strftime("%Y-%m")
+    return render_template(
+        "attendance/calendar.html",
+        year=year,
+        month=mon,
+        month_name=calendar.month_name[mon],
+        weeks=calendar.monthcalendar(year, mon),
+        recorded=recorded,
+        day_counts=day_counts,
+        month_entries=len(month_rows),
+        month_overtime=month_overtime,
+        active_team_count=active_team_count,
+        days_in_month=days_in_month,
+        previous=previous,
+        following=following,
+        today=date.today(),
+        date=date,
+    )
 
 @bp.get("/projects")
 @login_required

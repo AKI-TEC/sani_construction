@@ -62,7 +62,98 @@
     content:''; width:6px; height:6px; border-radius:50%; background:#f59e0b;
     box-shadow:0 0 8px #f59e0b; animation:pulseDot 2.2s ease-in-out infinite;
   }
-  .company-home-brand strong { display:block; margin-top:4px; font:800 18px 'Plus Jakarta Sans'; letter-spacing:.01em; }
+
+  @keyframes saniTextShine {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes saniUnderlinePulse {
+    0%, 100% { transform: scaleX(0.35); opacity: 0.65; transform-origin: left center; }
+    50%      { transform: scaleX(1); opacity: 1; transform-origin: left center; }
+  }
+  @keyframes saniLetterWave {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-2.5px); }
+  }
+
+  .company-home-brand strong.sani-animated-title {
+    position: relative;
+    display: inline-block;
+    margin-top: 4px;
+    padding-bottom: 4px;
+    font: 800 22px 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.03em;
+    background: linear-gradient(
+      90deg,
+      #0b3b6e 0%,
+      #0284c7 22%,
+      #f59e0b 48%,
+      #d97706 62%,
+      #0b3b6e 100%
+    );
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: saniTextShine 4.5s ease-in-out infinite;
+    filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.22));
+  }
+  .theme-dark .company-home-brand strong.sani-animated-title {
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #38bdf8 24%,
+      #fbbf24 50%,
+      #fde68a 68%,
+      #ffffff 100%
+    );
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 14px rgba(251, 191, 36, 0.32));
+  }
+  .company-home-brand strong.sani-animated-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #f59e0b, #38bdf8, transparent);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.65);
+    animation: saniUnderlinePulse 3.6s ease-in-out infinite;
+  }
+
+  .sani-char {
+    display: inline-block;
+    animation: saniLetterWave 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--ci, 0) * 0.07s);
+  }
+
+  .hero-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.20);
+  }
+  .hero-brand-pill span {
+    background: linear-gradient(90deg, #fde68a 0%, #ffffff 45%, #fbbf24 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    animation: saniTextShine 4s linear infinite;
+  }
 
   /* Animated Avatar / User Badge aligned to right edge without cropping */
   .avatar {
@@ -216,8 +307,8 @@
   <div class="amb-orb amb-3"></div>
 </div>
 
-<header class="topbar"><div><div class="company-home-brand"><img src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}" alt="{{ company.name if company else 'Sani Construction' }} logo"><div><small>YOUR WORKSPACE</small><strong>{{ company.name if company else 'Sani Construction' }}</strong></div></div><p class="eyebrow">GOOD TO SEE YOU</p><h1>{{ current_user.username }}</h1></div><div class="avatar">{% if current_user.avatar_path %}<img src="{{ url_for('static', filename=current_user.avatar_path) }}" alt="{{ current_user.username }} profile photo">{% else %}{{ current_user.username[0]|upper }}{% endif %}</div></header>
-<section class="hero-card"><div><p>{{ company.name if company else 'Sani Construction' }} · every rupee, clear</p><h2>What would you like<br>to manage today?</h2></div><i data-lucide="sparkles"></i></section>
+<header class="topbar"><div><div class="company-home-brand"><img src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}" alt="{{ company.name if company else 'Sani Construction' }} logo"><div><small>YOUR WORKSPACE</small><strong class="sani-animated-title" data-brand-wave="{{ company.name if company else 'Sani Construction' }}">{{ company.name if company else 'Sani Construction' }}</strong></div></div><p class="eyebrow">GOOD TO SEE YOU</p><h1>{{ current_user.username }}</h1></div><div class="avatar">{% if current_user.avatar_path %}<img src="{{ url_for('static', filename=current_user.avatar_path) }}" alt="{{ current_user.username }} profile photo">{% else %}{{ current_user.username[0]|upper }}{% endif %}</div></header>
+<section class="hero-card"><div><p class="hero-brand-pill"><span>{{ company.name if company else 'Sani Construction' }} · every rupee, clear</span></p><h2>What would you like<br>to manage today?</h2></div><i data-lucide="sparkles"></i></section>
 <section class="module-section"><div class="section-head"><h2>Your workspace</h2><span>9 modules</span></div><div class="module-grid"><a class="module active" href="{{ url_for('expenses.new') }}"><i data-lucide="wallet-cards"></i><div><strong>Expense</strong><small>Log a transaction</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('labour.index') }}"><i data-lucide="hard-hat"></i><div><strong>Labour</strong><small>Manage your team</small></div><b>Explore <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('attendance.index') }}"><i data-lucide="calendar-check"></i><div><strong>Attendance</strong><small>Record work time</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('sales.index') }}"><i data-lucide="chart-no-axes-combined"></i><div><strong>Sales</strong><small>Quotes and invoices</small></div><b>Manage <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('purchases.index') }}"><i data-lucide="shopping-cart"></i><div><strong>Purchase</strong><small>Supplier bills and GST input</small></div><b>Track <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('gst.index') }}"><i data-lucide="receipt-indian-rupee"></i><div><strong>GST</strong><small>Returns, ledgers, exports</small></div><b>View <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('projects.index') }}"><i data-lucide="folder-kanban"></i><div><strong>Projects</strong><small>Project delivery</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('accounting.index') }}"><i data-lucide="landmark"></i><div><strong>Accounting</strong><small>Financial control centre</small></div><b>Review <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('settings.index') }}"><i data-lucide="settings-2"></i><div><strong>Settings</strong><small>Company configuration</small></div><b>Configure <i data-lucide="arrow-up-right"></i></b></a></div></section>
 
 <script>

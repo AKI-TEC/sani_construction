@@ -5,16 +5,98 @@
   .profile-quick-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
   .profile-quick-actions .primary-btn, .profile-quick-actions .secondary-btn { width:100%; margin-top:0; padding:0 10px; font-size:12px; }
   @media (max-width:380px) { .profile-quick-actions { grid-template-columns:1fr; } }
+
+  .profile-avatar-wrap {
+    position:relative; width:96px; height:96px; margin:0 auto 12px;
+  }
+  .profile-initial {
+    width:96px !important; height:96px !important; margin:0 !important;
+    border-radius:26px !important; overflow:hidden;
+    box-shadow:0 10px 26px rgba(11,59,110,.22), 0 0 0 2.5px rgba(245,158,11,.55);
+  }
+  .profile-initial img {
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .profile-camera-badge {
+    position:absolute; right:-4px; bottom:-4px;
+    width:34px; height:34px; border-radius:11px;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+    color:#072344; border:2px solid #fff; cursor:pointer;
+    box-shadow:0 6px 16px rgba(245,158,11,.45);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .theme-dark .profile-camera-badge { border-color:#111c2d; }
+  .profile-camera-badge:hover { transform:scale(1.12); }
+  .profile-camera-badge svg { width:16px; height:16px; }
+  .photo-upload-form { margin:0 0 12px; }
+  .photo-upload-trigger {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:6px 14px; border-radius:99px;
+    background:rgba(245,158,11,.14); border:1px solid rgba(245,158,11,.38);
+    color:#d97706; font:700 11px 'Plus Jakarta Sans',sans-serif; cursor:pointer;
+    transition:transform .22s ease, background .22s ease, color .22s ease;
+  }
+  .theme-dark .photo-upload-trigger { color:#fbbf24; }
+  .photo-upload-trigger:hover {
+    transform:translateY(-1px); background:#f59e0b; color:#072344;
+  }
+  .photo-upload-trigger svg { width:14px; height:14px; }
 </style>
 <header class="page-header"><a class="back" href="{{ url_for('labour.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">EMPLOYEE PROFILE</p><h1>Labour details</h1></div></header>
 <section class="labour-profile glass">
-  <div class="profile-initial">{{ labour.name[0]|upper }}</div><small>{{ labour.employee_id }}</small><h2>{{ labour.name }}</h2><span class="status-dot">Active</span>
-  <div class="detail-grid"><div><span>Wages type</span><strong>{{ labour.wages_type }}</strong></div><div><span>Wages</span><strong>₹{{ '{:,.2f}'.format(labour.wages) }}</strong></div></div>
+  <form method="post" action="{{ url_for('labour.upload_photo', employee_id=labour.employee_id) }}" enctype="multipart/form-data" class="photo-upload-form" id="labour-photo-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="photo" id="labour-photo-input" accept="image/png,image/jpeg,image/webp" hidden onchange="this.form.submit()">
+    <div class="profile-avatar-wrap">
+      <div class="profile-initial">
+        {% if labour.photo_path %}
+          <img src="{{ url_for('static', filename=labour.photo_path) }}" alt="{{ labour.name }} photo">
+        {% else %}
+          {{ labour.name[0]|upper }}
+        {% endif %}
+      </div>
+      <label for="labour-photo-input" class="profile-camera-badge" title="Upload labour image" aria-label="Upload labour image">
+        <i data-lucide="camera"></i>
+      </label>
+    </div>
+    <label for="labour-photo-input" class="photo-upload-trigger">
+      <i data-lucide="upload"></i><span>{{ 'Change labour image' if labour.photo_path else 'Upload labour image' }}</span>
+    </label>
+  </form>
+  <small>{{ labour.employee_id }}</small><h2>{{ labour.name }}</h2><span class="status-dot">Active</span>
+  <div class="detail-grid">
+    <div><span>Wages type</span><strong>{{ labour.wages_type }}</strong></div>
+    <div><span>Wages</span><strong>₹{{ '{:,.2f}'.format(labour.wages) }}</strong></div>
+    <div style="grid-column:1 / -1"><span>Address</span><strong>{{ labour.address or 'Not set' }}</strong></div>
+  </div>
   <div class="profile-quick-actions">
     <a class="primary-btn" href="{{ url_for('labour.accounts', employee_id=labour.employee_id) }}"><i data-lucide="landmark"></i>Accounts</a>
     <a class="secondary-btn" href="{{ url_for('labour.attendance', employee_id=labour.employee_id) }}"><i data-lucide="calendar-check"></i>Attendance</a>
   </div>
+  <style>
+    .profile-delete-form { margin-top:10px; }
+    .profile-danger-btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      width:100%; min-height:46px; padding:0 16px; border-radius:14px;
+      border:1px solid rgba(225,29,72,.32); background:rgba(244,63,94,.10);
+      color:#e11d48; font:700 13px 'Plus Jakarta Sans',sans-serif; cursor:pointer;
+      transition:transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease;
+    }
+    .profile-danger-btn:hover {
+      transform:translateY(-2px); background:#e11d48; color:#fff;
+      box-shadow:0 10px 22px rgba(225,29,72,.32);
+    }
+    .theme-dark .profile-danger-btn {
+      border-color:rgba(251,113,133,.35); background:rgba(244,63,94,.16); color:#fb7185;
+    }
+    .theme-dark .profile-danger-btn:hover { background:#e11d48; color:#fff; }
+  </style>
   <a class="secondary-btn" href="{{ url_for('labour.edit', employee_id=labour.employee_id) }}"><i data-lucide="pencil"></i>Edit labour</a>
+  <form method="post" action="{{ url_for('labour.delete', employee_id=labour.employee_id) }}" class="profile-delete-form" onsubmit="return confirm('Delete {{ labour.name }} ({{ labour.employee_id }}) and all related records?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="profile-danger-btn"><i data-lucide="trash-2"></i>Delete labour</button>
+  </form>
   <a class="secondary-btn" href="{{ url_for('labour.index') }}">Back to labour list</a>
 </section>
 {% endblock %}

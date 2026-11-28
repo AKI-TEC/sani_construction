@@ -37,9 +37,14 @@ def create_app(config_object=None):
         return {"overdue_notification_count":len(records),"overdue_notification_projects":records}
     @app.context_processor
     def inject_company():
+        from flask import session
         from app.settings.services import get_active_company
         company = get_active_company()
-        return {"company": company, "active_company": company}
+        db_lang = (company.financial.language if company and company.financial and company.financial.language else "English")
+        app_language = session.get("app_language") or db_lang or "English"
+        if app_language not in ("English", "Bengali"):
+            app_language = "English"
+        return {"company": company, "active_company": company, "app_language": app_language}
     @app.get("/health")
     def health():
         return {"status": "ok"}, 200

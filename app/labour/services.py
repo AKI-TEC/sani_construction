@@ -1,7 +1,7 @@
 from decimal import Decimal, InvalidOperation
 from sqlalchemy import text
 from app.extensions import db
-from app.models import Labour
+from app.models import Attendance, Expense, Labour, LabourPayment
 
 
 def next_employee_id():
@@ -41,7 +41,8 @@ def validated_labour_values(data):
 
 def create_labour(data):
     name, wages_type, wages = validated_labour_values(data)
-    labour = Labour(employee_id=next_employee_id(), name=name, wages_type=wages_type, wages=wages)
+    address = " ".join(data.get("address", "").split()) or None
+    labour = Labour(employee_id=next_employee_id(), name=name, wages_type=wages_type, wages=wages, address=address)
     db.session.add(labour)
     try:
         db.session.commit()
@@ -53,5 +54,27 @@ def create_labour(data):
 
 def update_labour(labour, data):
     labour.name, labour.wages_type, labour.wages = validated_labour_values(data)
+    labour.address = " ".join(data.get("address", "").split()) or None
     db.session.commit()
     return labour
+
+
+def delete_labour(labour):
+    """Delete a labour record and its dependent attendance/payment/expense rows, then sync sequence."""
+    Attendance.query.filter_by(labour_id=labour.id).delete(synchronize_session=False)
+    LabourPayment.query.filter_by(labour_id=labour.id).delete(synchronize_session=False)
+    Expense.query.filter_by(labour_id=labour.id).delete(synchronize_session=False)
+    db.session.delete(labour)
+    db.session.commit()
+    if db.engine.dialect.name == "postgresql":
+        numbers = [
+            int(x.employee_id[2:])
+            for x in Labour.query.filter(Labour.employee_id.isnot(None)).all()
+            if x.employee_id and x.employee_id[2:].isdigit()
+        ]
+        max_num = max(numbers, default=0)
+        if max_num == 0:
+            db.session.execute(text("ALTER SEQUENCE labour_employee_id_seq RESTART WITH 1"))
+        else:
+            db.session.execute(text("SELECT setval('labour_employee_id_seq', :n, true)"), {"n": max_num})
+        db.session.commit()

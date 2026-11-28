@@ -3,27 +3,103 @@
 {% block content %}
 <style>
   /* The login layer owns the viewport, independent of flash-message height. */
-  .login-page { position:fixed; inset:0; z-index:1; min-height:100dvh; padding:20px; }
+  .login-page {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    min-height: 100dvh;
+    padding: 20px;
+  }
+
   /* Decorative orbs must not become grid items; otherwise they push the card downward. */
-  .login-page > .orb { position:absolute; pointer-events:none; }
-  .app-shell > .toast { position:fixed; z-index:2; top:24px; left:50%; width:min(calc(100% - 40px),780px); margin:0; transform:translateX(-50%); }
-  @media (min-width:900px) { .app-shell > .toast { width:min(calc(100% - 72px),1180px); } }
-  .login-card { padding-top:30px; }
-  .login-brand { display:flex; align-items:center; justify-content:center; gap:14px; min-height:76px; text-align:left; }
-  .login-brand img { width:126px; height:64px; object-fit:contain; padding:5px 9px; border-radius:15px; background:#fff; box-shadow:0 8px 22px rgba(11,59,110,.22), 0 0 0 1.5px rgba(245,158,11,.42); }
-  .login-brand strong, .login-brand span { display:block; }
-  .login-brand strong { color:var(--ink, #252146); font:800 18px 'Plus Jakarta Sans'; letter-spacing:.04em; }
-  .theme-dark .login-brand strong { color:#f8fafc; }
-  .login-brand span { margin-top:3px; color:var(--violet); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-  .login-brand-rule { height:1px; margin:18px -5px 22px; background:var(--line); }
-  @media (min-width:900px) { .login-card { padding-top:34px; } }
+  .login-page>.orb {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .app-shell>.toast {
+    position: fixed;
+    z-index: 2;
+    top: 24px;
+    left: 50%;
+    width: min(calc(100% - 40px), 780px);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  @media (min-width:900px) {
+    .app-shell>.toast {
+      width: min(calc(100% - 72px), 1180px);
+    }
+  }
+
+  .login-card {
+    padding-top: 30px;
+  }
+
+  .login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 76px;
+    text-align: left;
+  }
+
+  .login-brand img {
+    width: 126px;
+    height: 64px;
+    object-fit: contain;
+    padding: 5px 9px;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(11, 59, 110, .22), 0 0 0 1.5px rgba(245, 158, 11, .42);
+  }
+
+  .login-brand strong,
+  .login-brand span {
+    display: block;
+  }
+
+  .login-brand strong {
+    color: var(--ink, #252146);
+    font: 800 18px 'Plus Jakarta Sans';
+    letter-spacing: .04em;
+  }
+
+  .theme-dark .login-brand strong {
+    color: #f8fafc;
+  }
+
+  .login-brand span {
+    margin-top: 3px;
+    color: var(--violet);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .login-brand-rule {
+    height: 1px;
+    margin: 18px -5px 22px;
+    background: var(--line);
+  }
+
+  @media (min-width:900px) {
+    .login-card {
+      padding-top: 34px;
+    }
+  }
 </style>
 <section class="login-page">
   <div class="orb orb-one"></div>
   <div class="orb orb-two"></div>
   <div class="login-card glass">
     <div class="login-brand" aria-label="{{ company.name if company and company.name else 'Sani Construction' }}">
-      <img src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}" alt="{{ company.name if company and company.name else 'Sani Construction' }}">
+      <img
+        src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}"
+        alt="{{ company.name if company and company.name else 'Sani Construction' }}">
       <div>
         <strong>{{ (company.trade_name or company.name or 'Sani Construction')|upper }}</strong>
         <span>{{ (company.business_type if company and company.business_type else 'Expense Management') }}</span>
@@ -40,8 +116,10 @@
       </label>
       <label>Password
         <div class="password-wrap">
-          <input id="password" type="password" name="password" autocomplete="current-password" required placeholder="••••••••">
-          <button type="button" class="icon-button" onclick="password.type=password.type==='password'?'text':'password'" aria-label="Show password">
+          <input id="password" type="password" name="password" autocomplete="current-password" required
+            placeholder="••••••••">
+          <button type="button" class="icon-button" onclick="password.type=password.type==='password'?'text':'password'"
+            aria-label="Show password">
             <i data-lucide="eye"></i>
           </button>
         </div>

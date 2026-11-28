@@ -9,6 +9,8 @@ class Labour(db.Model):
     name = db.Column(db.String(150), nullable=False, index=True)
     wages_type = db.Column(db.String(20))
     wages = db.Column(db.Numeric(14, 2))
+    address = db.Column(db.String(300))
+    photo_path = db.Column(db.String(255))
     is_active = db.Column(db.Boolean, nullable=False, default=True)
     created_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = db.Column(db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))

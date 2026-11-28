@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ 'bn' if app_language == 'Bengali' else 'en' }}" data-app-lang="{{ app_language or 'English' }}">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b3b6e">
   <title>{% block title %}{{ company.name if company and company.name else 'Sani Construction' }}{% endblock %}</title>
   <link rel="icon" type="image/png" href="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/labour.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/employee_attendance.css') }}">
@@ -183,5 +183,6 @@
     })();
   </script>
   {% block scripts %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/i18n-bn.js') }}"></script>
 </body>
 </html>

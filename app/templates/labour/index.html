@@ -1,21 +1,49 @@
 {% extends 'base.html' %}
-{% block title %}Labour · JS Enterprise{% endblock %}
+{% block title %}Labour · {{ company.name if company else 'Sani Construction' }}{% endblock %}
 {% block content %}
+<style>
+  .labour-delete-form { margin:0; display:inline-flex; }
+  .danger-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    min-height:34px; padding:0 10px; border-radius:11px;
+    border:1px solid rgba(225,29,72,.28); background:rgba(244,63,94,.10);
+    color:#e11d48; font:700 11px 'Plus Jakarta Sans',sans-serif; cursor:pointer;
+    transition:transform .22s ease, background .22s ease, color .22s ease, box-shadow .22s ease;
+  }
+  .danger-btn svg { width:14px; height:14px; }
+  .danger-btn:hover {
+    transform:translateY(-2px); background:#e11d48; color:#fff;
+    box-shadow:0 8px 18px rgba(225,29,72,.32);
+  }
+  .theme-dark .danger-btn {
+    border-color:rgba(251,113,133,.32); background:rgba(244,63,94,.16); color:#fb7185;
+  }
+  .theme-dark .danger-btn:hover {
+    background:#e11d48; color:#fff;
+  }
+</style>
 <header class="page-header"><a class="back" href="{{ url_for('dashboard.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">TEAM DIRECTORY</p><h1>Labour</h1></div></header>
 <section class="labour-toolbar glass"><div><span>Total labour</span><strong>{{ labours|length }}</strong></div><a class="primary-btn" href="{{ url_for('labour.new') }}"><i data-lucide="user-plus"></i>Add labour</a></section>
 <form class="labour-search" method="get"><i data-lucide="search"></i><input name="q" value="{{ search }}" placeholder="Search employee ID or name"><button type="submit">Search</button></form>
 <section class="labour-list">{% for labour in labours %}
   <article class="labour-card labour-card-clickable" data-profile-url="{{ url_for('labour.detail', employee_id=labour.employee_id) }}" tabindex="0" aria-label="Open profile for {{ labour.name }}">
-    <div class="labour-badge">{{ labour.name[0]|upper }}</div>
+    <div class="labour-badge" style="overflow:hidden">{% if labour.photo_path %}<img src="{{ url_for('static', filename=labour.photo_path) }}" alt="{{ labour.name }}" style="width:100%;height:100%;object-fit:cover;display:block">{% else %}{{ labour.name[0]|upper }}{% endif %}</div>
     <div><small>{{ labour.employee_id }}</small><strong>{{ labour.name }}</strong><span>{{ labour.wages_type or 'Not set' }} wages</span></div>
-    <div class="labour-actions"><a class="secondary-btn" href="{{ url_for('labour.attendance', employee_id=labour.employee_id) }}"><i data-lucide="calendar-check"></i>Attendance</a><a class="secondary-btn" href="{{ url_for('labour.accounts', employee_id=labour.employee_id) }}"><i data-lucide="landmark"></i>Accounts</a></div>
+    <div class="labour-actions">
+      <a class="secondary-btn" href="{{ url_for('labour.attendance', employee_id=labour.employee_id) }}"><i data-lucide="calendar-check"></i>Attendance</a>
+      <a class="secondary-btn" href="{{ url_for('labour.accounts', employee_id=labour.employee_id) }}"><i data-lucide="landmark"></i>Accounts</a>
+      <form method="post" action="{{ url_for('labour.delete', employee_id=labour.employee_id) }}" class="labour-delete-form" onsubmit="event.stopPropagation(); return confirm('Delete {{ labour.name }} ({{ labour.employee_id }}) and all related records?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="danger-btn" title="Delete {{ labour.name }}" aria-label="Delete {{ labour.name }}" onclick="event.stopPropagation();"><i data-lucide="trash-2"></i><span>Delete</span></button>
+      </form>
+    </div>
     <span class="labour-open" aria-hidden="true"><i data-lucide="chevron-right"></i></span>
   </article>
 {% else %}<div class="empty-list">No labour records found. Add your first team member.</div>{% endfor %}</section>
 <script>
   document.querySelectorAll('.labour-card-clickable').forEach((card) => {
     const openProfile = () => window.location.assign(card.dataset.profileUrl);
-    card.addEventListener('click', (event) => { if (!event.target.closest('a, button, input, select, textarea')) openProfile(); });
+    card.addEventListener('click', (event) => { if (!event.target.closest('a, button, input, select, textarea, form')) openProfile(); });
     card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProfile(); } });
   });
 </script>
