@@ -1,0 +1,9 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "deploy": {
+    "preDeployCommand": ["flask --app run.py db upgrade && flask --app run.py seed-categories && flask --app run.py seed-labours && flask --app run.py seed-projects && flask --app run.py seed-company"],
+    "startCommand": "flask --app run.py db upgrade && flask --app run.py seed-categories && flask --app run.py seed-labours && flask --app run.py seed-projects && flask --app run.py seed-company && gunicorn --workers 2 --bind 0.0.0.0:$PORT run:app",
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 30
+  }
+}
