@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Credit sales · JS Enterprise{% endblock %}
+{% block content %}
+<header class="page-header expense-history-header">
+  <a class="back" href="{{ url_for('expenses.history', q=request.args.get('q', ''), from=request.args.get('from', ''), to=request.args.get('to', '')) }}" aria-label="Back to expense history"><i data-lucide="chevron-left"></i></a>
+  <div><p class="eyebrow">SEPARATE INCOME LEDGER</p><h1>Credit sales</h1></div>
+  <a class="secondary-btn credit-sales-page-link" href="{{ url_for('expenses.history', q=request.args.get('q', ''), from=request.args.get('from', ''), to=request.args.get('to', '')) }}"><i data-lucide="receipt-text"></i>Expenses</a>
+</header>
+<section class="total-card"><span>Filtered credit sales</span><strong>₹{{ '{:,.2f}'.format(total) }}</strong><small>Not included in spending</small></section>
+<form class="filter-card glass" method="get">
+  <input name="q" value="{{ request.args.get('q', '') }}" placeholder="Search customer">
+  <div><input type="date" name="from" value="{{ request.args.get('from', '') }}"><input type="date" name="to" value="{{ request.args.get('to', '') }}"></div>
+  <button class="secondary-btn" type="submit">Apply date range</button>
+</form>
+<section class="transaction-list credit-sales-history-list">
+  {% for sale in page.items %}<article class="transaction credit-sale-transaction"><div class="transaction-icon"><i data-lucide="credit-card"></i></div><div><strong>{{ sale.customer_name }}</strong><p>Credit sale</p><small>{{ sale.sale_date.strftime('%d %b %Y') }}</small></div><b>+₹{{ '{:,.2f}'.format(sale.amount) }}</b></article>{% else %}<div class="empty-list">No credit sales match these filters.</div>{% endfor %}
+</section>
+{% if page.pages > 1 %}<div class="pagination">{% if page.has_prev %}<a href="{{ url_for('expenses.credit_sales', page=page.prev_num, q=request.args.get('q', ''), from=request.args.get('from', ''), to=request.args.get('to', '')) }}">Previous</a>{% endif %}<span>Page {{ page.page }} of {{ page.pages }}</span>{% if page.has_next %}<a href="{{ url_for('expenses.credit_sales', page=page.next_num, q=request.args.get('q', ''), from=request.args.get('from', ''), to=request.args.get('to', '')) }}">Next</a>{% endif %}</div>{% endif %}
+{% endblock %}

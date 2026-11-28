@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b3b6e">
+  <title>{% block title %}{{ company.name if company and company.name else 'Sani Construction' }}{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/labour.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/employee_attendance.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance_history.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/labour_accounts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/accounts_header.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_history_polish.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/history_summary_alignment.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/history_amount_alignment.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_kpi_alignment.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_kpi_no_gap.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/accounts_page_polish.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/accounts_header_fix.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_subtitle_fix.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/brand.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/projects.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sales.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/accounting.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gst_purchases.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bottom_nav_alignment.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dark_theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/credit_sales_toggle.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/project_dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/accounting_filters.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance_overtime.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance_rate_breakdown.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/neon_sections.css') }}">
+  <script>(function(){const saved=localStorage.getItem('js-theme');const dark=saved==='dark'||(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(dark)document.documentElement.classList.add('theme-dark')})();</script>
+  <style>
+    /* Desktop nav follows the same 1180px canvas as the content, never the browser edge. */
+    @media (min-width: 900px) {
+      /* Keep desktop navigation at the bottom, matching the mobile experience. */
+      .bottom-nav { top:auto; right:auto; bottom:0; left:50%; width:min(100%,780px); height:80px; padding:0; transform:translateX(-50%); border:0; border-radius:24px 24px 0 0; gap:0; }
+      .bottom-nav a, .bottom-nav button { flex-direction:column; padding:0; border-radius:0; font-size:11px; }
+      .bottom-nav .nav-add { display:grid; width:54px; height:54px; margin-top:0; padding:0; border:5px solid var(--bg); border-radius:50%; gap:4px; }
+      .bottom-nav .nav-add:after { content:none; }
+      .notifications > div { top:auto; bottom:48px; }
+      .app-shell { padding-bottom:110px; }
+      .page-header { padding-right:0; min-height:0; }
+      /* One shared desktop content canvas across Dashboard and every module. */
+      .page-header, .attendance-calendar, .attendance-context, .mode-control,
+      .range-picker, .day-tabs, .attendance-table, .attendance-summary,
+      .sticky-save, .labour-toolbar, .labour-search, .labour-list,
+      .total-card, .filter-card, .transaction-list, .credit-section,
+      .expense-form, .entry-intro { max-width:1180px !important; }
+    }
+    .notifications{position:relative}.notifications summary{position:relative;display:grid;place-items:center;list-style:none;cursor:pointer}.notifications summary::-webkit-details-marker{display:none}.notifications summary>b{position:absolute;top:-7px;right:-9px;display:grid;place-items:center;min-width:16px;height:16px;border-radius:50%;background:#d43b51;color:#fff;font:700 9px 'DM Sans'}.notifications>div{position:absolute;right:0;bottom:48px;width:min(310px,calc(100vw - 28px));padding:10px;border:1px solid #fff;border-radius:16px;background:#fffffff7;box-shadow:0 14px 32px #37305d2b;backdrop-filter:blur(14px)}.notifications>div a{display:block;padding:10px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.notifications>div a:last-child{border:0}.notifications>div strong,.notifications>div span{display:block;font-size:12px}.notifications>div span{margin-top:4px;color:var(--muted)}.notifications>div p{padding:4px 8px;color:var(--muted);font-size:12px}@media(min-width:900px){.notifications>div{top:44px;bottom:auto}.notifications summary{padding:8px}}
+  </style>
+  <style>
+    /* Desktop navigation sits at the bottom, so the notification tray opens upward. */
+    @media (min-width: 900px) {
+      .bottom-nav .notifications > div {
+        top: auto;
+        right: 0;
+        bottom: calc(100% + 10px);
+        z-index: 100;
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/compact_desktop.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_filters.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_history_filters.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_entry.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/account_filter_row.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/labour_attendance_filters.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/labour_card_click.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced_animations.css') }}">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="global-ambient" aria-hidden="true">
+    <div class="amb-orb amb-1"></div>
+    <div class="amb-orb amb-2"></div>
+    <div class="amb-orb amb-3"></div>
+  </div>
+  <button class="theme-toggle" type="button" aria-label="Enable dark mode" aria-pressed="false" title="Toggle dark mode"><i data-lucide="moon"></i><span>Dark mode</span></button>
+  <main class="app-shell">
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% for category,message in messages %}<div class="toast {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  {% if current_user.is_authenticated %}
+  {% set ep = request.endpoint or '' %}
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <details class="notifications"><summary aria-label="Overdue project notifications"><i data-lucide="bell"></i><span>Alerts</span>{% if overdue_notification_count %}<b>{{ overdue_notification_count }}</b>{% endif %}</summary><div>{% for project in overdue_notification_projects %}<a href="{{ url_for('projects.detail', project_number=project.project_number) }}"><strong>{{ project.project_number }} · {{ project.name }}</strong><span>Deadline {{ project.estimated_completion_date }} · {{ (current_date if false else '') }}</span></a>{% else %}<p>No overdue project deadlines.</p>{% endfor %}</div></details>
+    <a href="{{ url_for('dashboard.index') }}" class="{{ 'is-active' if ep.startswith('dashboard.') else '' }}"><i data-lucide="home"></i><span>Home</span></a>
+    <a href="{{ url_for('expenses.history') }}" class="{{ 'is-active' if ep == 'expenses.history' else '' }}"><i data-lucide="receipt-text"></i><span>History</span></a>
+    <a class="nav-add {{ 'is-active' if ep == 'expenses.new' else '' }}" href="{{ url_for('expenses.new') }}" aria-label="Add Expense" title="Add New Expense"><i data-lucide="plus"></i></a>
+    <a href="{{ url_for('projects.index') }}" class="{{ 'is-active' if ep.startswith('projects.') else '' }}"><i data-lucide="folder-kanban"></i><span>Projects</span></a>
+    <form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button aria-label="Sign out"><i data-lucide="log-out"></i><span>Exit</span></button></form>
+  </nav>
+  {% endif %}
+  <script>const themeToggle=document.querySelector('.theme-toggle');function setTheme(dark){document.documentElement.classList.toggle('theme-dark',dark);localStorage.setItem('js-theme',dark?'dark':'light');themeToggle.setAttribute('aria-pressed',String(dark));themeToggle.setAttribute('aria-label',dark?'Enable light mode':'Enable dark mode');themeToggle.title=dark?'Enable light mode':'Enable dark mode';themeToggle.innerHTML=`<i data-lucide="${dark?'sun':'moon'}"></i><span>${dark?'Light mode':'Dark mode'}</span>`;if(window.lucide)lucide.createIcons()}setTheme(document.documentElement.classList.contains('theme-dark'));themeToggle.addEventListener('click',()=>setTheme(!document.documentElement.classList.contains('theme-dark')));lucide.createIcons()</script>
+  <script>
+    // Standard list filters update as soon as a non-date control changes.
+    // Date windows are intentionally excluded so users can set both bounds first.
+    document.querySelectorAll('.filter-card, .labour-search, .gst-hero form').forEach((form) => {
+      form.querySelectorAll('select, input:not([type="date"])').forEach((control) => {
+        control.addEventListener('change', () => form.requestSubmit());
+      });
+    });
+
+    // Global interactive 3D tilt, cursor spotlight & staggered entrance across all pages
+    (function () {
+      const tiltSelector = [
+        '.module',
+        '.labour-card',
+        '.sales-card',
+        '.sales-document-card',
+        '.setting-overview > .glass',
+        '.attendance-stat',
+        '.attendance-status-card',
+        '.accounting-panel'
+      ].join(', ');
+
+      const glowSelector = [
+        '.transaction',
+        '.settings-list > a',
+        '.professional-attendance-record',
+        '.expense-form',
+        '.filter-card',
+        '.settings-form > .glass',
+        '.login-card',
+        '.entry-intro',
+        '.purchase-list > *',
+        '.gst-ledger > *'
+      ].join(', ');
+
+      document.querySelectorAll(tiltSelector).forEach((card, idx) => {
+        card.classList.add('fx-tilt-card');
+        card.style.setProperty('--stagger', `${Math.min(idx * 0.045 + 0.06, 0.55).toFixed(3)}s`);
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = (((y - rect.height / 2) / rect.height) * -7).toFixed(2) + 'deg';
+          const ry = (((x - rect.width / 2) / rect.width) * 7).toFixed(2) + 'deg';
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.setProperty('--rx', rx);
+          card.style.setProperty('--ry', ry);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+
+      document.querySelectorAll(glowSelector).forEach((el, idx) => {
+        if (el.classList.contains('fx-tilt-card')) return;
+        el.classList.add('fx-glow-surface');
+        el.style.setProperty('--stagger', `${Math.min(idx * 0.04 + 0.08, 0.5).toFixed(3)}s`);
+        el.addEventListener('pointermove', (e) => {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      const nav = document.querySelector('.bottom-nav');
+      if (nav) {
+        nav.addEventListener('pointermove', (e) => {
+          const rect = nav.getBoundingClientRect();
+          nav.style.setProperty('--nav-mx', `${e.clientX - rect.left}px`);
+          nav.style.setProperty('--nav-my', `${e.clientY - rect.top}px`);
+        });
+      }
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

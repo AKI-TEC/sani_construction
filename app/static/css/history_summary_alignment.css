@@ -1,0 +1,6 @@
+.history-summary{grid-template-columns:1fr 1fr;align-items:center}
+.history-summary>div{min-width:0}
+.history-summary>div:first-child{text-align:center}
+.history-summary>div:last-child{text-align:center}
+.history-summary>div:last-child strong{display:block}
+@media(max-width:680px){.history-summary>div{padding-left:12px;padding-right:12px;text-align:center}}

@@ -1,0 +1,1 @@
+.accounts-kpis{gap:0}.accounts-kpis>div{border-radius:0}.accounts-kpis>div:first-child{border-radius:17px 0 0 17px}.accounts-kpis>div:last-child{border-radius:0 17px 17px 0}.accounts-kpis>div+div{border-left:1px solid var(--line)}@media(max-width:680px){.accounts-kpis>div:first-child{border-radius:15px 0 0 15px}.accounts-kpis>div:last-child{border-radius:0 15px 15px 0}}

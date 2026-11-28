@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Expense history · JS Enterprise{% endblock %}
+{% block content %}
+<header class="page-header expense-history-header">
+  <a class="back" href="{{ url_for('expenses.new') }}"><i data-lucide="chevron-left"></i></a>
+  <div><p class="eyebrow">YOUR RECORDS</p><h1>Expense history</h1></div>
+  <a class="secondary-btn credit-sales-page-link" href="{{ url_for('expenses.credit_sales', q=request.args.get('q', ''), from=request.args.get('from', ''), to=request.args.get('to', '')) }}"><i data-lucide="credit-card"></i>Credit sales</a>
+</header>
+<section class="total-card"><span>Filtered spending</span><strong>₹{{ '{:,.2f}'.format(total) }}</strong><small>Credit sales are kept separate</small></section>
+<form class="filter-card glass" method="get">
+  <input name="q" value="{{ request.args.get('q', '') }}" placeholder="Search transactions">
+  <select name="category"><option value="">All types</option>{% for cat in categories %}<option value="{{ cat.code }}" {% if request.args.get('category') == cat.code %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}</select>
+  <div><input type="date" name="from" value="{{ request.args.get('from', '') }}"><input type="date" name="to" value="{{ request.args.get('to', '') }}"></div>
+  <button class="secondary-btn" type="submit">Apply date range</button>
+</form>
+<section class="transaction-list">
+  {% for item in page.items %}
+  <article class="transaction"><div class="transaction-icon"><i data-lucide="receipt-indian-rupee"></i></div><div><strong>{{ item.category.name }}</strong><p>{{ item.product_name or item.purpose or item.recipient_name or item.subcategory or 'Expense entry' }}</p><small>{{ item.expense_date.strftime('%d %b %Y') }} · {{ item.creator.username }}</small></div><b>−₹{{ '{:,.2f}'.format(item.amount) }}</b></article>
+  {% else %}<div class="empty-list">No expenses match these filters.</div>{% endfor %}
+</section>
+{% if page.pages > 1 %}
+<div class="pagination">{% if page.has_prev %}<a href="{{ url_for('expenses.history', page=page.prev_num, q=request.args.get('q', ''), category=request.args.get('category', ''), from=request.args.get('from', ''), to=request.args.get('to', '')) }}">Previous</a>{% endif %}<span>Page {{ page.page }} of {{ page.pages }}</span>{% if page.has_next %}<a href="{{ url_for('expenses.history', page=page.next_num, q=request.args.get('q', ''), category=request.args.get('category', ''), from=request.args.get('from', ''), to=request.args.get('to', '')) }}">Next</a>{% endif %}</div>
+{% endif %}
+{% endblock %}

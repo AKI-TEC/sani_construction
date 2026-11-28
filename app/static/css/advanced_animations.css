@@ -1,0 +1,594 @@
+/* ==========================================================================
+   Global Sani Construction Brand Theme & Interactive Animations
+   Brand Palette: Royal Engineering Navy (#0b3b6e) + Construction Amber (#f59e0b)
+   ========================================================================== */
+
+:root {
+  --ink: #0f233c;
+  --muted: #52657c;
+  --primary: #0b3b6e;
+  --violet: #d97706;
+  --line: #dbe4ef;
+  --bg: #f4f7fb;
+  --neon-violet: rgba(11, 59, 110, 0.22);
+  --neon-cyan: rgba(245, 158, 11, 0.18);
+  --neon-glow: rgba(11, 59, 110, 0.10);
+}
+
+:root.theme-dark {
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --violet: #fbbf24;
+  --line: #23354d;
+  --bg: #09111e;
+}
+
+body {
+  background: radial-gradient(circle at 4% 0, #dbeafe 0, transparent 35rem),
+              radial-gradient(circle at 96% 20%, #fef3c7 0, transparent 28rem),
+              var(--bg) !important;
+}
+
+.theme-dark body {
+  background: radial-gradient(circle at 4% 0, #0d2847 0, transparent 36rem),
+              radial-gradient(circle at 96% 20%, #2b2110 0, transparent 28rem),
+              var(--bg) !important;
+}
+
+.theme-dark .glass,
+.theme-dark .module:not(.active),
+.theme-dark .transaction,
+.theme-dark .labour-card,
+.theme-dark .labour-search,
+.theme-dark .sales-card,
+.theme-dark .sales-document-card,
+.theme-dark .sales-form,
+.theme-dark .sales-form-section,
+.theme-dark .sales-type-panel,
+.theme-dark .sales-notes,
+.theme-dark .pricing-panel,
+.theme-dark .settings-form section,
+.theme-dark .company-hero,
+.theme-dark .project-stats div,
+.theme-dark .project-list > a,
+.theme-dark .project-detail,
+.theme-dark .attendance-table,
+.theme-dark .accounting-panel,
+.theme-dark .accounting-kpi,
+.theme-dark .accounting-filter,
+.theme-dark .payment-dialog,
+.theme-dark .document-card,
+.theme-dark .quotation-preview-frame,
+.theme-dark .filter-card,
+.theme-dark .entry-intro,
+.theme-dark .form-hint,
+.theme-dark .mode-control,
+.theme-dark .attendance-context,
+.theme-dark .sticky-save,
+.theme-dark .sales-pagination {
+  background: #111c2d !important;
+  border-color: #23354d !important;
+}
+
+.theme-dark .bottom-nav {
+  background: rgba(15, 26, 44, 0.92) !important;
+  border-color: rgba(56, 189, 248, 0.22) !important;
+}
+
+.primary-btn,
+.bottom-nav .nav-add {
+  background: linear-gradient(125deg, #072344 0%, #0b3b6e 55%, #15589b 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  color: #fff !important;
+}
+
+.total-card {
+  background: linear-gradient(128deg, #072344 0%, #0b3b6e 55%, #135ca3 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.28) !important;
+}
+
+@keyframes globalAmbFloat {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(26px, -20px, 0) scale(1.08); }
+  100% { transform: translate3d(-20px, 24px, 0) scale(0.94); }
+}
+
+@keyframes globalSlideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes globalHeroIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes globalCardIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes globalShimmer {
+  0%        { transform: translateX(-140%) skewX(-18deg); }
+  45%, 100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+@keyframes globalNavPulse {
+  0%, 100% { box-shadow: 0 8px 22px rgba(11, 59, 110, 0.45), 0 0 0 0 rgba(245, 158, 11, 0.45); }
+  50%      { box-shadow: 0 12px 28px rgba(11, 59, 110, 0.60), 0 0 0 8px rgba(245, 158, 11, 0); }
+}
+
+/* 1. Ambient Floating Background Orbs across all pages */
+.global-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.global-ambient .amb-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.36;
+  animation: globalAmbFloat 15s ease-in-out infinite alternate;
+}
+.global-ambient .amb-1 {
+  top: -8%;
+  left: -6%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #0d4a8a 0%, transparent 70%);
+}
+.global-ambient .amb-2 {
+  top: 30%;
+  right: -8%;
+  width: 310px;
+  height: 310px;
+  background: radial-gradient(circle, #f59e0b 0%, transparent 70%);
+  animation-duration: 19s;
+  animation-delay: -5s;
+}
+.global-ambient .amb-3 {
+  bottom: -10%;
+  left: 24%;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #0284c7 0%, transparent 70%);
+  animation-duration: 22s;
+  animation-delay: -9s;
+}
+.theme-dark .global-ambient .amb-orb {
+  opacity: 0.22;
+}
+
+/* 2. Page Headers, Back Buttons & Action Icons */
+.topbar,
+.page-header {
+  animation: globalSlideDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.back,
+.header-icon {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.28s ease,
+              background-color 0.28s ease,
+              color 0.28s ease !important;
+}
+.back:hover,
+.header-icon:hover {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.48), 0 10px 22px rgba(11, 59, 110, 0.24) !important;
+}
+.back:active,
+.header-icon:active {
+  transform: scale(0.95);
+}
+
+/* 3. Hero Cards & Summary Banners with Shimmer Sweep */
+.hero-card,
+.total-card,
+.company-hero,
+.gst-hero {
+  position: relative;
+  overflow: hidden;
+  animation: globalHeroIn 0.65s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+.hero-card:hover,
+.total-card:hover,
+.company-hero:hover {
+  transform: translateY(-3px);
+}
+.total-card::before,
+.company-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.14), transparent);
+  animation: globalShimmer 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 4. Interactive 3D Tilt & Cursor Spotlight on Cards */
+.fx-tilt-card {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --fx-accent: #0b3b6e;
+  --fx-glow: rgba(245, 158, 11, 0.14);
+  position: relative;
+  overflow: hidden;
+  animation: globalCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger, 0.08s);
+  transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease !important;
+  will-change: transform;
+}
+.fx-tilt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--mx) var(--my), var(--fx-glow), transparent 72%);
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+.fx-tilt-card:hover::before {
+  opacity: 1;
+}
+.fx-tilt-card:hover {
+  transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.012);
+  box-shadow: 0 18px 36px -8px rgba(11, 59, 110, 0.22), 0 0 0 1px rgba(245, 158, 11, 0.55) !important;
+}
+.theme-dark .fx-tilt-card:hover {
+  box-shadow: 0 20px 42px -8px rgba(0, 0, 0, 0.6),
+              0 0 24px -4px rgba(245, 158, 11, 0.20),
+              0 0 0 1px rgba(251, 191, 36, 0.55) !important;
+}
+
+/* 5. Cursor Spotlight & Smooth Lift on List Rows, Forms & Panels (no tilt on forms) */
+.fx-glow-surface {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  animation: globalCardIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger, 0.08s);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+.fx-glow-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.11), transparent 75%);
+  transition: opacity 0.3s ease;
+}
+.fx-glow-surface:hover::before {
+  opacity: 1;
+}
+.transaction.fx-glow-surface:hover,
+.settings-list > a.fx-glow-surface:hover,
+.professional-attendance-record.fx-glow-surface:hover {
+  transform: translateY(-3px) scale(1.005);
+  box-shadow: 0 14px 28px -8px rgba(11, 59, 110, 0.18), 0 0 0 1px rgba(245, 158, 11, 0.45) !important;
+}
+
+/* 6. Form Inputs & Buttons Micro-Interactions */
+input,
+select,
+textarea {
+  transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.2s ease, background-color 0.22s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  transform: translateY(-1px);
+  border-color: var(--violet) !important;
+  box-shadow: 0 0 0 3.5px rgba(245, 158, 11, 0.22), 0 8px 20px -6px rgba(11, 59, 110, 0.16) !important;
+}
+
+.primary-btn,
+.secondary-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.28s ease,
+              filter 0.25s ease !important;
+}
+.primary-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.primary-btn:hover::after {
+  left: 160%;
+}
+.primary-btn:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 28px -4px rgba(81, 66, 181, 0.48), 0 0 20px rgba(139, 92, 246, 0.28) !important;
+}
+.secondary-btn:hover {
+  transform: translateY(-2px);
+}
+.primary-btn:active,
+.secondary-btn:active {
+  transform: scale(0.97);
+}
+
+/* 7. Advanced Floating Glassmorphic Dock Navigation Bar */
+@keyframes navDockRise {
+  from { opacity: 0; transform: translate(-50%, 28px) scale(0.95); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes navBorderFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes navAddSpinPulse {
+  0%, 100% {
+    box-shadow: 0 10px 26px rgba(11, 59, 110, 0.55),
+                0 0 0 0 rgba(245, 158, 11, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 14px 32px rgba(245, 158, 11, 0.45),
+                0 0 0 9px rgba(245, 158, 11, 0),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+}
+
+.bottom-nav {
+  --nav-mx: 50%;
+  --nav-my: 50%;
+  bottom: 12px !important;
+  width: min(calc(100% - 24px), 760px) !important;
+  height: 76px !important;
+  padding: 6px 10px !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border: 1px solid rgba(11, 59, 110, 0.16) !important;
+  box-shadow: 0 20px 44px -10px rgba(7, 35, 68, 0.24),
+              0 0 0 1px rgba(255, 255, 255, 0.75) inset,
+              0 -2px 18px rgba(245, 158, 11, 0.10) !important;
+  animation: navDockRise 0.65s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: visible !important;
+}
+
+.theme-dark .bottom-nav {
+  background: rgba(13, 24, 42, 0.88) !important;
+  border: 1px solid rgba(251, 191, 36, 0.26) !important;
+  box-shadow: 0 22px 50px -8px rgba(0, 0, 0, 0.72),
+              0 0 28px -6px rgba(11, 59, 110, 0.55),
+              0 1px 0 rgba(255, 255, 255, 0.12) inset !important;
+}
+
+/* Animated glowing top gradient line + cursor-following spotlight inside the dock */
+.bottom-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  pointer-events: none;
+  background: radial-gradient(180px circle at var(--nav-mx) var(--nav-my), rgba(245, 158, 11, 0.18), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.bottom-nav:hover::before {
+  opacity: 1;
+}
+
+.bottom-nav::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #f59e0b, #38bdf8, transparent);
+  background-size: 200% 100%;
+  animation: navBorderFlow 5s linear infinite;
+  pointer-events: none;
+}
+
+/* Individual Dock Tabs */
+.bottom-nav > a:not(.nav-add),
+.bottom-nav > form > button,
+.bottom-nav > .notifications > summary {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  margin: 2px 3px;
+  padding: 6px 4px !important;
+  border-radius: 16px !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.28s ease,
+              color 0.25s ease,
+              box-shadow 0.28s ease !important;
+}
+
+/* Animated glowing bottom indicator bar on each tab */
+.bottom-nav > a:not(.nav-add)::after,
+.bottom-nav > form > button::after,
+.bottom-nav > .notifications > summary::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 18px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+/* Icon spring pop inside tabs */
+.bottom-nav > a:not(.nav-add) svg,
+.bottom-nav > form > button svg,
+.bottom-nav > .notifications > summary svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+}
+
+/* Hover state */
+.bottom-nav > a:not(.nav-add):hover,
+.bottom-nav > form > button:hover,
+.bottom-nav > .notifications > summary:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(145deg, rgba(11, 59, 110, 0.10), rgba(245, 158, 11, 0.12)) !important;
+  color: var(--primary) !important;
+  box-shadow: 0 10px 22px -6px rgba(11, 59, 110, 0.18),
+              inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+.theme-dark .bottom-nav > a:not(.nav-add):hover,
+.theme-dark .bottom-nav > form > button:hover,
+.theme-dark .bottom-nav > .notifications > summary:hover {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.16)) !important;
+  color: #fbbf24 !important;
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.55),
+              inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.bottom-nav > a:not(.nav-add):hover svg,
+.bottom-nav > form > button:hover svg,
+.bottom-nav > .notifications > summary:hover svg {
+  transform: translateY(-2px) scale(1.18);
+  filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.35));
+}
+
+.bottom-nav > a:not(.nav-add):hover::after,
+.bottom-nav > form > button:hover::after,
+.bottom-nav > .notifications > summary:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Active Route Tab State */
+.bottom-nav > a.is-active:not(.nav-add) {
+  background: linear-gradient(145deg, rgba(11, 59, 110, 0.14), rgba(245, 158, 11, 0.14)) !important;
+  color: #0b3b6e !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35), 0 6px 16px -4px rgba(11, 59, 110, 0.16) !important;
+}
+.theme-dark .bottom-nav > a.is-active:not(.nav-add) {
+  background: linear-gradient(145deg, rgba(11, 59, 110, 0.55), rgba(245, 158, 11, 0.18)) !important;
+  color: #fbbf24 !important;
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.38), 0 8px 20px -4px rgba(0, 0, 0, 0.5) !important;
+}
+.bottom-nav > a.is-active:not(.nav-add)::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+.bottom-nav > a.is-active:not(.nav-add) svg {
+  transform: translateY(-1px) scale(1.1);
+}
+
+/* Center + Action Button (.nav-add) — strictly aligned with all dock items */
+.bottom-nav .nav-add {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  justify-self: center !important;
+  width: 50px !important;
+  height: 50px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%) !important;
+  color: #072344 !important;
+  border: 2.5px solid rgba(255, 255, 255, 0.92) !important;
+  animation: navAddSpinPulse 2.8s ease-in-out infinite;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.32s ease,
+              filter 0.28s ease !important;
+}
+.theme-dark .bottom-nav .nav-add {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+.bottom-nav .nav-add::after {
+  content: none !important;
+  display: none !important;
+}
+.bottom-nav .nav-add i,
+.bottom-nav .nav-add svg {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  stroke-width: 2.6px;
+  flex-shrink: 0;
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bottom-nav .nav-add:hover {
+  transform: scale(1.1) rotate(90deg) !important;
+  filter: brightness(1.08);
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.55),
+              0 0 0 4px rgba(251, 191, 36, 0.25) !important;
+}
+
+/* 8. Toast Notification Entrance */
+.toast {
+  animation: globalSlideDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 9. Print & Reduced Motion Safety */
+@media print {
+  .global-ambient,
+  .dash-ambient {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

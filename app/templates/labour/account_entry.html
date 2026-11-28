@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Add expense · {{ labour.name }}{% endblock %}
+{% block content %}
+<div class="professional-accounts-page account-entry-page">
+  <header class="page-header accounts-page-header"><a class="back" href="{{ url_for('labour.accounts', employee_id=labour.employee_id) }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">{{ labour.employee_id }} · ACCOUNTS</p><h1>Add expense</h1></div></header>
+  <form method="post" class="expense-form glass labour-money-form account-entry-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="account-form-heading"><span class="account-form-icon"><i data-lucide="wallet-cards"></i></span><div><p class="eyebrow">ACCOUNT LEDGER</p><h2>Record money taken</h2><span>Add an advance or payment to this employee account.</span></div></div><label class="field-label">Type<select name="payment_type"><option>Advance</option><option>Payment</option></select></label><label class="field-label money-field">Amount<span class="rupee">₹</span><input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label class="field-label">Date<input name="payment_date" type="date" value="{{ today }}" required></label><label class="field-label">Note<input name="note" placeholder="Optional note"></label><button class="primary-btn" type="submit"><i data-lucide="plus"></i>Add expense</button></form>
+</div>
+{% endblock %}

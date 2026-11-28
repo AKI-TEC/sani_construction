@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · {{ company_name if company_name else (company.name if company else 'JS Enterprise') }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/document_print.css') }}">
+</head>
+<body>
+  <div class="actions">
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+    <a href="{{ url_for('sales.index') }}">Back to Sales</a>
+  </div>
+
+  <main class="sheet">
+    <!-- Top Document Title -->
+    <div class="header-title-bar">{{ title }}</div>
+
+    <!-- Jurisdiction & Copy Type Bar -->
+    <div class="sub-header-bar">
+      <div class="sub-header-left">SUBJECT TO {{ (company_city if company_city else (address.city if address and address.city else 'KOLKATA'))|upper }} JURISDICTION</div>
+      <div class="sub-header-right">BUYER/SELLER/TRIPLECATE</div>
+    </div>
+
+    <!-- Main Top Details (Left & Right) -->
+    <div class="top-section">
+      <!-- Left Panel: Company + Consignee + Buyer -->
+      <div class="left-panel">
+        <!-- Company Header with Logo -->
+        <div class="company-box">
+          <div class="company-brand-row">
+            <img class="company-logo" src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'images/js-enterprise-logo.png') }}" alt="{{ company_name if company_name else 'JS Enterprise' }} logo">
+            <div class="company-details">
+              <div class="company-name">{{ (company_name if company_name else (company.name if company else 'JS Enterprise'))|upper }}</div>
+              {% if company_addr1 %}<div class="company-line">{{ company_addr1 }}</div>{% endif %}
+              {% if company_addr2 %}<div class="company-line">{{ company_addr2 }}</div>{% endif %}
+              {% if company_city or company_state or (address and address.postal_code) %}<div class="company-line">{{ company_city }}{% if address and address.postal_code %}{% if company_city %}-{% endif %}{{ address.postal_code }}{% endif %}{% if company_state %}{% if company_city or (address and address.postal_code) %}, {% endif %}{{ company_state }}{% endif %}</div>{% endif %}
+              {% if company_state_code %}<div class="company-line">State Code-{{ company_state_code }}</div>{% endif %}
+              {% if company_gstin %}<div class="company-line">GSTIN : {{ company_gstin }}</div>{% endif %}
+              {% if address and address.phone %}<div class="company-line">Mob : {{ address.phone }}{% if address.alternate_phone %} / {{ address.alternate_phone }}{% endif %}</div>{% endif %}
+              {% if address and address.email %}<div class="company-line">E-mail : {{ address.email }}</div>{% endif %}
+            </div>
+          </div>
+          <div class="dispatch-row">Despatch -</div>
+        </div>
+
+        <!-- Consignee (Ship to) -->
+        <div class="party-box bordered">
+          <div class="party-label">Consignee (Ship to)</div>
+          <div class="party-name">{{ shipping_name or customer_name or '—' }}</div>
+          <div class="party-addr">{{ (shipping_address or customer_address) if (shipping_address or customer_address) and (shipping_address != 'None' and customer_address != 'None') else '—' }}</div>
+          {% if shipping_gstin and shipping_gstin != 'None' %}
+          <div class="party-meta">GSTIN : {{ shipping_gstin }}</div>
+          {% elif customer_gstin and customer_gstin != 'None' %}
+          <div class="party-meta">GSTIN : {{ customer_gstin }}</div>
+          {% endif %}
+          <div class="party-meta state-row">
+            <span>State Name &nbsp;: {{ (shipping_state or customer_state) if (shipping_state or customer_state) and (shipping_state != 'None' and customer_state != 'None') else 'West Bengal' }}</span>
+            <span>Code : {{ (shipping_state_code or customer_state_code) if (shipping_state_code or customer_state_code) and (shipping_state_code != 'None' and customer_state_code != 'None') else '19' }}</span>
+          </div>
+        </div>
+
+        <!-- Buyer (Bill to) -->
+        <div class="party-box">
+          <div class="party-label">Buyer (Bill to)</div>
+          <div class="party-name">{{ customer_name or '—' }}</div>
+          <div class="party-addr">{{ customer_address if (customer_address and customer_address != 'None') else '—' }}</div>
+          <div class="party-meta">GSTIN : {{ customer_gstin if (customer_gstin and customer_gstin != 'None') else '—' }}</div>
+          <div class="party-meta state-row">
+            <span>State Name &nbsp;: {{ customer_state if (customer_state and customer_state != 'None') else 'West Bengal' }}</span>
+            <span>Code : {{ customer_state_code if (customer_state_code and customer_state_code != 'None') else '19' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Meta Grid -->
+      <div class="right-panel">
+        <!-- Row 1: Invoice / Quotation No + Waybill No | Dated -->
+        <div class="meta-row">
+          <div class="meta-split">
+            <div class="meta-subcell">
+              <div class="meta-label">{{ 'Quotation No.' if document_type == 'quotation' else 'Invoice No.' }}</div>
+              <div class="meta-val">{{ number }}</div>
+            </div>
+            <div class="meta-subcell">
+              <div class="meta-label">Waybill No</div>
+              <div class="meta-val">{{ delivery_note if (delivery_note and delivery_note != 'None') else '—' }}</div>
+            </div>
+          </div>
+          <div class="meta-col-right">
+            <div class="meta-label">Dated</div>
+            <div class="meta-val">{{ document_date.strftime('%d-%m-%Y') }}</div>
+          </div>
+        </div>
+
+        <!-- Row 2: Reference No & Date | Mode/Terms of Payment -->
+        <div class="meta-row">
+          <div class="meta-col-left">
+            <div class="meta-label">Reference No. &amp; Date.</div>
+            <div class="meta-val">{{ dispatch_doc_no if (dispatch_doc_no and dispatch_doc_no != 'None') else '—' }}</div>
+          </div>
+          <div class="meta-col-right">
+            <div class="meta-label">Mode/Terms of Payment</div>
+            <div class="meta-val">{{ payment_terms or (financial.default_payment_method if financial else '—') }}</div>
+          </div>
+        </div>
+
+        <!-- Row 3: VEHICLE NO | Other Reference(s) -->
+        <div class="meta-row">
+          <div class="meta-col-left">
+            <div class="meta-label">VEHICLE NO</div>
+            <div class="meta-val">—</div>
+          </div>
+          <div class="meta-col-right">
+            <div class="meta-label">Other Reference(s)</div>
+            <div class="meta-val">—</div>
+          </div>
+        </div>
+
+        <!-- Row 4: Buyer's Order No | Dated -->
+        <div class="meta-row">
+          <div class="meta-col-left">
+            <div class="meta-label">Buyer's Order No.</div>
+            <div class="meta-val">{{ buyer_order_number if (buyer_order_number and buyer_order_number != 'None') else '—' }}</div>
+          </div>
+          <div class="meta-col-right">
+            <div class="meta-label">Dated</div>
+            <div class="meta-val">{{ buyer_order_date.strftime('%d-%m-%Y') if buyer_order_date else '—' }}</div>
+          </div>
+        </div>
+
+        <!-- Row 5: Transport GST No | Transport Name -->
+        <div class="meta-row">
+          <div class="meta-col-left">
+            <div class="meta-label">Transport GST No</div>
+            <div class="meta-val">—</div>
+          </div>
+          <div class="meta-col-right">
+            <div class="meta-label">Transport Name</div>
+            <div class="meta-val">—</div>
+          </div>
+        </div>
+
+        <!-- Row 6: Dispatch through | Destination -->
+        <div class="meta-row">
+          <div class="meta-col-left">
+            <div class="meta-label">Dispatch through</div>
+            <div class="meta-val">{{ dispatched_through or 'By Road' }}</div>
+          </div>
+          <div class="meta-col-right">
+            <div class="meta-label">Destination</div>
+            <div class="meta-val">{{ destination if (destination and destination != 'None') else '—' }}</div>
+          </div>
+        </div>
+
+        <!-- Row 7: Term of Delivery -->
+        <div class="meta-row meta-row-full">
+          <div class="meta-label">Term of Delivery</div>
+        </div>
+        <div class="delivery-terms-content">{{ notes if (notes and notes != 'None') else '—' }}</div>
+      </div>
+    </div>
+
+    <!-- Items Table -->
+    <table class="items-table">
+      <colgroup>
+        <col style="width: 5%;">
+        <col style="width: 43%;">
+        <col style="width: 11%;">
+        <col style="width: 10%;">
+        <col style="width: 11%;">
+        <col style="width: 7%;">
+        <col style="width: 13%;">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>S.<br>No.</th>
+          <th>Description of Goods</th>
+          <th>HSN</th>
+          <th>Quantity</th>
+          <th>Rate</th>
+          <th>Per</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td class="center">{{ loop.index }}</td>
+          <td class="left"><strong>{{ item.description }}</strong></td>
+          <td class="center">{{ item.hsn_sac or hsn_sac or '—' }}</td>
+          <td class="right">{{ '{:g}'.format(item.quantity) if item.quantity % 1 == 0 else '{:,.3f}'.format(item.quantity) }}</td>
+          <td class="right">{{ '{:,.2f}'.format(item.unit_price) }}</td>
+          <td class="center">{{ item.unit or 'PCS' }}</td>
+          <td class="right">{{ '{:,.2f}'.format(item.amount) }}</td>
+        </tr>
+        {% endfor %}
+
+        {% if discount_amount and discount_amount > 0 %}
+        <tr class="charge-row">
+          <td></td>
+          <td class="left">DISCOUNT{% if discount_mode == 'percentage' %} ({{ discount_value }}%){% endif %}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td class="right">− {{ '{:,.2f}'.format(discount_amount) }}</td>
+        </tr>
+        {% endif %}
+
+        {% if tax_mode == 'gst' and tax_rate %}
+          {% if not is_interstate %}
+          <tr class="charge-row">
+            <td></td>
+            <td class="left">CGST OUTPUT @{{ '{:.2f}'.format(cgst_rate) }}%</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="right">{{ '{:,.2f}'.format(cgst_amount) }}</td>
+          </tr>
+          <tr class="charge-row">
+            <td></td>
+            <td class="left">SGST OUTPUT @ {{ '{:.2f}'.format(sgst_rate) }}%</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="right">{{ '{:,.2f}'.format(sgst_amount) }}</td>
+          </tr>
+          {% else %}
+          <tr class="charge-row">
+            <td></td>
+            <td class="left">IGST OUTPUT @ {{ '{:.2f}'.format(igst_rate) }}%</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="right">{{ '{:,.2f}'.format(igst_amount) }}</td>
+          </tr>
+          {% endif %}
+        {% endif %}
+
+        {% if round_off and round_off != 0 %}
+        <tr class="charge-row">
+          <td></td>
+          <td class="left">ROUND OFF</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td class="right">{{ '{:+.2f}'.format(round_off) }}</td>
+        </tr>
+        {% endif %}
+
+        <tr class="total-row">
+          <td></td>
+          <td colspan="2" class="right"><strong>Total</strong></td>
+          <td class="right"><strong>{{ '{:g}'.format(total_quantity) if total_quantity % 1 == 0 else '{:,.3f}'.format(total_quantity) }}</strong></td>
+          <td></td>
+          <td></td>
+          <td class="right"><strong>{{ '{:,.2f}'.format(total) }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Amount Chargeable in words & E. & O E -->
+    <div class="amount-row">
+      <div class="amount-words-col">
+        <div class="amount-words-label">Amount Chargeable (in words)</div>
+        <div class="amount-words-text">Rs. {{ amount_words }}</div>
+      </div>
+      <div class="eoe-col">E. &amp; O E</div>
+    </div>
+
+    <!-- HSN/SAC Tax Summary Table -->
+    {% if tax_mode == 'gst' and tax_rate %}
+    <table class="tax-table">
+      {% if not is_interstate %}
+      <colgroup>
+        <col style="width: 20%;">
+        <col style="width: 22%;">
+        <col style="width: 11%;">
+        <col style="width: 16%;">
+        <col style="width: 11%;">
+        <col style="width: 16%;">
+        <col style="width: 14%;">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="2">HSN/SAC</th>
+          <th rowspan="2">TAXABLE VALUE</th>
+          <th colspan="2">CGST</th>
+          <th colspan="2">SGST/UTGST</th>
+          <th rowspan="2">TOTAL</th>
+        </tr>
+        <tr>
+          <th>Rate</th>
+          <th>Amount</th>
+          <th>Rate</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in hsn_summary %}
+        <tr>
+          <td class="center">{{ row.hsn_sac }}</td>
+          <td class="right">{{ '{:,.2f}'.format(row.taxable_value) }}</td>
+          <td class="right">{{ '{:.2f}'.format(row.cgst_rate) }}%</td>
+          <td class="right">{{ '{:,.2f}'.format(row.cgst_amount) }}</td>
+          <td class="right">{{ '{:.2f}'.format(row.sgst_rate) }}%</td>
+          <td class="right">{{ '{:,.2f}'.format(row.sgst_amount) }}</td>
+          <td class="right">{{ '{:,.2f}'.format(row.total_tax) }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="tax-total">
+          <td class="right"><strong>Total</strong></td>
+          <td class="right"><strong>{{ '{:,.2f}'.format(net_amount) }}</strong></td>
+          <td></td>
+          <td class="right"><strong>{{ '{:,.2f}'.format(cgst_amount) }}</strong></td>
+          <td></td>
+          <td class="right"><strong>{{ '{:,.2f}'.format(sgst_amount) }}</strong></td>
+          <td class="right"><strong>{{ '{:,.2f}'.format(tax_amount) }}</strong></td>
+        </tr>
+      </tbody>
+      {% else %}
+      <colgroup>
+        <col style="width: 28%;">
+        <col style="width: 28%;">
+        <col style="width: 18%;">
+        <col style="width: 26%;">
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="2">HSN/SAC</th>
+          <th rowspan="2">TAXABLE VALUE</th>
+          <th colspan="2">IGST</th>
+        </tr>
+        <tr>
+          <th>Rate</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in hsn_summary %}
+        <tr>
+          <td class="center">{{ row.hsn_sac }}</td>
+          <td class="right">{{ '{:,.2f}'.format(row.taxable_value) }}</td>
+          <td class="right">{{ '{:.2f}'.format(row.igst_rate) }}%</td>
+          <td class="right">{{ '{:,.2f}'.format(row.igst_amount) }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="tax-total">
+          <td class="right"><strong>Total</strong></td>
+          <td class="right"><strong>{{ '{:,.2f}'.format(net_amount) }}</strong></td>
+          <td></td>
+          <td class="right"><strong>{{ '{:,.2f}'.format(igst_amount) }}</strong></td>
+        </tr>
+      </tbody>
+      {% endif %}
+    </table>
+    <div class="tax-words-bar">
+      Tax Amount (in words) : <strong>Rs. {{ tax_amount_words }}</strong>
+    </div>
+    {% endif %}
+
+    <!-- Company's Bank Details -->
+    <div class="bank-bar">
+      <div class="bank-heading">Company's Bank Details</div>
+      <div class="bank-line">Bank Name &nbsp;: <strong>{{ bank.bank_name if (bank and bank.bank_name) else '—' }}</strong></div>
+      <div class="bank-line">A/c No. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <strong>{{ bank.account_number if (bank and bank.account_number) else '—' }}</strong></div>
+      <div class="bank-line">Branch &amp; IFSC Code : <strong>{{ bank.branch_name if (bank and bank.branch_name) else '—' }}{% if bank and bank.ifsc_code %} &amp; {{ bank.ifsc_code }}{% endif %}</strong></div>
+    </div>
+
+    <!-- Declaration and Signature -->
+    <div class="bottom-section">
+      <div class="declaration-box">
+        <strong>DECLARATION</strong>
+        WE DECLARE THAT THIS {{ 'QUOTATION' if document_type == 'quotation' else 'INVOICE' }} SHOWS THE<br>
+        ACTUAL PRICE OF THE GOODS DESCRIBED AND<br>
+        THAT ALL PARTICULARS ARE TRUE AND CORRECT
+      </div>
+      <div class="signature-box">
+        <div class="signature-company-box">for <strong>{{ (company_name if company_name else (company.name if company else 'JS Enterprise'))|upper }}</strong></div>
+        <div class="signature-label">Authorized Signatory</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

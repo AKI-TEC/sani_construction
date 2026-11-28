@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Attendance records · JS Enterprise{% endblock %}
+{% block content %}
+<header class="page-header"><a class="back" href="{{ url_for('attendance.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">ATTENDANCE</p><h1>Attendance records</h1></div></header>
+<form class="attendance-filter {% if filter_mode == 'custom' %}is-custom{% endif %}" method="get">
+  <select name="range" aria-label="Attendance date range" data-range-select>
+    <option value="all" {% if filter_mode == 'all' %}selected{% endif %}>All records</option>
+    <option value="today" {% if filter_mode == 'today' %}selected{% endif %}>Today</option>
+    <option value="week" {% if filter_mode == 'week' %}selected{% endif %}>This week</option>
+    <option value="month" {% if filter_mode == 'month' %}selected{% endif %}>This month</option>
+    <option value="custom" {% if filter_mode == 'custom' %}selected{% endif %}>Custom range</option>
+  </select>
+  <div class="date-range">
+    <input class="custom-date" type="date" name="start" value="{{ start_date }}" aria-label="Start date">
+    <input class="custom-date" type="date" name="end" value="{{ end_date }}" aria-label="End date">
+  </div>
+  <div class="attendance-entity-filters">
+    <select name="labour_id" aria-label="Employee name">
+      <option value="">All employees</option>
+      {% for labour in labours %}<option value="{{ labour.id }}" {% if labour_id == labour.id %}selected{% endif %}>{{ labour.employee_id or '—' }} · {{ labour.name }}</option>{% endfor %}
+    </select>
+    <select name="project_id" aria-label="Project name">
+      <option value="">All projects</option>
+      {% for project in projects %}<option value="{{ project.id }}" {% if project_id == project.id %}selected{% endif %}>{{ project.project_number or '—' }} · {{ project.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <button class="primary-btn attendance-filter-apply" type="submit"><i data-lucide="sliders-horizontal"></i>Apply filter</button>
+</form>
+<section class="attendance-records">{% for item in records.items %}<article class="attendance-record"><div><small>{{ item.attendance_date.strftime('%d %b %Y') }} · {{ item.project.name }}</small><strong>{{ item.labour.name }}</strong><span>{{ item.work_time }}</span></div><b>₹{{ '{:,.2f}'.format(item.calculated_rate) }}</b></article>{% else %}<div class="empty-list">No attendance records for this date range.</div>{% endfor %}</section>
+{% if records.pages > 1 %}
+<nav class="attendance-pagination" aria-label="Attendance record pages">
+  {% if records.has_prev %}<a href="{{ url_for('attendance.records', page=records.prev_num, range=filter_mode, start=start_date, end=end_date, labour_id=labour_id, project_id=project_id) }}" aria-label="Previous page"><i data-lucide="chevron-left"></i></a>{% endif %}
+  <span>Page {{ records.page }} of {{ records.pages }}</span>
+  {% if records.has_next %}<a href="{{ url_for('attendance.records', page=records.next_num, range=filter_mode, start=start_date, end=end_date, labour_id=labour_id, project_id=project_id) }}" aria-label="Next page"><i data-lucide="chevron-right"></i></a>{% endif %}
+</nav>
+{% endif %}
+<script>
+  const attendanceFilter = document.querySelector('.attendance-filter');
+  const rangeSelect = document.querySelector('[data-range-select]');
+  const entityFilters = attendanceFilter.querySelectorAll('.attendance-entity-filters select');
+
+  rangeSelect.addEventListener('change', function () {
+    const isCustom = this.value === 'custom';
+    attendanceFilter.classList.toggle('is-custom', isCustom);
+    if (!isCustom) attendanceFilter.requestSubmit();
+  });
+
+  entityFilters.forEach(function (select) {
+    select.addEventListener('change', function () {
+      if (rangeSelect.value !== 'custom') attendanceFilter.requestSubmit();
+    });
+  });
+</script>
+{% endblock %}

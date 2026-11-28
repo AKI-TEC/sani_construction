@@ -1,0 +1,35 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Flask app",
+			"type": "shell",
+			"command": "C:/Python314/python.exe",
+			"args": [
+				"-m",
+				"flask",
+				"--app",
+				"run.py",
+				"run",
+				"--debug"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Open App in Built-in Browser",
+			"command": "${input:openSimpleBrowser}",
+			"problemMatcher": []
+		}
+	],
+	"inputs": [
+		{
+			"id": "openSimpleBrowser",
+			"type": "command",
+			"command": "simpleBrowser.show",
+			"args": [
+				"http://127.0.0.1:5000"
+			]
+		}
+	]
+}

@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · {{ company.name if company else 'Sani Construction' }}{% endblock %}
+{% block content %}
+<style>
+  /* Ambient animated background orbs — Sani Construction Navy & Amber Gold */
+  .dash-ambient { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .dash-ambient .amb-orb { position:absolute; border-radius:50%; filter:blur(75px); opacity:.40; animation:ambFloat 14s ease-in-out infinite alternate; }
+  .dash-ambient .amb-1 { top:-8%; left:-6%; width:360px; height:360px; background:radial-gradient(circle,#0d4a8a 0%,transparent 70%); }
+  .dash-ambient .amb-2 { top:26%; right:-8%; width:320px; height:320px; background:radial-gradient(circle,#f59e0b 0%,transparent 70%); animation-duration:18s; animation-delay:-4s; }
+  .dash-ambient .amb-3 { bottom:-10%; left:25%; width:380px; height:380px; background:radial-gradient(circle,#0284c7 0%,transparent 70%); animation-duration:20s; animation-delay:-8s; }
+  .theme-dark .dash-ambient .amb-orb { opacity:.24; }
+
+  @keyframes ambFloat {
+    0% { transform:translate3d(0,0,0) scale(1); }
+    50% { transform:translate3d(24px,-18px,0) scale(1.08); }
+    100% { transform:translate3d(-18px,22px,0) scale(.95); }
+  }
+  @keyframes dashSlideDown {
+    from { opacity:0; transform:translateY(-18px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes dashHeroIn {
+    from { opacity:0; transform:translateY(16px) scale(.98); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes dashCardIn {
+    from { opacity:0; transform:translateY(24px) scale(.95); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes heroShimmer {
+    0% { transform:translateX(-140%) skewX(-18deg); }
+    45%, 100% { transform:translateX(220%) skewX(-18deg); }
+  }
+  @keyframes sparkleFloat {
+    0%, 100% { transform:translateY(0) rotate(0deg) scale(1); box-shadow:0 0 0 0 rgba(255,255,255,.28); }
+    50% { transform:translateY(-5px) rotate(10deg) scale(1.06); box-shadow:0 10px 26px -4px rgba(255,255,255,.38); }
+  }
+  @keyframes heroOrbit {
+    from { transform:rotate(0deg); }
+    to { transform:rotate(360deg); }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform:scale(1); opacity:1; }
+    50% { transform:scale(1.55); opacity:.4; }
+  }
+
+  /* Topbar & Brand */
+  .topbar { animation:dashSlideDown .6s cubic-bezier(.22,1,.36,1) both; align-items:center; }
+  .company-home-brand { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .company-home-brand img {
+    width:118px; height:58px; object-fit:contain; padding:5px 9px; border-radius:15px;
+    background:#fff; box-shadow:0 10px 24px rgba(11,59,110,.22), 0 0 0 1.5px rgba(245,158,11,.42);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+  }
+  .company-home-brand:hover img {
+    transform:scale(1.06) translateY(-2px);
+    box-shadow:0 14px 30px rgba(11,59,110,.32), 0 0 0 2px #f59e0b;
+  }
+  .company-home-brand small { display:flex; align-items:center; gap:6px; color:#d97706; font-size:10px; font-weight:800; letter-spacing:.14em; }
+  .theme-dark .company-home-brand small { color:#fbbf24; }
+  .company-home-brand small::before {
+    content:''; width:6px; height:6px; border-radius:50%; background:#f59e0b;
+    box-shadow:0 0 8px #f59e0b; animation:pulseDot 2.2s ease-in-out infinite;
+  }
+  .company-home-brand strong { display:block; margin-top:4px; font:800 18px 'Plus Jakarta Sans'; letter-spacing:.01em; }
+
+  /* Animated Avatar / User Badge aligned to right edge without cropping */
+  .avatar {
+    position:relative; overflow:hidden; flex-shrink:0;
+    width:72px!important; height:48px!important; border-radius:14px!important;
+    background:#fff!important; color:#0b3b6e!important; font-weight:800; padding:4px 7px;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+    box-shadow:0 0 0 2px rgba(245,158,11,.48), 0 8px 20px rgba(11,59,110,.25);
+  }
+  .avatar:hover { transform:scale(1.08) translateY(-2px); box-shadow:0 0 0 3px #f59e0b, 0 12px 26px rgba(245,158,11,.38); }
+  .avatar img { width:100%; height:100%; object-fit:contain!important; border-radius:8px; }
+
+  /* Hero Card — Sani Construction Royal Navy & Amber Gold */
+  .hero-card {
+    position:relative; overflow:hidden;
+    background:linear-gradient(128deg,#072344 0%,#0b3b6e 52%,#135ca3 100%)!important;
+    border:1px solid rgba(251,191,36,.28)!important;
+    animation:dashHeroIn .7s .08s cubic-bezier(.22,1,.36,1) both;
+    transition:transform .35s ease, box-shadow .35s ease;
+    box-shadow:0 20px 44px -10px rgba(7,35,68,.52), inset 0 1px 0 rgba(255,255,255,.22)!important;
+  }
+  .hero-card p { color:#fcd34d!important; font-weight:700; letter-spacing:.03em; }
+  .hero-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 26px 52px -10px rgba(11,59,110,.65), 0 0 0 1px rgba(251,191,36,.45), inset 0 1px 0 rgba(255,255,255,.35)!important;
+  }
+  .hero-card::before {
+    content:''; position:absolute; top:0; left:0; width:55%; height:100%;
+    background:linear-gradient(90deg,transparent,rgba(251,191,36,.16),transparent);
+    animation:heroShimmer 6.5s ease-in-out infinite; pointer-events:none;
+  }
+  .hero-card::after {
+    content:''; position:absolute; right:-48px; bottom:-58px; width:165px; height:165px;
+    border:24px dashed rgba(251,191,36,.20)!important; border-radius:50%;
+    animation:heroOrbit 28s linear infinite; pointer-events:none;
+  }
+  .hero-card > div { position:relative; z-index:1; }
+  .hero-card > i, .hero-card > svg {
+    position:relative; z-index:1;
+    background:rgba(245,158,11,.22)!important; color:#fde68a!important;
+    animation:sparkleFloat 3.6s ease-in-out infinite;
+    backdrop-filter:blur(8px); border:1px solid rgba(251,191,36,.42);
+  }
+
+  /* Module Section & Interactive 3D Cards */
+  .module-section { margin-top:28px; }
+  .section-head { animation:dashHeroIn .65s .15s cubic-bezier(.22,1,.36,1) both; }
+  .section-head span {
+    padding:4px 12px; border-radius:999px; font-size:11px; font-weight:700;
+    background:rgba(245,158,11,.14); color:#d97706; border:1px solid rgba(245,158,11,.32);
+  }
+  .theme-dark .section-head span {
+    background:rgba(251,191,36,.14); color:#fbbf24; border-color:rgba(251,191,36,.32);
+  }
+
+  .module {
+    --mx:50%; --my:50%; --rx:0deg; --ry:0deg;
+    --accent:#0b3b6e; --accent-soft:rgba(11,59,110,.15);
+    position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;
+    animation:dashCardIn .65s cubic-bezier(.22,1,.36,1) both;
+    animation-delay:var(--d, 0.1s);
+    transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+    transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .3s ease, background .3s ease;
+    will-change:transform;
+  }
+  .module > i, .module > svg {
+    background:rgba(11,59,110,.09); color:var(--accent);
+  }
+  .theme-dark .module:not(.active) > i, .theme-dark .module:not(.active) > svg {
+    background:rgba(255,255,255,.06); color:var(--accent);
+  }
+  .module.active {
+    background:linear-gradient(140deg,#08284d 0%,#0b3b6e 55%,#145da8 100%)!important;
+    border-color:rgba(251,191,36,.38)!important;
+    box-shadow:0 16px 34px -8px rgba(8,40,77,.48)!important;
+  }
+  .module.active > i, .module.active > svg {
+    background:linear-gradient(135deg,#f59e0b,#fbbf24)!important; color:#072344!important;
+  }
+  .module.active small { color:#cbd5e1!important; }
+
+  /* Per-module accent palette tailored to Sani Construction */
+  .module:nth-child(1) { --d:.10s; --accent:#f59e0b; --accent-soft:rgba(245,158,11,.20); }
+  .module:nth-child(2) { --d:.15s; --accent:#ea580c; --accent-soft:rgba(234,88,12,.16); }
+  .module:nth-child(3) { --d:.20s; --accent:#10b981; --accent-soft:rgba(16,185,129,.16); }
+  .module:nth-child(4) { --d:.25s; --accent:#0284c7; --accent-soft:rgba(2,132,199,.16); }
+  .module:nth-child(5) { --d:.30s; --accent:#e11d48; --accent-soft:rgba(225,29,72,.16); }
+  .module:nth-child(6) { --d:.35s; --accent:#0d9488; --accent-soft:rgba(13,148,136,.16); }
+  .module:nth-child(7) { --d:.40s; --accent:#2563eb; --accent-soft:rgba(37,99,235,.16); }
+  .module:nth-child(8) { --d:.45s; --accent:#d97706; --accent-soft:rgba(217,119,6,.16); }
+  .module:nth-child(9) { --d:.50s; --accent:#475569; --accent-soft:rgba(71,85,105,.18); }
+  .theme-dark .module:nth-child(9) { --accent:#38bdf8; --accent-soft:rgba(56,189,248,.16); }
+
+  /* Cursor spotlight overlay inside every card */
+  .module::before {
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0;
+    background:radial-gradient(240px circle at var(--mx) var(--my), var(--accent-soft), transparent 72%);
+    transition:opacity .3s ease;
+  }
+  /* Animated bottom accent bar */
+  .module::after {
+    content:''; position:absolute; left:16px; right:16px; bottom:0; height:3px;
+    border-radius:3px 3px 0 0; background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    transform:scaleX(0); opacity:0; transition:transform .35s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+  }
+  .module:hover::before { opacity:1; }
+  .module:hover::after { transform:scaleX(1); opacity:1; }
+  .module:hover {
+    transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.015);
+    box-shadow:0 18px 36px -8px rgba(68,52,135,.22), 0 0 0 1px var(--accent)!important;
+  }
+  .theme-dark .module:hover {
+    box-shadow:0 20px 40px -8px rgba(0,0,0,.55), 0 0 26px -4px var(--accent-soft), 0 0 0 1px var(--accent)!important;
+  }
+
+  /* Icon animation inside cards */
+  .module > i, .module > svg {
+    position:relative; z-index:1;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), background .3s ease, color .3s ease, box-shadow .3s ease;
+  }
+  .module:not(.active):hover > i, .module:not(.active):hover > svg {
+    transform:scale(1.14) rotate(-6deg);
+    background:var(--accent)!important; color:#fff!important;
+    box-shadow:0 8px 18px -3px var(--accent-soft);
+  }
+  .module.active:hover > i, .module.active:hover > svg {
+    transform:scale(1.14) rotate(-6deg);
+    box-shadow:0 8px 20px rgba(255,255,255,.32);
+  }
+
+  /* Hover action indicator on all modules */
+  .module b {
+    display:inline-flex!important; align-items:center; gap:4px; margin-top:10px;
+    font-size:11px; font-weight:700; color:var(--accent);
+    opacity:0; transform:translateX(-8px);
+    transition:opacity .28s ease, transform .28s cubic-bezier(.22,1,.36,1);
+  }
+  .module.active b { opacity:1; transform:none; color:#fff; }
+  .module:hover b { opacity:1; transform:translateX(0); }
+  .module b svg { width:14px; height:14px; transition:transform .25s ease; }
+  .module:hover b svg { transform:translate(2px,-2px); }
+
+  @media (min-width:900px){.topbar{padding-right:530px;margin-bottom:16px}.company-home-brand{margin-bottom:13px}.hero-card{min-height:108px}.module-section{margin-top:20px}.module-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.module{min-height:132px;padding:16px;border-radius:19px}.module>i,.module>svg{width:38px;height:38px;padding:9px}.module strong{margin-top:10px;font-size:14px}.module small{font-size:11px}.module.active b{margin-top:9px}.section-head{margin-bottom:10px}}
+  @media (min-width:1200px){.module-grid{gap:14px}.module{min-height:138px;padding:17px}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="dash-ambient" aria-hidden="true">
+  <div class="amb-orb amb-1"></div>
+  <div class="amb-orb amb-2"></div>
+  <div class="amb-orb amb-3"></div>
+</div>
+
+<header class="topbar"><div><div class="company-home-brand"><img src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}" alt="{{ company.name if company else 'Sani Construction' }} logo"><div><small>YOUR WORKSPACE</small><strong>{{ company.name if company else 'Sani Construction' }}</strong></div></div><p class="eyebrow">GOOD TO SEE YOU</p><h1>{{ current_user.username }}</h1></div><div class="avatar">{% if current_user.avatar_path %}<img src="{{ url_for('static', filename=current_user.avatar_path) }}" alt="{{ current_user.username }} profile photo">{% else %}{{ current_user.username[0]|upper }}{% endif %}</div></header>
+<section class="hero-card"><div><p>{{ company.name if company else 'Sani Construction' }} · every rupee, clear</p><h2>What would you like<br>to manage today?</h2></div><i data-lucide="sparkles"></i></section>
+<section class="module-section"><div class="section-head"><h2>Your workspace</h2><span>9 modules</span></div><div class="module-grid"><a class="module active" href="{{ url_for('expenses.new') }}"><i data-lucide="wallet-cards"></i><div><strong>Expense</strong><small>Log a transaction</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('labour.index') }}"><i data-lucide="hard-hat"></i><div><strong>Labour</strong><small>Manage your team</small></div><b>Explore <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('attendance.index') }}"><i data-lucide="calendar-check"></i><div><strong>Attendance</strong><small>Record work time</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('sales.index') }}"><i data-lucide="chart-no-axes-combined"></i><div><strong>Sales</strong><small>Quotes and invoices</small></div><b>Manage <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('purchases.index') }}"><i data-lucide="shopping-cart"></i><div><strong>Purchase</strong><small>Supplier bills and GST input</small></div><b>Track <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('gst.index') }}"><i data-lucide="receipt-indian-rupee"></i><div><strong>GST</strong><small>Returns, ledgers, exports</small></div><b>View <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('projects.index') }}"><i data-lucide="folder-kanban"></i><div><strong>Projects</strong><small>Project delivery</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('accounting.index') }}"><i data-lucide="landmark"></i><div><strong>Accounting</strong><small>Financial control centre</small></div><b>Review <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('settings.index') }}"><i data-lucide="settings-2"></i><div><strong>Settings</strong><small>Company configuration</small></div><b>Configure <i data-lucide="arrow-up-right"></i></b></a></div></section>
+
+<script>
+  // Interactive 3D tilt & cursor-following spotlight for dashboard module cards
+  document.querySelectorAll('.module').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = (((y - rect.height / 2) / rect.height) * -8).toFixed(2) + 'deg';
+      const ry = (((x - rect.width / 2) / rect.width) * 8).toFixed(2) + 'deg';
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      card.style.setProperty('--rx', rx);
+      card.style.setProperty('--ry', ry);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+</script>
+{% endblock %}

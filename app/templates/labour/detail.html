@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ labour.name }} · Labour{% endblock %}
+{% block content %}
+<style>
+  .profile-quick-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+  .profile-quick-actions .primary-btn, .profile-quick-actions .secondary-btn { width:100%; margin-top:0; padding:0 10px; font-size:12px; }
+  @media (max-width:380px) { .profile-quick-actions { grid-template-columns:1fr; } }
+</style>
+<header class="page-header"><a class="back" href="{{ url_for('labour.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">EMPLOYEE PROFILE</p><h1>Labour details</h1></div></header>
+<section class="labour-profile glass">
+  <div class="profile-initial">{{ labour.name[0]|upper }}</div><small>{{ labour.employee_id }}</small><h2>{{ labour.name }}</h2><span class="status-dot">Active</span>
+  <div class="detail-grid"><div><span>Wages type</span><strong>{{ labour.wages_type }}</strong></div><div><span>Wages</span><strong>₹{{ '{:,.2f}'.format(labour.wages) }}</strong></div></div>
+  <div class="profile-quick-actions">
+    <a class="primary-btn" href="{{ url_for('labour.accounts', employee_id=labour.employee_id) }}"><i data-lucide="landmark"></i>Accounts</a>
+    <a class="secondary-btn" href="{{ url_for('labour.attendance', employee_id=labour.employee_id) }}"><i data-lucide="calendar-check"></i>Attendance</a>
+  </div>
+  <a class="secondary-btn" href="{{ url_for('labour.edit', employee_id=labour.employee_id) }}"><i data-lucide="pencil"></i>Edit labour</a>
+  <a class="secondary-btn" href="{{ url_for('labour.index') }}">Back to labour list</a>
+</section>
+{% endblock %}

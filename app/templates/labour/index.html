@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Labour · JS Enterprise{% endblock %}
+{% block content %}
+<header class="page-header"><a class="back" href="{{ url_for('dashboard.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">TEAM DIRECTORY</p><h1>Labour</h1></div></header>
+<section class="labour-toolbar glass"><div><span>Total labour</span><strong>{{ labours|length }}</strong></div><a class="primary-btn" href="{{ url_for('labour.new') }}"><i data-lucide="user-plus"></i>Add labour</a></section>
+<form class="labour-search" method="get"><i data-lucide="search"></i><input name="q" value="{{ search }}" placeholder="Search employee ID or name"><button type="submit">Search</button></form>
+<section class="labour-list">{% for labour in labours %}
+  <article class="labour-card labour-card-clickable" data-profile-url="{{ url_for('labour.detail', employee_id=labour.employee_id) }}" tabindex="0" aria-label="Open profile for {{ labour.name }}">
+    <div class="labour-badge">{{ labour.name[0]|upper }}</div>
+    <div><small>{{ labour.employee_id }}</small><strong>{{ labour.name }}</strong><span>{{ labour.wages_type or 'Not set' }} wages</span></div>
+    <div class="labour-actions"><a class="secondary-btn" href="{{ url_for('labour.attendance', employee_id=labour.employee_id) }}"><i data-lucide="calendar-check"></i>Attendance</a><a class="secondary-btn" href="{{ url_for('labour.accounts', employee_id=labour.employee_id) }}"><i data-lucide="landmark"></i>Accounts</a></div>
+    <span class="labour-open" aria-hidden="true"><i data-lucide="chevron-right"></i></span>
+  </article>
+{% else %}<div class="empty-list">No labour records found. Add your first team member.</div>{% endfor %}</section>
+<script>
+  document.querySelectorAll('.labour-card-clickable').forEach((card) => {
+    const openProfile = () => window.location.assign(card.dataset.profileUrl);
+    card.addEventListener('click', (event) => { if (!event.target.closest('a, button, input, select, textarea')) openProfile(); });
+    card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProfile(); } });
+  });
+</script>
+{% endblock %}

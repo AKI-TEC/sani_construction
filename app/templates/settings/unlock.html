@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Unlock settings · JS Enterprise{% endblock %}
+{% block content %}
+<header class="page-header"><a class="back" href="{{ url_for('settings.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">SECURITY CHECK</p><h1>Unlock settings</h1></div></header>
+<section class="settings-unlock glass"><i data-lucide="lock-keyhole"></i><h2>{{ 'User password required' if target == 'profile' else 'Admin password required' }}</h2><p>{{ 'Enter your password to edit your user profile and security details.' if target == 'profile' else 'Enter your admin password to make changes to company, tax, bank, and document settings.' }}</p><form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ target }}"><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><button class="primary-btn" type="submit"><i data-lucide="unlock"></i>Unlock settings</button></form></section>
+{% endblock %}

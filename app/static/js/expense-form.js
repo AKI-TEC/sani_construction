@@ -1,0 +1,9 @@
+(() => {
+ const category = document.querySelector('#category'), target = document.querySelector('#dynamic-fields'), common = document.querySelector('#common-fields');
+ if (!category) return;
+ const selectOptions = (values, optional=false) => `<option value="">${optional ? 'Skip / no project' : 'Select an option'}</option>${values.split(',').map(v=>`<option value="${v}">${v}</option>`).join('')}`;
+ const relational = (type, optional) => { const ids = type==='labour' ? LABOURS : PROJECTS, names = type==='labour' ? LABOUR_NAMES : PROJECT_NAMES; return `<select name="${type}_id" ${optional?'':'required'}>${optional?'<option value="">Skip / no project</option>':'<option value="">Select an option</option>'}${ids.map((id,i)=>`<option value="${id}">${names[i]}</option>`).join('')}</select>`; };
+ function render(){ const def = EXPENSE_CONFIG.find(x=>x.code===category.value); if(!def){target.innerHTML='<div class="form-hint"><i data-lucide="hand-pointer"></i><span>Choose a type above to reveal only the fields you need.</span></div>'; common.classList.add('hidden'); lucide.createIcons(); return;}
+ target.innerHTML=def.fields.map(([key,label,type,options,required])=>`<label class="field-label">${label}${type==='select'?`<select name="${key}" ${required?'required':''}>${selectOptions(options,!required)}</select>`:type==='labour'||type==='project'?relational(type,!required):`<input name="${key}" type="text" ${required?'required':''} placeholder="Enter ${label.toLowerCase()}">`}</label>`).join(''); common.classList.remove('hidden'); common.querySelector('[name=amount]').required=true; lucide.createIcons(); }
+ category.addEventListener('change',render); document.querySelector('#expense-form').addEventListener('submit',e=>{const btn=e.currentTarget.querySelector('.save-btn'); if(e.currentTarget.checkValidity()){btn.disabled=true;btn.innerHTML='Saving…';}}); render();
+})();

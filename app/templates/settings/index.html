@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Company settings · JS Enterprise{% endblock %}
+{% block content %}
+<header class="page-header">
+  <a class="back" href="{{ url_for('dashboard.index') }}"><i data-lucide="chevron-left"></i></a>
+  <div><p class="eyebrow">GLOBAL CONFIGURATION</p><h1>Company settings</h1></div>
+  {% if current_user.role == 'admin' %}
+  <a class="header-icon" href="{{ url_for('settings.edit') if settings_unlocked else url_for('settings.unlock') }}" aria-label="Edit settings"><i data-lucide="{{ 'pencil' if settings_unlocked else 'lock' }}"></i></a>
+  {% endif %}
+</header>
+<section class="company-hero glass">
+  <img src="{{ url_for('static', filename=(company.logo_path if company and company.logo_path else 'images/js-enterprise-logo.png')) }}" alt="{{ company.name if company and company.name else 'Company' }}">
+  <div><h2>{{ company.name if company and company.name else 'No company configured' }}</h2><p>{{ (company.business_type if company and company.business_type else 'Company profile') }} · {{ (company.address.city if company and company.address and company.address.city else '') }}</p></div>
+</section>
+<section class="setting-overview">
+  <div class="glass"><span>Country</span><strong>{{ company.address.country_code if company and company.address else 'IN' }}</strong></div>
+  <div class="glass"><span>Currency</span><strong>{{ company.financial.currency_code if company and company.financial else 'INR' }} ({{ company.financial.currency_symbol if company and company.financial else '₹' }})</strong></div>
+  <div class="glass"><span>Timezone</span><strong>{{ company.financial.timezone if company and company.financial else 'Asia/Kolkata' }}</strong></div>
+  <div class="glass"><span>Financial year</span><strong>Apr – Mar</strong></div>
+</section>
+<section class="settings-list glass">
+  {% for icon,title,detail in [('building-2','Company Information','Business identity and registration'),('map-pin','Address & Contact','Address, phone and email'),('indian-rupee','Country & Currency','Currency, timezone and regional formats'),('receipt-text','Tax & GST Configuration','GSTIN, PAN and tax preferences'),('landmark','Bank Accounts','Payment and bank details'),('file-text','Quotation & Invoices','Document numbering and templates'),('palette','Branding','Logo, document colors and footer')] %}
+  <a href="{{ url_for('settings.edit') if settings_unlocked and current_user.role == 'admin' else (url_for('settings.unlock') if current_user.role == 'admin' else '#') }}">
+    <i data-lucide="{{ icon }}"></i><div><strong>{{ title }}</strong><span>{{ detail }}</span></div><i data-lucide="{{ 'chevron-right' if settings_unlocked else 'lock' }}"></i>
+  </a>
+  {% endfor %}
+  <a href="{{ url_for('settings.profile') if settings_unlocked else url_for('settings.unlock', next='profile') }}">
+    <i data-lucide="circle-user-round"></i><div><strong>User profile</strong><span>Photo, username, email, and password</span></div><i data-lucide="{{ 'chevron-right' if settings_unlocked else 'lock' }}"></i>
+  </a>
+</section>
+{% endblock %}

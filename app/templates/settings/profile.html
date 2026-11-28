@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}User profile · JS Enterprise{% endblock %}
+{% block content %}
+<style>
+  .user-profile-form { max-width:760px; margin:0 auto; }
+  .profile-photo-preview { display:grid; place-items:center; width:82px; height:82px; overflow:hidden; border-radius:50%; background:#eee9ff; color:var(--primary); font:800 30px 'Plus Jakarta Sans'; }
+  .profile-photo-preview img { width:100%; height:100%; object-fit:cover; }
+  .settings-help { margin:0; color:var(--muted); font-size:13px; }
+</style>
+<header class="page-header"><a class="back" href="{{ url_for('settings.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">PERSONAL SETTINGS</p><h1>User profile</h1></div></header>
+<form method="post" enctype="multipart/form-data" class="settings-form user-profile-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <section class="glass"><h2>Profile</h2><div class="profile-photo-preview">{% if current_user.avatar_path %}<img src="{{ url_for('static', filename=current_user.avatar_path) }}" alt="{{ current_user.username }}">{% else %}<span>{{ current_user.username[0]|upper }}</span>{% endif %}</div><label>Profile photo<input name="avatar" type="file" accept="image/png,image/jpeg,image/webp"></label><label>Username<input name="username" required value="{{ current_user.username }}"></label><label>Email<input name="email" type="email" required value="{{ current_user.email }}"></label></section>
+  <section class="glass"><h2>Update password</h2><p class="settings-help">Leave these fields empty to keep your current password.</p><label>New password<input name="new_password" type="password" autocomplete="new-password" minlength="8"></label><label>Confirm new password<input name="confirm_password" type="password" autocomplete="new-password" minlength="8"></label></section>
+  <div class="sticky-save"><button class="primary-btn" type="submit"><i data-lucide="save"></i>Save profile</button></div>
+</form>
+{% endblock %}

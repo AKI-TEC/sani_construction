@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ quotation.quotation_number }} · JS Enterprise{% endblock %}
+{% block content %}
+{% set current_step = 0 %}
+{% if quotation.invoice and quotation.invoice.status == 'paid' %}{% set current_step = 4 %}{% elif quotation.invoice %}{% set current_step = 3 %}{% elif quotation.status != 'draft' or quotation.sales_order %}{% set current_step = 1 %}{% endif %}
+<header class="page-header"><a class="back" href="{{ url_for('sales.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">{{ 'TAX INVOICE' if quotation.invoice else 'QUOTATION' }} {{ quotation.status|replace('_',' ')|upper }}</p><h1>{{ quotation.invoice.invoice_number if quotation.invoice else quotation.quotation_number }}</h1></div></header>
+<section class="sales-timeline glass" aria-label="Quotation progress"><div class="timeline-heading"><div><p class="eyebrow">LIVE STATUS</p><h2>Quote to payment</h2></div><span class="timeline-current">{% if quotation.status == 'rejected' %}Quotation rejected{% elif current_step == 0 %}Awaiting confirmation{% elif current_step == 1 %}Confirmed{% elif current_step == 3 %}Invoice issued{% else %}Paid{% endif %}</span></div><div class="timeline-track">{% for label, icon in [('Quotation created','file-plus-2'),('Quotation confirmed','badge-check'),('Invoice created','file-check-2'),('Invoice issued','receipt-text'),('Paid','circle-dollar-sign')] %}{% set completed = loop.index0 <= current_step %}<div class="timeline-step {% if completed %}is-complete{% else %}is-upcoming{% endif %}"><span class="timeline-dot"><i data-lucide="{{ icon if completed else 'x-circle' }}"></i></span><span class="timeline-label">{{ label }}</span>{% if not loop.last %}<span class="timeline-connector"></span>{% endif %}</div>{% endfor %}</div></section>
+<section class="conversion-actions quotation-actions">
+  <a class="secondary-btn" href="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" target="_blank"><i data-lucide="printer"></i>{{ 'Print invoice' if quotation.invoice else 'Print quotation' }}</a>
+  {% if quotation.sales_order %}<a class="secondary-btn" href="{{ url_for('sales.order_print', order_id=quotation.sales_order.id) }}" target="_blank"><i data-lucide="printer"></i>Print sales order</a>{% endif %}
+  <button class="secondary-btn" type="button" onclick="shareQuotation()"><i data-lucide="share-2"></i>Share {{ 'invoice' if quotation.invoice else 'quotation' }} PDF</button>
+  {% if quotation.invoice %}<a class="primary-btn" href="{{ url_for('accounting.index') }}"><i data-lucide="landmark"></i>{{ 'View payment status' if quotation.invoice.status == 'paid' else 'Accept payment in Accounting' }}</a>{% endif %}
+  {% if not quotation.invoice and quotation.status != 'rejected' %}
+  <a class="secondary-btn" href="{{ url_for('sales.edit_quotation', quotation_id=quotation.id) }}"><i data-lucide="pencil"></i>Edit quotation</a>
+  <form method="post" action="{{ url_for('sales.create_invoice', quotation_id=quotation.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="primary-btn" type="submit"><i data-lucide="clipboard-check"></i>Confirm &amp; create invoice</button></form>
+  <form method="post" action="{{ url_for('sales.reject_quotation', quotation_id=quotation.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger-btn" type="submit"><i data-lucide="x-circle"></i>Reject quotation</button></form>
+  {% endif %}
+</section>
+{% if quotation.invoice %}<section class="conversion-card glass"><i data-lucide="file-check-2"></i><div><strong>Quotation confirmed and invoiced</strong><span>Invoice {{ quotation.invoice.invoice_number }} was created automatically.</span></div></section>{% elif quotation.sales_order %}<section class="conversion-card glass"><i data-lucide="check-circle-2"></i><div><strong>Quotation confirmed</strong><span>Sales order {{ quotation.sales_order.order_number }} has been created.</span></div></section>{% elif quotation.status == 'rejected' %}<section class="conversion-card rejected glass"><i data-lucide="x-circle"></i><div><strong>Quotation rejected</strong><span>No sales order was created.</span></div></section>{% else %}<section class="conversion-card pending glass"><i data-lucide="clock-3"></i><div><strong>Awaiting customer confirmation</strong><span>Share the quotation PDF, then confirm or reject it when the customer responds.</span></div></section>{% endif %}
+<section class="quotation-preview-section" aria-labelledby="quotation-preview-title">
+  <div class="section-head quotation-preview-heading">
+    <div><p class="eyebrow">DOCUMENT PREVIEW</p><h2 id="quotation-preview-title">{{ 'Tax invoice' if quotation.invoice else 'Quotation' }} preview</h2></div>
+    <a class="secondary-btn" href="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Open full preview</a>
+  </div>
+  <div class="quotation-preview-frame glass">
+    <iframe src="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" title="Preview of {{ 'tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'quotation ' ~ quotation.quotation_number }}" loading="lazy"></iframe>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>
+function shareQuotation(){const url=`${window.location.origin}{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}`;const data={title:'{{ 'Tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'Quotation ' ~ quotation.quotation_number }}',text:'{{ 'Tax invoice' if quotation.invoice else 'Quotation' }} from JS Enterprise',url};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>alert('{{ 'Invoice' if quotation.invoice else 'Quotation' }} PDF link copied.'))}else{window.open(url,'_blank')}}
+</script>{% endblock %}

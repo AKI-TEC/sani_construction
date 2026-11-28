@@ -1,0 +1,1 @@
+@media(max-width:680px){.payment-history-row{grid-template-columns:50px minmax(0,1fr) 90px;align-items:center;gap:12px}.payment-date{grid-column:1;grid-row:1}.payment-history-info{grid-column:2;grid-row:1}.payment-history-amount{grid-column:3;grid-row:1;align-self:center;margin:0;text-align:right;font-size:15px;line-height:1.2;white-space:nowrap}}

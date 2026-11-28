@@ -1,0 +1,1 @@
+.attendance-rate{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}.attendance-rate span{color:var(--muted);font-size:10px;font-weight:600}.attendance-rate strong{color:var(--primary);font-size:12px}@media(max-width:480px){.attendance-rate span{font-size:8px}.attendance-rate strong{font-size:10px}}

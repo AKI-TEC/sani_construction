@@ -1,0 +1,5 @@
+.expense-history-header { align-items: center; }
+.credit-sales-page-link { min-height: 40px; padding: 0 14px; white-space: nowrap; }
+.credit-sales-page-link i { width: 16px; }
+.credit-sale-transaction b { color: #087853; }
+@media (max-width: 520px) { .expense-history-header { flex-wrap: wrap; } .expense-history-header > div { min-width: calc(100% - 58px); } .credit-sales-page-link { width: 100%; } }
