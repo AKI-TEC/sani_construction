@@ -81,6 +81,9 @@ def _quotation_values(form):
     tax_mode = form.get("tax_mode", "gst").strip().lower()
     if tax_mode not in {"simple", "gst"}:
         raise ValueError("Choose Simple Sales or GST Sales.")
+    customer_gstin = _text(form, "customer_gstin")
+    if tax_mode == "gst" and not customer_gstin:
+        raise ValueError("Customer GSTIN is required for GST Sales.")
     try:
         quotation_date = date.fromisoformat(form.get("quotation_date", ""))
     except ValueError:
@@ -151,7 +154,7 @@ def _quotation_values(form):
         "customer_email": form.get("customer_email", "").strip() or None,
         "customer_phone": form.get("customer_phone", "").strip() or None,
         "customer_address": _text(form, "customer_address"),
-        "customer_gstin": _text(form, "customer_gstin"),
+        "customer_gstin": customer_gstin,
         "customer_state": _text(form, "customer_state"),
         "customer_state_code": _text(form, "customer_state_code"),
         "shipping_name": _text(form, "shipping_name") or customer_name,
@@ -167,6 +170,7 @@ def _quotation_values(form):
         "dispatched_through": _text(form, "dispatched_through"),
         "destination": _text(form, "destination"),
         "payment_terms": _text(form, "payment_terms"),
+        "delivery_terms": _text(form, "delivery_terms"),
         "hsn_sac": hsn_sac,
         "quotation_date": quotation_date,
         "valid_until": valid_until,
@@ -350,7 +354,7 @@ def edit_quotation(quotation_id):
     if request.method == "POST":
         try:
             values = _quotation_values(request.form)
-            for field in ("customer_name", "customer_email", "customer_phone", "customer_address", "customer_gstin", "customer_state", "customer_state_code", "shipping_name", "shipping_address", "shipping_gstin", "shipping_state", "shipping_state_code", "buyer_order_number", "buyer_order_date", "delivery_note", "delivery_note_date", "dispatch_doc_no", "dispatched_through", "destination", "payment_terms", "hsn_sac", "quotation_date", "valid_until", "discount_mode", "discount_value", "discount_amount", "net_amount", "tax_mode", "tax_rate", "subtotal", "tax_amount", "total", "notes"):
+            for field in ("customer_name", "customer_email", "customer_phone", "customer_address", "customer_gstin", "customer_state", "customer_state_code", "shipping_name", "shipping_address", "shipping_gstin", "shipping_state", "shipping_state_code", "buyer_order_number", "buyer_order_date", "delivery_note", "delivery_note_date", "dispatch_doc_no", "dispatched_through", "destination", "payment_terms", "delivery_terms", "hsn_sac", "quotation_date", "valid_until", "discount_mode", "discount_value", "discount_amount", "net_amount", "tax_mode", "tax_rate", "subtotal", "tax_amount", "total", "notes"):
                 setattr(quotation, field, values[field])
             _save_customer(values)
             _save_items(values["items"])
@@ -514,7 +518,7 @@ def _document_context(document_type, document, company):
 
     tax_breakdown = hsn_summary
 
-    doc_title = "TAX INVOICE" if (document_type == "invoice" or (hasattr(quotation, "invoice") and quotation.invoice)) else ("QUOTATION" if document_type == "quotation" else "SALES ORDER")
+    doc_title = "JOB BILL / GST INVOICE" if (document_type == "invoice" or (hasattr(quotation, "invoice") and quotation.invoice)) else ("QUOTATION" if document_type == "quotation" else "SALES ORDER")
     doc_number = document.invoice_number if document_type == "invoice" else (quotation.invoice.invoice_number if (hasattr(quotation, "invoice") and quotation.invoice) else (document.quotation_number if document_type == "quotation" else document.order_number))
     doc_date = document.invoice_date if document_type == "invoice" else (quotation.invoice.invoice_date if (hasattr(quotation, "invoice") and quotation.invoice) else (document.quotation_date if document_type == "quotation" else document.order_date))
 
@@ -545,6 +549,7 @@ def _document_context(document_type, document, company):
         "dispatched_through": quotation.dispatched_through,
         "destination": quotation.destination,
         "payment_terms": quotation.payment_terms,
+        "delivery_terms": quotation.delivery_terms,
         "hsn_sac": quotation.hsn_sac,
         "items": items,
         "total_quantity": total_quantity,

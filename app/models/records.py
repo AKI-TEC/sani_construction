@@ -145,6 +145,7 @@ class Quotation(db.Model):
     dispatched_through = db.Column(db.String(120))
     destination = db.Column(db.String(180))
     payment_terms = db.Column(db.String(180))
+    delivery_terms = db.Column(db.String(180))
     hsn_sac = db.Column(db.String(30))
     quotation_date = db.Column(db.Date, nullable=False, index=True)
     valid_until = db.Column(db.Date)

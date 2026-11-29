@@ -19,12 +19,12 @@
     <!-- Jurisdiction & Copy Type Bar -->
     <div class="sub-header-bar">
       <div class="sub-header-left">SUBJECT TO {{ (company_city if company_city else (address.city if address and address.city else 'KOLKATA'))|upper }} JURISDICTION</div>
-      <div class="sub-header-right">BUYER/SELLER/TRIPLECATE</div>
+      <div class="sub-header-right">BUYER</div>
     </div>
 
     <!-- Main Top Details (Left & Right) -->
     <div class="top-section">
-      <!-- Left Panel: Company + Consignee + Buyer -->
+      <!-- Left Panel: Company details -->
       <div class="left-panel">
         <!-- Company Header with Logo -->
         <div class="company-box">
@@ -32,6 +32,7 @@
             <img class="company-logo" src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'images/js-enterprise-logo.png') }}" alt="{{ company_name if company_name else 'JS Enterprise' }} logo">
             <div class="company-details">
               <div class="company-name">{{ (company_name if company_name else (company.name if company else 'JS Enterprise'))|upper }}</div>
+              {% if company and company.description %}<div class="company-description">{{ company.description }}</div>{% endif %}
               {% if company_addr1 %}<div class="company-line">{{ company_addr1 }}</div>{% endif %}
               {% if company_addr2 %}<div class="company-line">{{ company_addr2 }}</div>{% endif %}
               {% if company_city or company_state or (address and address.postal_code) %}<div class="company-line">{{ company_city }}{% if address and address.postal_code %}{% if company_city %}-{% endif %}{{ address.postal_code }}{% endif %}{% if company_state %}{% if company_city or (address and address.postal_code) %}, {% endif %}{{ company_state }}{% endif %}</div>{% endif %}
@@ -41,36 +42,10 @@
               {% if address and address.email %}<div class="company-line">E-mail : {{ address.email }}</div>{% endif %}
             </div>
           </div>
-          <div class="dispatch-row">Despatch -</div>
+          <div class="dispatch-row">WORK DETAILS</div>
+          <div class="work-details-content">{{ notes if (notes and notes != 'None') else '—' }}</div>
         </div>
 
-        <!-- Consignee (Ship to) -->
-        <div class="party-box bordered">
-          <div class="party-label">Consignee (Ship to)</div>
-          <div class="party-name">{{ shipping_name or customer_name or '—' }}</div>
-          <div class="party-addr">{{ (shipping_address or customer_address) if (shipping_address or customer_address) and (shipping_address != 'None' and customer_address != 'None') else '—' }}</div>
-          {% if shipping_gstin and shipping_gstin != 'None' %}
-          <div class="party-meta">GSTIN : {{ shipping_gstin }}</div>
-          {% elif customer_gstin and customer_gstin != 'None' %}
-          <div class="party-meta">GSTIN : {{ customer_gstin }}</div>
-          {% endif %}
-          <div class="party-meta state-row">
-            <span>State Name &nbsp;: {{ (shipping_state or customer_state) if (shipping_state or customer_state) and (shipping_state != 'None' and customer_state != 'None') else 'West Bengal' }}</span>
-            <span>Code : {{ (shipping_state_code or customer_state_code) if (shipping_state_code or customer_state_code) and (shipping_state_code != 'None' and customer_state_code != 'None') else '19' }}</span>
-          </div>
-        </div>
-
-        <!-- Buyer (Bill to) -->
-        <div class="party-box">
-          <div class="party-label">Buyer (Bill to)</div>
-          <div class="party-name">{{ customer_name or '—' }}</div>
-          <div class="party-addr">{{ customer_address if (customer_address and customer_address != 'None') else '—' }}</div>
-          <div class="party-meta">GSTIN : {{ customer_gstin if (customer_gstin and customer_gstin != 'None') else '—' }}</div>
-          <div class="party-meta state-row">
-            <span>State Name &nbsp;: {{ customer_state if (customer_state and customer_state != 'None') else 'West Bengal' }}</span>
-            <span>Code : {{ customer_state_code if (customer_state_code and customer_state_code != 'None') else '19' }}</span>
-          </div>
-        </div>
       </div>
 
       <!-- Right Panel: Meta Grid -->
@@ -96,8 +71,8 @@
         <!-- Row 2: Reference No & Date | Mode/Terms of Payment -->
         <div class="meta-row">
           <div class="meta-col-left">
-            <div class="meta-label">Reference No. &amp; Date.</div>
-            <div class="meta-val">{{ dispatch_doc_no if (dispatch_doc_no and dispatch_doc_no != 'None') else '—' }}</div>
+            <div class="meta-label">GSTIN</div>
+            <div class="meta-val">{{ customer_gstin if (customer_gstin and customer_gstin != 'None') else '—' }}</div>
           </div>
           <div class="meta-col-right">
             <div class="meta-label">Mode/Terms of Payment</div>
@@ -105,19 +80,7 @@
           </div>
         </div>
 
-        <!-- Row 3: VEHICLE NO | Other Reference(s) -->
-        <div class="meta-row">
-          <div class="meta-col-left">
-            <div class="meta-label">VEHICLE NO</div>
-            <div class="meta-val">—</div>
-          </div>
-          <div class="meta-col-right">
-            <div class="meta-label">Other Reference(s)</div>
-            <div class="meta-val">—</div>
-          </div>
-        </div>
-
-        <!-- Row 4: Buyer's Order No | Dated -->
+        <!-- Buyer's Order No | Dated -->
         <div class="meta-row">
           <div class="meta-col-left">
             <div class="meta-label">Buyer's Order No.</div>
@@ -129,35 +92,12 @@
           </div>
         </div>
 
-        <!-- Row 5: Transport GST No | Transport Name -->
-        <div class="meta-row">
-          <div class="meta-col-left">
-            <div class="meta-label">Transport GST No</div>
-            <div class="meta-val">—</div>
-          </div>
-          <div class="meta-col-right">
-            <div class="meta-label">Transport Name</div>
-            <div class="meta-val">—</div>
-          </div>
-        </div>
-
-        <!-- Row 6: Dispatch through | Destination -->
-        <div class="meta-row">
-          <div class="meta-col-left">
-            <div class="meta-label">Dispatch through</div>
-            <div class="meta-val">{{ dispatched_through or 'By Road' }}</div>
-          </div>
-          <div class="meta-col-right">
-            <div class="meta-label">Destination</div>
-            <div class="meta-val">{{ destination if (destination and destination != 'None') else '—' }}</div>
-          </div>
-        </div>
-
-        <!-- Row 7: Term of Delivery -->
+        <!-- Terms of Delivery -->
         <div class="meta-row meta-row-full">
           <div class="meta-label">Term of Delivery</div>
         </div>
-        <div class="delivery-terms-content">{{ notes if (notes and notes != 'None') else '—' }}</div>
+        <div class="delivery-terms-content">{{ delivery_terms if (delivery_terms and delivery_terms != 'None') else '—' }}</div>
+
       </div>
     </div>
 
@@ -175,11 +115,11 @@
       <thead>
         <tr>
           <th>S.<br>No.</th>
-          <th>Description of Goods</th>
+          <th>Particulars</th>
           <th>HSN</th>
           <th>Quantity</th>
           <th>Rate</th>
-          <th>Per</th>
+          <th>Unit</th>
           <th>Amount</th>
         </tr>
       </thead>

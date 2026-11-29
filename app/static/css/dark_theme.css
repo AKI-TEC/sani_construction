@@ -191,6 +191,31 @@
 .theme-dark textarea:focus { border-color: #a994ff !important; box-shadow: 0 0 0 3px #a994ff2e !important; }
 .theme-dark option { background: #201c2a; color: #f4f1fb; }
 
+/* Autocomplete menus sit above dark forms, so they need their own dark
+   surface instead of retaining the light-mode white background. */
+.theme-dark .item-suggestions,
+.theme-dark .customer-suggestions {
+  background: #201c2a !important;
+  border-color: #4a4260 !important;
+  box-shadow: 0 14px 30px #06040b80;
+}
+.theme-dark .item-suggestion,
+.theme-dark .customer-suggestion {
+  background: #201c2a !important;
+  border-bottom-color: #3b354d !important;
+  color: var(--ink) !important;
+}
+.theme-dark .item-suggestion:hover,
+.theme-dark .item-suggestion:focus-visible,
+.theme-dark .customer-suggestion:hover,
+.theme-dark .customer-suggestion:focus-visible {
+  background: #322b50 !important;
+  color: #fff !important;
+  outline: none;
+}
+.theme-dark .item-suggestion small,
+.theme-dark .customer-suggestion small { color: var(--muted) !important; }
+
 .theme-dark .bottom-nav,
 .theme-dark .notifications > div {
   background: #201c2af2 !important;
