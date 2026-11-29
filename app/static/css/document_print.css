@@ -537,6 +537,13 @@ body {
 
 /* Responsive / Screen Overflow handling */
 @media (max-width: 820px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
   body {
     background: #fff;
   }
@@ -549,12 +556,121 @@ body {
 
   .sheet {
     width: 100%;
+    max-width: 100%;
     margin: 0;
     box-shadow: none;
-    overflow-x: auto;
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .sheet > * {
-    min-width: 620px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .top-section,
+  .left-panel,
+  .right-panel,
+  .items-table,
+  .tax-table {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-title-bar {
+    font-size: 13px;
+    letter-spacing: 0.2px;
+  }
+
+  .sub-header-left,
+  .sub-header-right {
+    font-size: 9px;
+    padding: 3px 2px;
+    letter-spacing: 0;
+  }
+
+  .company-box {
+    padding: 4px 4px 0;
+  }
+
+  .company-brand-row {
+    gap: 5px;
+  }
+
+  .company-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .company-name {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .company-description,
+  .company-line {
+    font-size: 8.5px;
+    line-height: 1.2;
+  }
+
+  .dispatch-row,
+  .work-details-content {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+
+  .dispatch-row {
+    margin: 4px -4px 0;
+    padding: 2px 4px;
+  }
+
+  .work-details-content {
+    min-height: 64px;
+    padding: 4px 5px 6px;
+  }
+
+  .meta-col,
+  .meta-col-right,
+  .meta-col-left,
+  .meta-split > .meta-subcell,
+  .meta-row-full {
+    padding: 2px 3px;
+  }
+
+  .meta-label {
+    font-size: 7.5px;
+  }
+
+  .meta-val {
+    font-size: 8.5px;
+  }
+
+  .items-table th,
+  .items-table td,
+  .tax-table th,
+  .tax-table td {
+    padding: 3px 2px;
+    font-size: 8.5px;
+  }
+
+  .items-table th,
+  .tax-table th {
+    font-size: 8px;
+  }
+
+  .amount-row,
+  .tax-words-bar,
+  .bank-details,
+  .bottom-section {
+    font-size: 8.5px;
+  }
+
+  .amount-words-label,
+  .amount-words-text,
+  .eoe-col {
+    font-size: 8.5px;
+  }
   }
 }
