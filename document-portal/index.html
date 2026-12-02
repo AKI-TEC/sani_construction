@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1f37" />
+    <title>Sani Construction | Secure Document Access</title>
+    <link rel="preload" href="/assets/sc_logo.png" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="access-card" id="accessScreen" aria-labelledby="accessTitle">
+        <div class="brand-lockup">
+          <div class="logo-wrap">
+            <img src="/assets/sc_logo.png" alt="Sani Construction" />
+          </div>
+        </div>
+
+        <div class="access-content">
+          <div class="access-intro">
+            <span class="eyebrow"><span class="lock-icon" aria-hidden="true">✓</span> Protected document</span>
+            <h1 id="accessTitle">Secure document access</h1>
+            <p>Please enter the security code to view the document.</p>
+          </div>
+
+          <div class="form-panel">
+            <form id="securityForm" novalidate>
+              <label for="securityCode">Security code</label>
+              <div class="code-field">
+                <input id="securityCode" name="securityCode" type="password" autocomplete="current-password" placeholder="Enter your code" aria-describedby="codeHelp codeError" required />
+                <button class="toggle-code" type="button" id="toggleCode" aria-label="Show security code">Show</button>
+              </div>
+              <p class="field-message" id="codeHelp">The code is case-sensitive.</p>
+              <p class="error-message" id="codeError" role="alert" aria-live="polite"></p>
+              <button class="primary-button" type="submit">View document <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="secure-note"><span aria-hidden="true">●</span> Secure access to Sani Construction files</div>
+          </div>
+        </div>
+
+        <footer class="card-footer">© <span id="year"></span> Sani Construction. Secure file access.</footer>
+      </section>
+
+      <section class="viewer" id="viewerScreen" hidden aria-labelledby="documentTitle">
+        <header class="viewer-header">
+          <a class="viewer-brand" href="#" id="exitLink" aria-label="Return to secure access screen">
+            <img src="/assets/sc_logo.png" alt="Sani Construction" />
+          </a>
+          <div class="document-label">
+            <span class="document-dot" aria-hidden="true"></span>
+            <div><span>Secure document</span><strong id="documentTitle">NIT.pdf</strong></div>
+          </div>
+          <div class="viewer-actions">
+            <a class="download-button" href="/api/document?download=1" download="Sani-Construction-NIT.pdf">Download <span aria-hidden="true">↓</span></a>
+            <button class="exit-button" type="button" id="exitButton">Exit <span aria-hidden="true">×</span></button>
+          </div>
+        </header>
+        <div class="pdf-frame-wrap">
+          <iframe id="pdfViewer" title="NIT document" src="" loading="lazy"></iframe>
+          <div id="mobilePdfViewer" class="mobile-pdf-viewer" aria-live="polite" aria-label="Document pages"></div>
+          <div class="pdf-fallback">
+            <p>Unable to display the PDF in your browser?</p>
+            <a href="/api/document" target="_blank" rel="noopener">Open document in a new tab</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
