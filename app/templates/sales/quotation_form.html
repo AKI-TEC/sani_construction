@@ -39,145 +39,48 @@
 
 </style>
 <style>
-  /* Responsive Mobile/Tablet Items Layout (<= 820px): Labeled Card Format */
+  /* Keep the desktop one-row item editor on narrow screens. */
   @media (max-width: 820px) {
-    .line-items .line-heading {
-      display: none !important;
-    }
+    .line-items .line-heading,
     .line-items .line-row {
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-      gap: 11px 10px !important;
-      padding: 12px 13px 14px !important;
-      border: 1px solid #ded6fa !important;
-      border-radius: 16px !important;
-      background: linear-gradient(180deg, #ffffff, #faf8ff) !important;
-      box-shadow: 0 6px 18px rgba(70, 55, 125, 0.06) !important;
-      margin-bottom: 4px !important;
-      position: relative !important;
-      align-items: end !important;
-      width: 100% !important;
-      min-width: 0 !important;
+      width:100% !important;
+      min-width:0 !important;
+      gap:5px !important;
     }
-    .theme-dark .line-items .line-row {
-      background: linear-gradient(180deg, #272236, #211d2e) !important;
-      border-color: #453d5e !important;
-      box-shadow: 0 8px 20px rgba(5, 3, 12, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    .line-items .line-heading { display:grid !important; }
+    .line-items .line-card-head,
+    .line-items .line-field-label { display:none !important; }
+    .line-items .line-row {
+      position:relative !important;
+      padding:5px 0 !important;
+      border:0 !important;
+      border-radius:0 !important;
+      background:transparent !important;
+      box-shadow:none !important;
+      margin:0 !important;
+      align-items:center !important;
     }
-
-    .line-items .line-card-head {
-      grid-column: 1 / -1 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 8px !important;
-      min-height: 42px !important;
-      padding: 0 40px 10px 0 !important;
-      border-bottom: 1px solid rgba(125, 92, 255, 0.14) !important;
-    }
-    .theme-dark .line-items .line-card-head {
-      border-bottom-color: rgba(169, 148, 255, 0.16) !important;
-    }
-    .line-items .line-item-badge {
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 0 9px;
-      border-radius: 99px;
-      background: #eeeaff;
-      color: var(--primary);
-      font: 700 11px 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-    .theme-dark .line-items .line-item-badge {
-      background: #352d54;
-      border: 1px solid #52467d;
-      color: #d4c7ff;
-    }
-    .line-items .line-item-amount {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .line-items .line-item-amount strong {
-      font-size: 13px;
-      color: var(--primary);
-    }
-    .theme-dark .line-items .line-item-amount strong {
-      color: #cfc2ff;
-    }
-
     .line-items .line-row .remove-item {
-      position: absolute !important;
-      top: 12px !important;
-      right: 13px !important;
-      width: 32px !important;
-      height: 32px !important;
-      min-height: 32px !important;
-      border-radius: 9px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      margin: 0 !important;
+      position:static !important;
+      width:32px !important;
+      height:32px !important;
+      min-height:32px !important;
+      margin:0 !important;
     }
-
-    .line-items .line-field {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: stretch !important;
-      gap: 5px !important;
-      min-width: 0 !important;
-      width: 100% !important;
-    }
-    .line-items .line-field-label {
-      display: block !important;
-      font: 700 11px/1.2 'DM Sans', sans-serif !important;
-      letter-spacing: 0.02em !important;
-      color: var(--muted) !important;
-    }
-
-    .line-items .line-field-desc {
-      grid-column: 1 / -1 !important;
-    }
-    .line-items:not(.is-gst) .line-field-hsn,
-    .line-items .line-field[hidden] {
-      display: none !important;
-    }
-    .line-items:not(.is-gst) .line-field-price {
-      grid-column: 1 / -1 !important;
-    }
-
     .line-items .line-row input,
     .line-items .line-row select[name="unit[]"] {
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 44px !important;
-      min-height: 44px !important;
-      padding: 0 12px !important;
-      border-radius: 12px !important;
-      font-size: 14px !important;
-      text-align: left !important;
+      width:100% !important;
+      min-width:0 !important;
+      height:43px !important;
+      min-height:43px !important;
+      font-size:14px !important;
+      text-align:left !important;
     }
-    .line-items .line-row .line-price-wrap input[name="unit_price[]"] {
-      padding-left: 26px !important;
-    }
-
+    .line-items .item-suggestions { width:min(390px, 80vw) !important; }
     .line-items .add-item {
-      width: 100% !important;
-      justify-content: center !important;
-      min-height: 46px !important;
-      margin-top: 2px !important;
-    }
-    .line-items .item-suggestions {
-      top: calc(100% + 5px) !important;
-      left: 0 !important;
-      right: 0 !important;
-      width: 100% !important;
-      max-width: none !important;
+      width:100% !important;
+      justify-content:center !important;
+      min-height:46px !important;
     }
   }
 
@@ -242,6 +145,209 @@
       font-size: 12px !important;
     }
   }
+
+  @media (max-width: 620px) {
+    .quotation-form .line-items {
+      padding:12px 8px !important;
+      overflow:hidden;
+    }
+    .line-items.is-gst .line-heading,
+    .line-items.is-gst .line-row {
+      grid-template-columns:minmax(70px,1.7fr) minmax(42px,.8fr) 32px 44px 58px 28px !important;
+      gap:4px !important;
+    }
+    .line-items:not(.is-gst) .line-heading,
+    .line-items:not(.is-gst) .line-row {
+      grid-template-columns:minmax(70px,1fr) 32px 44px 58px 28px !important;
+      gap:4px !important;
+    }
+    .line-items .line-heading {
+      padding:0 2px !important;
+      font-size:8px !important;
+      letter-spacing:.02em !important;
+    }
+    .line-items .line-heading span {
+      min-width:0;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .line-items .line-row input,
+    .line-items .line-row select[name="unit[]"] {
+      padding:0 5px !important;
+      font-size:11px !important;
+    }
+    .line-items .line-rupee { left:5px; font-size:10px; }
+    .line-items .line-row .line-price-wrap input[name="unit_price[]"] {
+      padding-left:15px !important;
+    }
+    .line-items .line-row .remove-item {
+      width:28px !important;
+      height:32px !important;
+      min-height:32px !important;
+    }
+    .line-items .pricing-panel {
+      grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) !important;
+      align-items:stretch !important;
+      gap:8px !important;
+      padding:9px !important;
+    }
+    .line-items .pricing-panel > div:first-child { min-width:0; }
+    .line-items .pricing-panel h2 { font-size:14px; }
+    .line-items .discount-choice {
+      display:grid !important;
+      grid-template-columns:1fr 1fr !important;
+      gap:4px !important;
+    }
+    .line-items .discount-mode-button {
+      min-height:34px !important;
+      padding:0 3px !important;
+      font-size:9px !important;
+    }
+    .line-items .pricing-panel .field-label { font-size:9px; }
+    .line-items .pricing-panel .field-label input {
+      min-height:38px;
+      padding:7px 8px;
+      font-size:11px;
+    }
+    .line-items .pricing-summary {
+      align-content:center;
+      gap:5px;
+      min-width:0;
+      padding:9px;
+    }
+    .line-items .pricing-summary div { gap:4px; font-size:9px; }
+    .line-items .pricing-summary div > span { min-width:0; }
+    .line-items .pricing-summary div > strong { flex:0 0 auto; white-space:nowrap; }
+    .line-items .pricing-summary .grand-total {
+      padding-top:6px;
+      font-size:10px;
+    }
+    .line-items .pricing-summary .grand-total strong { font-size:13px; }
+  }
+
+  @media (max-width: 420px) {
+    .quotation-form .line-items {
+      padding:10px 6px !important;
+      overflow:hidden;
+    }
+    .line-items.is-gst .line-heading,
+    .line-items.is-gst .line-row {
+      grid-template-columns:minmax(50px,1.7fr) minmax(30px,.8fr) 26px 34px 44px 22px !important;
+      gap:2px !important;
+    }
+    .line-items:not(.is-gst) .line-heading,
+    .line-items:not(.is-gst) .line-row {
+      grid-template-columns:minmax(0,1fr) 26px 34px 44px 22px !important;
+      gap:2px !important;
+    }
+    .line-items .line-heading {
+      padding:0 2px !important;
+      font-size:7px !important;
+      letter-spacing:.02em !important;
+    }
+    .line-items .line-heading span {
+      min-width:0;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .line-items .line-row { padding:3px 0 !important; }
+    .line-items .line-row input,
+    .line-items .line-row select[name="unit[]"] {
+      height:38px !important;
+      min-height:38px !important;
+      padding:0 4px !important;
+      border-radius:8px !important;
+      font-size:10px !important;
+    }
+    .line-items .line-rupee {
+      left:3px;
+      color:var(--ink);
+      font-size:9px;
+    }
+    .line-items .line-row .line-price-wrap input[name="unit_price[]"] {
+      padding-right:1px !important;
+      padding-left:10px !important;
+      text-align:center !important;
+    }
+    .line-items .line-row .line-price-wrap input[name="unit_price[]"]::placeholder {
+      color:var(--ink);
+      font-weight:600;
+      opacity:1;
+    }
+    .line-items .line-row .remove-item {
+      width:22px !important;
+      height:30px !important;
+      min-height:30px !important;
+      border-radius:7px !important;
+    }
+    .line-items .line-row .remove-item svg { width:13px; height:13px; }
+    .line-items .line-field-qty input[name="quantity[]"] {
+      text-align:center !important;
+      font-weight:700;
+    }
+    .line-items .line-field-qty input[name="quantity[]"]::placeholder {
+      color:var(--ink);
+      opacity:1;
+    }
+    .line-items .line-row input[type="number"] {
+      -moz-appearance:textfield;
+    }
+    .line-items .line-row input[type="number"]::-webkit-inner-spin-button,
+    .line-items .line-row input[type="number"]::-webkit-outer-spin-button {
+      margin:0;
+      -webkit-appearance:none;
+    }
+    .line-items .line-field-unit select[name="unit[]"] {
+      appearance:none;
+      -webkit-appearance:none;
+      padding:0 2px !important;
+      text-align:center !important;
+      text-align-last:center;
+    }
+    .line-items .pricing-panel {
+      grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr) !important;
+      gap:5px !important;
+      padding:6px !important;
+    }
+    .line-items .pricing-panel .eyebrow { font-size:7px; }
+    .line-items .pricing-panel h2 {
+      margin-top:1px;
+      font-size:11px;
+      line-height:1.15;
+    }
+    .line-items .discount-choice { gap:2px !important; }
+    .line-items .discount-mode-button {
+      min-height:30px !important;
+      padding:0 2px !important;
+      font-size:7px !important;
+    }
+    .line-items .pricing-panel .field-label {
+      gap:3px;
+      font-size:8px;
+    }
+    .line-items .pricing-panel .field-label input {
+      min-height:34px;
+      padding:5px 6px;
+      font-size:10px;
+    }
+    .line-items .pricing-summary {
+      gap:3px;
+      padding:6px;
+      border-radius:9px;
+    }
+    .line-items .pricing-summary div {
+      gap:2px;
+      font-size:7px;
+    }
+    .line-items .pricing-summary .grand-total {
+      margin-top:1px;
+      padding-top:4px;
+      font-size:8px;
+    }
+    .line-items .pricing-summary .grand-total strong { font-size:11px; }
+  }
 </style>
 <header class="page-header"><a class="back" href="{{ url_for('sales.quotation_detail', quotation_id=quotation.id) if quotation else url_for('sales.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">SALES WORKFLOW</p><h1>{{ 'Edit' if quotation else 'Create quotation' }}</h1></div></header>
 <form method="post" class="expense-form glass sales-form quotation-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -254,6 +360,9 @@
 {% endblock %}
 {% block scripts %}<script>
 const itemList=document.querySelector('.line-items'),addItem=document.getElementById('add-item'),taxMode=document.getElementById('tax-mode'),taxRateField=document.getElementById('tax-rate-field'),taxRate=document.getElementById('tax-rate'),hsnField=document.getElementById('hsn-field'),hsnSac=document.getElementById('hsn-sac'),customerGstin=document.querySelector('[name="customer_gstin"]'),customerGstinLabel=customerGstin?.closest('label'),taxModeButtons=document.querySelectorAll('[data-tax-mode]'),discountMode=document.getElementById('discount-mode'),discountValue=document.getElementById('discount-value'),discountLabel=document.getElementById('discount-label'),discountButtons=document.querySelectorAll('[data-discount-mode]');
+const compactItemsQuery=window.matchMedia('(max-width:620px)');
+function updateItemPlaceholders(){const compact=compactItemsQuery.matches;itemList.querySelectorAll('.line-row').forEach(row=>{const description=row.querySelector('[name="description[]"]'),hsn=row.querySelector('[name="hsn_sac[]"]'),quantity=row.querySelector('[name="quantity[]"]'),price=row.querySelector('[name="unit_price[]"]');if(description){description.placeholder=compact?'Item':'Item or service';description.setAttribute('aria-label','Item or service')}if(hsn){hsn.placeholder=compact?'HSN':'Optional HSN';hsn.setAttribute('aria-label','HSN / SAC')}if(quantity){quantity.placeholder='1';quantity.setAttribute('aria-label','Quantity')}if(price){price.placeholder=compact?'0':'0.00';price.setAttribute('aria-label','Unit price')}})}
+compactItemsQuery.addEventListener('change',updateItemPlaceholders);new MutationObserver(updateItemPlaceholders).observe(itemList,{childList:true});
 document.querySelectorAll('.customer-document-fields [name="payment_terms"],.customer-document-fields [name="buyer_order_number"],.customer-document-fields [name="buyer_order_date"],.customer-document-fields [name="delivery_note"]').forEach(field=>field.removeAttribute('name'));
 const quotationDocumentFields=document.querySelector('.quotation-document-fields'),customerDetails=document.querySelector('.customer-details');if(quotationDocumentFields&&customerDetails){const waybillLabel=document.createElement('label');waybillLabel.className='field-label';waybillLabel.innerHTML=`Waybill No.<input name="delivery_note" value={{ request.form.get('delivery_note', quotation.delivery_note if quotation else '')|tojson }} placeholder="Optional waybill number">`;const deliveryTermsLabel=document.createElement('label');deliveryTermsLabel.className='field-label';deliveryTermsLabel.innerHTML=`Terms of Delivery<input name="delivery_terms" value={{ request.form.get('delivery_terms', quotation.delivery_terms if quotation else '')|tojson }} placeholder="e.g. Door delivery">`;quotationDocumentFields.insertBefore(waybillLabel,quotationDocumentFields.firstElementChild);quotationDocumentFields.append(deliveryTermsLabel);customerDetails.append(quotationDocumentFields)}
 function setupLineHsn(gst){const header=itemList.querySelector('.line-heading .line-hsn');if(header)header.hidden=!gst;itemList.classList.toggle('is-gst',gst);itemList.querySelectorAll('.line-row').forEach(row=>{const wrap=row.querySelector('.line-field-hsn'),input=row.querySelector('[name="hsn_sac[]"]');if(wrap)wrap.hidden=!gst;if(input){input.hidden=!gst;input.disabled=!gst}})}
@@ -284,5 +393,5 @@ function fillItem(row,item){row.querySelector('[name="description[]"]').value=it
 function bindItemSuggestions(input){let timer;input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(async()=>{const query=input.value.trim(),row=input.closest('.line-row'),descWrap=input.closest('.line-field-desc')||row;row.querySelector('.item-suggestions')?.remove();if(!query)return;const response=await fetch(`{{ url_for('sales.item_suggestions') }}?q=${encodeURIComponent(query)}`);if(!response.ok)return;const items=await response.json();if(!items.length)return;const menu=document.createElement('div');menu.className='item-suggestions';items.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='item-suggestion';const name=document.createElement('strong');name.textContent=item.description;const details=document.createElement('small');details.textContent=[item.hsn_sac,item.unit,`₹${item.unit_price}`].filter(Boolean).join(' · ');button.append(name,details);button.addEventListener('click',()=>fillItem(row,item));menu.append(button)});descWrap.append(menu)},180)})}
 function addQuotationItem(){const nextNum=itemList.querySelectorAll('.line-row').length+1,row=document.createElement('div');row.className='line-row';row.innerHTML=`<div class="line-card-head"><span class="line-item-badge">Item ${nextNum}</span><span class="line-item-amount"><span>Total</span><strong>₹0.00</strong></span></div><div class="line-field line-field-desc"><span class="line-field-label">Item / service</span><input name="description[]" placeholder="Item or service"></div><div class="line-field line-field-hsn"><span class="line-field-label">HSN / SAC</span><input name="hsn_sac[]" class="line-hsn-input" maxlength="30" placeholder="Optional HSN"></div><div class="line-field line-field-qty"><span class="line-field-label">Qty</span><input name="quantity[]" type="number" min="1" step="1" inputmode="numeric" placeholder="1"></div><div class="line-field line-field-unit"><span class="line-field-label">Unit</span><select name="unit[]" aria-label="Unit"><option value="PCS">PCS</option><option value="NOS">NOS</option><option value="SQFT">SQFT</option><option value="SQM">SQM</option><option value="RFT">RFT</option><option value="MTR">MTR</option><option value="KG">KG</option><option value="TON">TON</option><option value="SET">SET</option><option value="JOB">JOB</option><option value="LUMP SUM">LUMP SUM</option><option value="BOX">BOX</option><option value="ROLL">ROLL</option><option value="SHEET">SHEET</option><option value="LOT">LOT</option></select></div><div class="line-field line-field-price"><span class="line-field-label">Unit price</span><div class="line-price-wrap"><span class="line-rupee" aria-hidden="true">₹</span><input name="unit_price[]" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div><button type="button" class="icon-button remove-item" aria-label="Remove item" onclick="removeQuotationItem(this)"><i data-lucide="x"></i></button>`;itemList.insertBefore(row,addItem);setupLineHsn(taxMode.value==='gst');setupQuantities();bindItemSuggestions(row.querySelector('[name="description[]"]'));if(window.lucide){lucide.createIcons()}row.querySelector('[name="description[]"]').focus();recalculate()}
 function removeQuotationItem(button){const rows=itemList.querySelectorAll('.line-row'),row=button.closest('.line-row');if(rows.length>1){row.remove()}else{row.querySelectorAll('input').forEach(inp=>{inp.value=''});const unit=row.querySelector('[name="unit[]"]');if(unit)unit.value='PCS';row.querySelector('[name="description[]"]')?.focus()}recalculate()}
-document.querySelectorAll('.line-row [name="description[]"]').forEach(bindItemSuggestions);setupQuantities();addItem.addEventListener('click',addQuotationItem);taxModeButtons.forEach(button=>button.addEventListener('click',()=>setTaxMode(button.dataset.taxMode)));discountButtons.forEach(button=>button.addEventListener('click',()=>setDiscountMode(button.dataset.discountMode)));document.querySelector('.quotation-form').addEventListener('input',recalculate);taxRate.addEventListener('change',recalculate);setDiscountMode(discountMode.value);setTaxMode(taxMode.value);
+document.querySelectorAll('.line-row [name="description[]"]').forEach(bindItemSuggestions);setupQuantities();updateItemPlaceholders();addItem.addEventListener('click',addQuotationItem);taxModeButtons.forEach(button=>button.addEventListener('click',()=>setTaxMode(button.dataset.taxMode)));discountButtons.forEach(button=>button.addEventListener('click',()=>setDiscountMode(button.dataset.discountMode)));document.querySelector('.quotation-form').addEventListener('input',recalculate);taxRate.addEventListener('change',recalculate);setDiscountMode(discountMode.value);setTaxMode(taxMode.value);
 </script>{% endblock %}

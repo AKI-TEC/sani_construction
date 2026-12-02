@@ -196,6 +196,7 @@ def test_quotation_confirmation_creates_invoice_only():
     client.post("/auth/login", data={"identity":"admin", "password":"password123"})
     response = client.post("/sales/quotations/new", data={
         "customer_name": "Acme Works",
+        "customer_gstin": "19ABCDE1234F1Z5",
         "quotation_date": "2026-10-26",
         "valid_until": "2026-11-10",
         "tax_rate": "18",
@@ -213,6 +214,10 @@ def test_quotation_confirmation_creates_invoice_only():
     assert b"Quotation created" in draft_detail.data
     assert b"data-lucide=\"x-circle\"" in draft_detail.data
     assert client.get(f"/sales/quotations/{quotation_id}/print").status_code == 200
+    quotation_pdf = client.get(f"/sales/quotations/{quotation_id}/pdf")
+    assert quotation_pdf.status_code == 200
+    assert quotation_pdf.mimetype == "application/pdf"
+    assert quotation_pdf.data.startswith(b"%PDF-")
     response = client.post(f"/sales/quotations/{quotation_id}/create-invoice", follow_redirects=True)
     assert b"Quotation converted to invoice" in response.data
     assert b"Print invoice" in response.data
@@ -225,6 +230,11 @@ def test_quotation_confirmation_creates_invoice_only():
         assert invoice.invoice_number.startswith("INV-")
         invoice_id = invoice.id
     assert client.get(f"/sales/invoices/{invoice_id}").status_code == 200
+    invoice_pdf = client.get(f"/sales/invoices/{invoice_id}/pdf")
+    assert invoice_pdf.status_code == 200
+    assert invoice_pdf.mimetype == "application/pdf"
+    assert invoice_pdf.data.startswith(b"%PDF-")
+    assert "INV-" in invoice_pdf.headers["Content-Disposition"]
     payment = client.post(f"/accounting/invoices/{invoice_id}/receive-payment", follow_redirects=True)
     assert payment.status_code == 200
     assert b"Payment received" in payment.data
@@ -238,6 +248,7 @@ def test_quotation_uses_single_gst_rate():
     client.post("/auth/login", data={"identity":"admin", "password":"password123"})
     response = client.post("/sales/quotations/new", data={
         "customer_name": "Separate Tax Customer",
+        "customer_gstin": "19ABCDE1234F1Z5",
         "quotation_date": "2026-10-26",
         "tax_rate": "18",
         "description[]": ["Materials"],
@@ -265,6 +276,7 @@ def test_quotation_amount_flow_rounds_each_stage_consistently():
     client.post("/auth/login", data={"identity":"admin", "password":"password123"})
     response = client.post("/sales/quotations/new", data={
         "customer_name": "Rounding Customer",
+        "customer_gstin": "19ABCDE1234F1Z5",
         "quotation_date": "2026-10-26",
         "tax_rate": "18",
         "discount_mode": "percentage",

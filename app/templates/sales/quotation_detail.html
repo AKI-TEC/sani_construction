@@ -78,7 +78,7 @@
   <button class="secondary-btn" type="button" onclick="openRoadChallanModal()"><i data-lucide="truck"></i>Road challan print</button>
   {% endif %}
   {% if quotation.sales_order %}<a class="secondary-btn" href="{{ url_for('sales.order_print', order_id=quotation.sales_order.id) }}" target="_blank"><i data-lucide="printer"></i>Print sales order</a>{% endif %}
-  <button class="secondary-btn" type="button" onclick="shareQuotation()"><i data-lucide="share-2"></i>Share {{ 'invoice' if quotation.invoice else 'quotation' }} PDF</button>
+  <button class="secondary-btn" id="share-document-pdf" type="button" onclick="shareQuotation()"><i data-lucide="share-2"></i>Share {{ 'invoice' if quotation.invoice else 'quotation' }} PDF</button>
   {% if quotation.invoice %}<a class="primary-btn" href="{{ url_for('accounting.index') }}"><i data-lucide="landmark"></i>{{ 'View payment status' if quotation.invoice.status == 'paid' else 'Accept payment in Accounting' }}</a>{% endif %}
   {% if not quotation.invoice and quotation.status != 'rejected' %}
   <a class="secondary-btn" href="{{ url_for('sales.edit_quotation', quotation_id=quotation.id) }}"><i data-lucide="pencil"></i>Edit quotation</a>
@@ -145,7 +145,69 @@
 {% endif %}
 {% endblock %}
 {% block scripts %}<script>
-function shareQuotation(){const url=`${window.location.origin}{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}`;const data={title:'{{ 'Tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'Quotation ' ~ quotation.quotation_number }}',text:'{{ 'Tax invoice' if quotation.invoice else 'Quotation' }} from {{ company.name if company else 'Sani Construction' }}',url};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>alert('{{ 'Invoice' if quotation.invoice else 'Quotation' }} PDF link copied.'))}else{window.open(url,'_blank')}}
+async function shareQuotation() {
+  const button = document.getElementById('share-document-pdf');
+  const originalContent = button?.innerHTML;
+  const pdfUrl = {{ (url_for('sales.invoice_pdf', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_pdf', quotation_id=quotation.id)) | tojson }};
+  const filename = {{ ((quotation.invoice.invoice_number if quotation.invoice else quotation.quotation_number) ~ '.pdf') | tojson }};
+  const title = {{ ('Tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'Quotation ' ~ quotation.quotation_number) | tojson }};
+  const text = {{ (('Tax invoice' if quotation.invoice else 'Quotation') ~ ' from ' ~ (company.name if company else 'Sani Construction')) | tojson }};
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Preparing PDF…';
+  }
+
+  try {
+    const response = await fetch(pdfUrl, { credentials: 'same-origin' });
+    if (!response.ok) throw new Error(`PDF generation failed (${response.status})`);
+
+    const blob = await response.blob();
+    const file = new File([blob], filename, { type: 'application/pdf' });
+    const shareData = { title, text, files: [file] };
+
+    if (navigator.share && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+
+    const downloadUrl = URL.createObjectURL(blob);
+    const download = document.createElement('a');
+    download.href = downloadUrl;
+    download.download = filename;
+    document.body.appendChild(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    alert('PDF downloaded. You can now attach and share the file.');
+  } catch (error) {
+    console.error(error);
+    alert('The PDF could not be prepared. Please try again.');
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.innerHTML = originalContent;
+      if (window.lucide) lucide.createIcons();
+    }
+  }
+}
+window.addEventListener('message', (event) => {
+  const iframe = document.getElementById('document-preview-iframe');
+  const height = Number(event.data?.height);
+  if (
+    event.origin === window.location.origin &&
+    event.source === iframe?.contentWindow &&
+    event.data?.type === 'document-preview-size' &&
+    Number.isFinite(height) &&
+    height > 0
+  ) {
+    iframe.style.height = `${Math.ceil(height)}px`;
+  }
+});
 {% if quotation.invoice %}
 const INVOICE_PREVIEW_URL = "{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) }}";
 const CHALLAN_BASE_URL = "{{ url_for('sales.road_challan_detail', invoice_id=quotation.invoice.id) }}";

@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }} · {{ company_name if company_name else (company.name if company else 'JS Enterprise') }}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/document_print.css') }}">
+  {% if pdf_mode %}<style>{{ pdf_styles | safe }}</style>{% else %}<link rel="stylesheet" href="{{ url_for('static', filename='css/document_print.css') }}">{% endif %}
 </head>
 <body>
+  {% if not pdf_mode %}
   <div class="actions">
     <button type="button" onclick="window.print()">Print / Save PDF</button>
     <a href="{{ url_for('sales.index') }}">Back to Sales</a>
   </div>
+  {% endif %}
 
+  <div class="sheet-viewport">
   <main class="sheet">
     <!-- Top Document Title -->
     <div class="header-title-bar">{{ title }}</div>
@@ -29,7 +32,7 @@
         <!-- Company Header with Logo -->
         <div class="company-box">
           <div class="company-brand-row">
-            <img class="company-logo" src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'images/js-enterprise-logo.png') }}" alt="{{ company_name if company_name else 'JS Enterprise' }} logo">
+            <img class="company-logo" src="{{ company_logo_uri if company_logo_uri else url_for('static', filename=company.logo_path if company and company.logo_path else 'images/js-enterprise-logo.png') }}" alt="{{ company_name if company_name else 'JS Enterprise' }} logo">
             <div class="company-details">
               <div class="company-name">{{ (company_name if company_name else (company.name if company else 'JS Enterprise'))|upper }}</div>
               {% if company and company.description %}<div class="company-description">{{ company.description }}</div>{% endif %}
@@ -144,7 +147,7 @@
           <td></td>
           <td></td>
           <td></td>
-          <td class="right">− {{ '{:,.2f}'.format(discount_amount) }}</td>
+          <td class="right">- {{ '{:,.2f}'.format(discount_amount) }}</td>
         </tr>
         {% endif %}
 
@@ -326,12 +329,60 @@
       </div>
     </div>
   </main>
+  </div>
+  {% if not pdf_mode %}
+  <script>
+    (() => {
+      const viewport = document.querySelector('.sheet-viewport');
+      const sheet = document.querySelector('.sheet');
+      if (!viewport || !sheet) return;
+
+      const fitSheetToScreen = () => {
+        if (window.matchMedia('print').matches) {
+          sheet.style.transform = 'none';
+          viewport.style.width = '';
+          viewport.style.height = '';
+          return;
+        }
+
+        const naturalWidth = sheet.offsetWidth;
+        const naturalHeight = sheet.offsetHeight;
+        const availableWidth = document.documentElement.clientWidth;
+        const fittedWidth = Math.max(1, availableWidth - 1);
+        const scale = naturalWidth > 0 ? Math.min(1, fittedWidth / naturalWidth) : 1;
+
+        sheet.style.transform = `scale(${scale})`;
+        viewport.style.width = `${Math.floor(naturalWidth * scale)}px`;
+        viewport.style.height = `${Math.ceil(naturalHeight * scale)}px`;
+
+        if (window.parent !== window) {
+          const actions = document.querySelector('.actions');
+          const contentBottom = Math.max(
+            viewport.getBoundingClientRect().bottom,
+            actions ? actions.getBoundingClientRect().bottom : 0
+          );
+          window.parent.postMessage(
+            { type: 'document-preview-size', height: Math.ceil(contentBottom + 20) },
+            window.location.origin
+          );
+        }
+      };
+
+      window.addEventListener('load', fitSheetToScreen);
+      window.addEventListener('resize', fitSheetToScreen);
+      window.addEventListener('beforeprint', fitSheetToScreen);
+      window.addEventListener('afterprint', fitSheetToScreen);
+      new ResizeObserver(fitSheetToScreen).observe(sheet);
+      fitSheetToScreen();
+    })();
+  </script>
   {% if auto_print %}
   <script>
     window.addEventListener('load', () => {
       setTimeout(() => window.print(), 250);
     });
   </script>
+  {% endif %}
   {% endif %}
 </body>
 </html>

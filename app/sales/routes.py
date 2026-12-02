@@ -1,9 +1,13 @@
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from io import BytesIO
+from pathlib import Path
 
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, current_app, flash, jsonify, redirect, render_template, request, send_file, url_for
 from flask_login import current_user, login_required
 from sqlalchemy import or_
+from werkzeug.utils import secure_filename
+from xhtml2pdf import pisa
 
 from app.extensions import db
 from app.models import Customer, Invoice, ItemCatalog, Quotation, QuotationItem, SalesOrder
@@ -613,11 +617,56 @@ def quotation_print(quotation_id):
     return render_template("sales/document.html", **_document_context("quotation", quotation, get_active_company()))
 
 
+def _document_pdf_response(document_type, document):
+    context = _document_context(document_type, document, get_active_company())
+    logo_path = context["company"].logo_path if context["company"] and context["company"].logo_path else "images/js-enterprise-logo.png"
+    logo_file = Path(current_app.static_folder, logo_path).resolve()
+    if logo_file.is_file():
+        context["company_logo_uri"] = logo_file.as_uri()
+    context["pdf_mode"] = True
+    document_styles = Path(current_app.static_folder, "css", "document_print.css").read_text(encoding="utf-8")
+    context["pdf_styles"] = document_styles + """
+      @page { size: A4 portrait; margin: 8mm; }
+      .sheet { width: 194mm !important; min-height: 0 !important; margin: 0 !important; }
+      .bottom-section { height: 75mm !important; min-height: 75mm !important; }
+    """
+
+    html = render_template("sales/document.html", **context)
+    pdf = BytesIO()
+    result = pisa.CreatePDF(html, dest=pdf, encoding="utf-8")
+    if result.err:
+        current_app.logger.error("Could not render %s PDF: %s", document_type, result.err)
+        return ("The PDF could not be generated.", 500)
+    pdf.seek(0)
+    filename = secure_filename(f"{context['number']}.pdf") or f"{document_type}.pdf"
+    return send_file(
+        pdf,
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=filename,
+        max_age=0,
+    )
+
+
+@bp.get("/quotations/<int:quotation_id>/pdf")
+@login_required
+def quotation_pdf(quotation_id):
+    quotation = Quotation.query.get_or_404(quotation_id)
+    return _document_pdf_response("quotation", quotation)
+
+
 @bp.get("/invoices/<int:invoice_id>")
 @login_required
 def invoice_detail(invoice_id):
     invoice = Invoice.query.get_or_404(invoice_id)
     return render_template("sales/document.html", **_document_context("invoice", invoice, get_active_company()))
+
+
+@bp.get("/invoices/<int:invoice_id>/pdf")
+@login_required
+def invoice_pdf(invoice_id):
+    invoice = Invoice.query.get_or_404(invoice_id)
+    return _document_pdf_response("invoice", invoice)
 
 
 @bp.get("/invoices/<int:invoice_id>/road-challan")

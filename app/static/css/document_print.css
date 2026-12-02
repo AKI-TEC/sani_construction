@@ -18,6 +18,7 @@ body {
   line-height: 1.35;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+  overflow-x: hidden;
 }
 
 .actions {
@@ -26,6 +27,13 @@ body {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sheet-viewport {
+  width: 194mm;
+  min-height: 270mm;
+  margin: 0 auto 20px;
 }
 
 .actions button,
@@ -50,12 +58,13 @@ body {
 .sheet {
   width: 194mm;
   min-height: 270mm;
-  margin: 0 auto 20px;
+  margin: 0;
   background: #fff;
   border: 2px solid #000;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  transform-origin: top left;
 }
 
 /* Header bar */
@@ -505,7 +514,7 @@ body {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 6mm 8mm;
+    margin: 8mm;
   }
 
   body {
@@ -524,7 +533,7 @@ body {
 
   .sheet {
     width: 194mm !important;
-    min-height: 275mm !important;
+    min-height: 281mm !important;
     margin: 0 auto !important;
     box-shadow: none !important;
     border: 2px solid #000 !important;
@@ -532,10 +541,18 @@ body {
     break-inside: avoid !important;
     display: flex !important;
     flex-direction: column !important;
+    transform: none !important;
+  }
+
+  .sheet-viewport {
+    width: 194mm !important;
+    height: auto !important;
+    min-height: 281mm !important;
+    margin: 0 auto !important;
   }
 }
 
-/* Responsive / Screen Overflow handling */
+/* On-screen previews keep the print layout intact and are scaled by document.html. */
 @media (max-width: 820px) {
   html,
   body {
@@ -554,122 +571,8 @@ body {
     padding: 0 8px;
   }
 
-  .sheet {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    box-shadow: none;
-    box-sizing: border-box;
-    overflow-x: hidden;
-  }
-
-  .sheet > * {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .top-section,
-  .left-panel,
-  .right-panel,
-  .items-table,
-  .tax-table {
-    min-width: 0;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 520px) {
-  .header-title-bar {
-    font-size: 13px;
-    letter-spacing: 0.2px;
-  }
-
-  .sub-header-left,
-  .sub-header-right {
-    font-size: 9px;
-    padding: 3px 2px;
-    letter-spacing: 0;
-  }
-
-  .company-box {
-    padding: 4px 4px 0;
-  }
-
-  .company-brand-row {
-    gap: 5px;
-  }
-
-  .company-logo {
-    width: 58px;
-    height: 58px;
-  }
-
-  .company-name {
-    font-size: 12px;
-    letter-spacing: 0;
-  }
-
-  .company-description,
-  .company-line {
-    font-size: 8.5px;
-    line-height: 1.2;
-  }
-
-  .dispatch-row,
-  .work-details-content {
-    font-size: 9px;
-    line-height: 1.25;
-  }
-
-  .dispatch-row {
-    margin: 4px -4px 0;
-    padding: 2px 4px;
-  }
-
-  .work-details-content {
-    min-height: 64px;
-    padding: 4px 5px 6px;
-  }
-
-  .meta-col,
-  .meta-col-right,
-  .meta-col-left,
-  .meta-split > .meta-subcell,
-  .meta-row-full {
-    padding: 2px 3px;
-  }
-
-  .meta-label {
-    font-size: 7.5px;
-  }
-
-  .meta-val {
-    font-size: 8.5px;
-  }
-
-  .items-table th,
-  .items-table td,
-  .tax-table th,
-  .tax-table td {
-    padding: 3px 2px;
-    font-size: 8.5px;
-  }
-
-  .items-table th,
-  .tax-table th {
-    font-size: 8px;
-  }
-
-  .amount-row,
-  .tax-words-bar,
-  .bank-details,
-  .bottom-section {
-    font-size: 8.5px;
-  }
-
-  .amount-words-label,
-  .amount-words-text,
-  .eoe-col {
-    font-size: 8.5px;
+  .sheet-viewport {
+    min-height: 0;
+    margin-bottom: 12px;
   }
 }
