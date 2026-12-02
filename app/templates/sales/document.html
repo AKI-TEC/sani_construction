@@ -19,7 +19,7 @@
     <!-- Jurisdiction & Copy Type Bar -->
     <div class="sub-header-bar">
       <div class="sub-header-left">SUBJECT TO {{ (company_city if company_city else (address.city if address and address.city else 'KOLKATA'))|upper }} JURISDICTION</div>
-      <div class="sub-header-right">BUYER</div>
+      <div class="sub-header-right">{{ copy_label or 'BUYER' }}</div>
     </div>
 
     <!-- Main Top Details (Left & Right) -->
@@ -326,5 +326,12 @@
       </div>
     </div>
   </main>
+  {% if auto_print %}
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => window.print(), 250);
+    });
+  </script>
+  {% endif %}
 </body>
 </html>

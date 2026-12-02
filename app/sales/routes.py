@@ -518,13 +518,26 @@ def _document_context(document_type, document, company):
 
     tax_breakdown = hsn_summary
 
-    doc_title = "JOB BILL / GST INVOICE" if (document_type == "invoice" or (hasattr(quotation, "invoice") and quotation.invoice)) else ("QUOTATION" if document_type == "quotation" else "SALES ORDER")
-    doc_number = document.invoice_number if document_type == "invoice" else (quotation.invoice.invoice_number if (hasattr(quotation, "invoice") and quotation.invoice) else (document.quotation_number if document_type == "quotation" else document.order_number))
-    doc_date = document.invoice_date if document_type == "invoice" else (quotation.invoice.invoice_date if (hasattr(quotation, "invoice") and quotation.invoice) else (document.quotation_date if document_type == "quotation" else document.order_date))
+    if document_type == "road_challan":
+        doc_title = "Road Challan"
+    elif document_type == "invoice" or (hasattr(quotation, "invoice") and quotation.invoice):
+        doc_title = "JOB BILL / GST INVOICE"
+    elif document_type == "quotation":
+        doc_title = "QUOTATION"
+    else:
+        doc_title = "SALES ORDER"
+
+    doc_number = document.invoice_number if document_type in ("invoice", "road_challan") else (quotation.invoice.invoice_number if (hasattr(quotation, "invoice") and quotation.invoice) else (document.quotation_number if document_type == "quotation" else document.order_number))
+    doc_date = document.invoice_date if document_type in ("invoice", "road_challan") else (quotation.invoice.invoice_date if (hasattr(quotation, "invoice") and quotation.invoice) else (document.quotation_date if document_type == "quotation" else document.order_date))
+
+    copy_label_raw = request.args.get("copy", "").strip().upper()
+    copy_label = copy_label_raw if copy_label_raw in {"BUYER", "CONSIGNEE", "TRANSPORTER", "SUPPLIER", "ORIGINAL", "DUPLICATE", "TRIPLICATE"} else "BUYER"
 
     return {
         "document_type": document_type,
         "title": doc_title,
+        "copy_label": copy_label,
+        "auto_print": request.args.get("print") == "1",
         "number": doc_number,
         "document_date": doc_date,
         "due_date": None if document_type == "quotation" else getattr(document, "due_date", None),
@@ -587,8 +600,8 @@ def _document_context(document_type, document, company):
         "tax": tax,
         "financial": financial,
         "fmt": _format_indian,
-        "amount_words": _amount_in_words(document.total if document_type == "invoice" else quotation.total),
-        "tax_amount_words": _amount_in_words(document.tax_amount if document_type == "invoice" else quotation.tax_amount),
+        "amount_words": _amount_in_words(document.total if document_type in ("invoice", "road_challan") else quotation.total),
+        "tax_amount_words": _amount_in_words(document.tax_amount if document_type in ("invoice", "road_challan") else quotation.tax_amount),
     }
 
 
@@ -605,6 +618,13 @@ def quotation_print(quotation_id):
 def invoice_detail(invoice_id):
     invoice = Invoice.query.get_or_404(invoice_id)
     return render_template("sales/document.html", **_document_context("invoice", invoice, get_active_company()))
+
+
+@bp.get("/invoices/<int:invoice_id>/road-challan")
+@login_required
+def road_challan_detail(invoice_id):
+    invoice = Invoice.query.get_or_404(invoice_id)
+    return render_template("sales/document.html", **_document_context("road_challan", invoice, get_active_company()))
 
 
 @bp.get("/orders/<int:order_id>/print")

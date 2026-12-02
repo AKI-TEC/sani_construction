@@ -296,6 +296,10 @@
   .module b svg { width:14px; height:14px; transition:transform .25s ease; }
   .module:hover b svg { transform:translate(2px,-2px); }
 
+  @media (max-width:899px){
+    .topbar{position:relative;flex-wrap:wrap;align-items:flex-end}
+    .topbar .avatar{margin:0 auto!important;align-self:flex-end}
+  }
   @media (min-width:900px){.topbar{padding-right:530px;margin-bottom:16px}.company-home-brand{margin-bottom:13px}.hero-card{min-height:108px}.module-section{margin-top:20px}.module-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.module{min-height:132px;padding:16px;border-radius:19px}.module>i,.module>svg{width:38px;height:38px;padding:9px}.module strong{margin-top:10px;font-size:14px}.module small{font-size:11px}.module.active b{margin-top:9px}.section-head{margin-bottom:10px}}
   @media (min-width:1200px){.module-grid{gap:14px}.module{min-height:138px;padding:17px}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

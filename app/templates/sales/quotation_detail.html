@@ -1,12 +1,82 @@
 {% extends 'base.html' %}
-{% block title %}{{ quotation.quotation_number }} · JS Enterprise{% endblock %}
+{% block title %}{{ quotation.quotation_number }} · {{ company.name if company else 'Sani Construction' }}{% endblock %}
 {% block content %}
+<style>
+  .challan-modal[hidden] { display: none !important; }
+  .challan-modal {
+    position: fixed; inset: 0; z-index: 60;
+    display: grid; place-items: center; padding: 18px;
+  }
+  .challan-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(7, 20, 38, 0.72);
+    backdrop-filter: blur(8px);
+  }
+  .challan-dialog {
+    position: relative; z-index: 1;
+    width: min(100%, 480px); padding: 26px;
+    border-radius: 24px; background: #fff;
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    box-shadow: 0 26px 64px rgba(7, 35, 68, 0.42);
+    animation: globalHeroIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .theme-dark .challan-dialog {
+    background: #111c2d !important;
+    border-color: rgba(251, 191, 36, 0.36) !important;
+    color: var(--ink);
+  }
+  .challan-close {
+    position: absolute; top: 16px; right: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border: 0; border-radius: 10px;
+    background: rgba(11, 59, 110, 0.08); color: var(--muted); cursor: pointer;
+  }
+  .theme-dark .challan-close { background: rgba(255, 255, 255, 0.08); }
+  .challan-close:hover { color: var(--ink); transform: scale(1.06); }
+  .challan-dialog-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin-bottom: 14px; border-radius: 15px;
+    background: rgba(245, 158, 11, 0.16); color: #d97706;
+  }
+  .theme-dark .challan-dialog-icon { color: #fbbf24; }
+  .challan-dialog h2 { margin: 4px 0 6px; font-size: 20px; }
+  .challan-dialog-sub { margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .challan-copy-field { display: grid; gap: 6px; margin-bottom: 16px; font-size: 12px; font-weight: 700; }
+  .challan-options-grid { display: grid; gap: 10px; }
+  .challan-option-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; padding: 13px 16px; border-radius: 14px;
+    border: 1px solid var(--line); background: rgba(11, 59, 110, 0.04);
+    color: var(--ink); text-align: left; cursor: pointer; text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .theme-dark .challan-option-btn { background: rgba(255, 255, 255, 0.04); }
+  .challan-option-btn:hover {
+    transform: translateY(-2px);
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.10);
+  }
+  .challan-option-left { display: flex; align-items: center; gap: 11px; }
+  .challan-option-left > i, .challan-option-left > svg {
+    width: 20px; height: 20px; color: var(--primary); flex-shrink: 0;
+  }
+  .challan-option-left strong { display: block; font-size: 13px; }
+  .challan-option-left span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 500; }
+  .challan-preview-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .challan-tab-btn.is-selected {
+    background: linear-gradient(125deg, #072344, #0b3b6e) !important;
+    color: #fff !important; border-color: rgba(251, 191, 36, 0.45) !important;
+  }
+</style>
 {% set current_step = 0 %}
 {% if quotation.invoice and quotation.invoice.status == 'paid' %}{% set current_step = 4 %}{% elif quotation.invoice %}{% set current_step = 3 %}{% elif quotation.status != 'draft' or quotation.sales_order %}{% set current_step = 1 %}{% endif %}
 <header class="page-header"><a class="back" href="{{ url_for('sales.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">{{ 'TAX INVOICE' if quotation.invoice else 'QUOTATION' }} {{ quotation.status|replace('_',' ')|upper }}</p><h1>{{ quotation.invoice.invoice_number if quotation.invoice else quotation.quotation_number }}</h1></div></header>
 <section class="sales-timeline glass" aria-label="Quotation progress"><div class="timeline-heading"><div><p class="eyebrow">LIVE STATUS</p><h2>Quote to payment</h2></div><span class="timeline-current">{% if quotation.status == 'rejected' %}Quotation rejected{% elif current_step == 0 %}Awaiting confirmation{% elif current_step == 1 %}Confirmed{% elif current_step == 3 %}Invoice issued{% else %}Paid{% endif %}</span></div><div class="timeline-track">{% for label, icon in [('Quotation created','file-plus-2'),('Quotation confirmed','badge-check'),('Invoice created','file-check-2'),('Invoice issued','receipt-text'),('Paid','circle-dollar-sign')] %}{% set completed = loop.index0 <= current_step %}<div class="timeline-step {% if completed %}is-complete{% else %}is-upcoming{% endif %}"><span class="timeline-dot"><i data-lucide="{{ icon if completed else 'x-circle' }}"></i></span><span class="timeline-label">{{ label }}</span>{% if not loop.last %}<span class="timeline-connector"></span>{% endif %}</div>{% endfor %}</div></section>
 <section class="conversion-actions quotation-actions">
   <a class="secondary-btn" href="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" target="_blank"><i data-lucide="printer"></i>{{ 'Print invoice' if quotation.invoice else 'Print quotation' }}</a>
+  {% if quotation.invoice %}
+  <button class="secondary-btn" type="button" onclick="openRoadChallanModal()"><i data-lucide="truck"></i>Road challan print</button>
+  {% endif %}
   {% if quotation.sales_order %}<a class="secondary-btn" href="{{ url_for('sales.order_print', order_id=quotation.sales_order.id) }}" target="_blank"><i data-lucide="printer"></i>Print sales order</a>{% endif %}
   <button class="secondary-btn" type="button" onclick="shareQuotation()"><i data-lucide="share-2"></i>Share {{ 'invoice' if quotation.invoice else 'quotation' }} PDF</button>
   {% if quotation.invoice %}<a class="primary-btn" href="{{ url_for('accounting.index') }}"><i data-lucide="landmark"></i>{{ 'View payment status' if quotation.invoice.status == 'paid' else 'Accept payment in Accounting' }}</a>{% endif %}
@@ -20,13 +90,127 @@
 <section class="quotation-preview-section" aria-labelledby="quotation-preview-title">
   <div class="section-head quotation-preview-heading">
     <div><p class="eyebrow">DOCUMENT PREVIEW</p><h2 id="quotation-preview-title">{{ 'Tax invoice' if quotation.invoice else 'Quotation' }} preview</h2></div>
-    <a class="secondary-btn" href="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Open full preview</a>
+    <div class="challan-preview-tabs">
+      {% if quotation.invoice %}
+      <button type="button" id="tab-invoice-preview" class="secondary-btn challan-tab-btn is-selected" onclick="switchDocPreview('invoice')"><i data-lucide="receipt-text"></i>Invoice</button>
+      <button type="button" id="tab-challan-preview" class="secondary-btn challan-tab-btn" onclick="switchDocPreview('challan')"><i data-lucide="truck"></i>Road Challan</button>
+      {% endif %}
+      <a id="open-full-preview-link" class="secondary-btn" href="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Open full preview</a>
+    </div>
   </div>
   <div class="quotation-preview-frame glass">
-    <iframe src="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" title="Preview of {{ 'tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'quotation ' ~ quotation.quotation_number }}" loading="lazy"></iframe>
+    <iframe id="document-preview-iframe" src="{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}" title="Preview of {{ 'tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'quotation ' ~ quotation.quotation_number }}" loading="lazy"></iframe>
   </div>
 </section>
+
+{% if quotation.invoice %}
+<div class="challan-modal" id="road-challan-modal" hidden>
+  <div class="challan-backdrop" onclick="closeRoadChallanModal()"></div>
+  <section class="challan-dialog" role="dialog" aria-modal="true" aria-labelledby="road-challan-title">
+    <button class="challan-close" type="button" onclick="closeRoadChallanModal()" aria-label="Close"><i data-lucide="x"></i></button>
+    <span class="challan-dialog-icon"><i data-lucide="truck"></i></span>
+    <p class="eyebrow">DISPATCH DOCUMENT</p>
+    <h2 id="road-challan-title">Road Challan Print Options</h2>
+    <p class="challan-dialog-sub">Generate and print the Road Challan in the exact invoice format with heading <strong>Road Challan</strong> for {{ quotation.invoice.invoice_number }}.</p>
+    <label class="challan-copy-field">
+      <span>Challan Copy Type</span>
+      <select id="challan-copy-select">
+        <option value="BUYER" selected>Buyer Copy (BUYER)</option>
+        <option value="CONSIGNEE">Consignee Copy (CONSIGNEE)</option>
+        <option value="TRANSPORTER">Transporter Copy (TRANSPORTER)</option>
+        <option value="SUPPLIER">Supplier / Office Copy (SUPPLIER)</option>
+      </select>
+    </label>
+    <div class="challan-options-grid">
+      <button type="button" class="primary-btn" style="width:100%" onclick="handleRoadChallanAction('print')">
+        <i data-lucide="printer"></i>Print Road Challan Now
+      </button>
+      <button type="button" class="challan-option-btn" onclick="handleRoadChallanAction('open')">
+        <span class="challan-option-left">
+          <i data-lucide="external-link"></i>
+          <span><strong>Open Road Challan View</strong><span>View or save as PDF in a new tab</span></span>
+        </span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <button type="button" class="challan-option-btn" onclick="handleRoadChallanAction('preview')">
+        <span class="challan-option-left">
+          <i data-lucide="eye"></i>
+          <span><strong>Preview Below on This Page</strong><span>Switch document preview frame to Road Challan</span></span>
+        </span>
+        <i data-lucide="chevron-right"></i>
+      </button>
+    </div>
+  </section>
+</div>
+{% endif %}
 {% endblock %}
 {% block scripts %}<script>
-function shareQuotation(){const url=`${window.location.origin}{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}`;const data={title:'{{ 'Tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'Quotation ' ~ quotation.quotation_number }}',text:'{{ 'Tax invoice' if quotation.invoice else 'Quotation' }} from JS Enterprise',url};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>alert('{{ 'Invoice' if quotation.invoice else 'Quotation' }} PDF link copied.'))}else{window.open(url,'_blank')}}
+function shareQuotation(){const url=`${window.location.origin}{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) if quotation.invoice else url_for('sales.quotation_print', quotation_id=quotation.id) }}`;const data={title:'{{ 'Tax invoice ' ~ quotation.invoice.invoice_number if quotation.invoice else 'Quotation ' ~ quotation.quotation_number }}',text:'{{ 'Tax invoice' if quotation.invoice else 'Quotation' }} from {{ company.name if company else 'Sani Construction' }}',url};if(navigator.share){navigator.share(data).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>alert('{{ 'Invoice' if quotation.invoice else 'Quotation' }} PDF link copied.'))}else{window.open(url,'_blank')}}
+{% if quotation.invoice %}
+const INVOICE_PREVIEW_URL = "{{ url_for('sales.invoice_detail', invoice_id=quotation.invoice.id) }}";
+const CHALLAN_BASE_URL = "{{ url_for('sales.road_challan_detail', invoice_id=quotation.invoice.id) }}";
+
+function getRoadChallanUrl(autoPrint = false) {
+  const copyEl = document.getElementById('challan-copy-select');
+  const copy = copyEl ? copyEl.value : 'BUYER';
+  const params = new URLSearchParams({ copy });
+  if (autoPrint) params.set('print', '1');
+  return `${CHALLAN_BASE_URL}?${params.toString()}`;
+}
+
+function openRoadChallanModal() {
+  const modal = document.getElementById('road-challan-modal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  if (window.lucide) lucide.createIcons();
+}
+
+function closeRoadChallanModal() {
+  const modal = document.getElementById('road-challan-modal');
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
+function switchDocPreview(mode) {
+  const iframe = document.getElementById('document-preview-iframe');
+  const titleEl = document.getElementById('quotation-preview-title');
+  const openLink = document.getElementById('open-full-preview-link');
+  const tabInv = document.getElementById('tab-invoice-preview');
+  const tabCh = document.getElementById('tab-challan-preview');
+  if (mode === 'challan') {
+    const url = getRoadChallanUrl(false);
+    iframe.src = url;
+    openLink.href = url;
+    titleEl.textContent = 'Road Challan preview';
+    tabCh?.classList.add('is-selected');
+    tabInv?.classList.remove('is-selected');
+  } else {
+    iframe.src = INVOICE_PREVIEW_URL;
+    openLink.href = INVOICE_PREVIEW_URL;
+    titleEl.textContent = 'Tax invoice preview';
+    tabInv?.classList.add('is-selected');
+    tabCh?.classList.remove('is-selected');
+  }
+}
+
+function handleRoadChallanAction(action) {
+  if (action === 'print') {
+    window.open(getRoadChallanUrl(true), '_blank', 'noopener');
+    closeRoadChallanModal();
+  } else if (action === 'open') {
+    window.open(getRoadChallanUrl(false), '_blank', 'noopener');
+    closeRoadChallanModal();
+  } else if (action === 'preview') {
+    switchDocPreview('challan');
+    closeRoadChallanModal();
+    document.getElementById('quotation-preview-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeRoadChallanModal();
+});
+{% endif %}
 </script>{% endblock %}
