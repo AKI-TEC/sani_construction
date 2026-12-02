@@ -31,6 +31,7 @@ html[data-app-lang="Bengali"] textarea,
 html[data-app-lang="Bengali"] button {
   font-family: 'Noto Sans Bengali', 'DM Sans', sans-serif !important;
 }
+
 html[data-app-lang="Bengali"] h1,
 html[data-app-lang="Bengali"] h2,
 html[data-app-lang="Bengali"] strong {
@@ -39,14 +40,14 @@ html[data-app-lang="Bengali"] strong {
 
 body {
   background: radial-gradient(circle at 4% 0, #dbeafe 0, transparent 35rem),
-              radial-gradient(circle at 96% 20%, #fef3c7 0, transparent 28rem),
-              var(--bg) !important;
+    radial-gradient(circle at 96% 20%, #fef3c7 0, transparent 28rem),
+    var(--bg) !important;
 }
 
 .theme-dark body {
   background: radial-gradient(circle at 4% 0, #0d2847 0, transparent 36rem),
-              radial-gradient(circle at 96% 20%, #2b2110 0, transparent 28rem),
-              var(--bg) !important;
+    radial-gradient(circle at 96% 20%, #2b2110 0, transparent 28rem),
+    var(--bg) !important;
 }
 
 .theme-dark .glass,
@@ -64,7 +65,7 @@ body {
 .theme-dark .settings-form section,
 .theme-dark .company-hero,
 .theme-dark .project-stats div,
-.theme-dark .project-list > a,
+.theme-dark .project-list>a,
 .theme-dark .project-detail,
 .theme-dark .attendance-table,
 .theme-dark .accounting-panel,
@@ -102,34 +103,76 @@ body {
 }
 
 @keyframes globalAmbFloat {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(26px, -20px, 0) scale(1.08); }
-  100% { transform: translate3d(-20px, 24px, 0) scale(0.94); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(26px, -20px, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(-20px, 24px, 0) scale(0.94);
+  }
 }
 
 @keyframes globalSlideDown {
-  from { opacity: 0; transform: translateY(-16px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes globalHeroIn {
-  from { opacity: 0; transform: translateY(16px) scale(0.985); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes globalCardIn {
-  from { opacity: 0; transform: translateY(20px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @keyframes globalShimmer {
-  0%        { transform: translateX(-140%) skewX(-18deg); }
-  45%, 100% { transform: translateX(240%) skewX(-18deg); }
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
 }
 
 @keyframes globalNavPulse {
-  0%, 100% { box-shadow: 0 8px 22px rgba(11, 59, 110, 0.45), 0 0 0 0 rgba(245, 158, 11, 0.45); }
-  50%      { box-shadow: 0 12px 28px rgba(11, 59, 110, 0.60), 0 0 0 8px rgba(245, 158, 11, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 8px 22px rgba(11, 59, 110, 0.45), 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+
+  50% {
+    box-shadow: 0 12px 28px rgba(11, 59, 110, 0.60), 0 0 0 8px rgba(245, 158, 11, 0);
+  }
 }
 
 /* 1. Ambient Floating Background Orbs across all pages */
@@ -140,6 +183,7 @@ body {
   pointer-events: none;
   overflow: hidden;
 }
+
 .global-ambient .amb-orb {
   position: absolute;
   border-radius: 50%;
@@ -147,6 +191,7 @@ body {
   opacity: 0.36;
   animation: globalAmbFloat 15s ease-in-out infinite alternate;
 }
+
 .global-ambient .amb-1 {
   top: -8%;
   left: -6%;
@@ -154,6 +199,7 @@ body {
   height: 340px;
   background: radial-gradient(circle, #0d4a8a 0%, transparent 70%);
 }
+
 .global-ambient .amb-2 {
   top: 30%;
   right: -8%;
@@ -163,6 +209,7 @@ body {
   animation-duration: 19s;
   animation-delay: -5s;
 }
+
 .global-ambient .amb-3 {
   bottom: -10%;
   left: 24%;
@@ -172,6 +219,7 @@ body {
   animation-duration: 22s;
   animation-delay: -9s;
 }
+
 .theme-dark .global-ambient .amb-orb {
   opacity: 0.22;
 }
@@ -185,15 +233,17 @@ body {
 .back,
 .header-icon {
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.28s ease,
-              background-color 0.28s ease,
-              color 0.28s ease !important;
+    box-shadow 0.28s ease,
+    background-color 0.28s ease,
+    color 0.28s ease !important;
 }
+
 .back:hover,
 .header-icon:hover {
   transform: translateY(-2px) scale(1.08);
   box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.48), 0 10px 22px rgba(11, 59, 110, 0.24) !important;
 }
+
 .back:active,
 .header-icon:active {
   transform: scale(0.95);
@@ -214,6 +264,7 @@ body {
   justify-content: center !important;
   line-height: 0 !important;
 }
+
 .accounting-kpi-icon svg,
 .accounting-hero-icon svg,
 .receivable-icon svg,
@@ -238,11 +289,13 @@ body {
   animation: globalHeroIn 0.65s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
 }
+
 .hero-card:hover,
 .total-card:hover,
 .company-hero:hover {
   transform: translateY(-3px);
 }
+
 .total-card::before,
 .company-hero::before {
   content: '';
@@ -270,10 +323,11 @@ body {
   animation-delay: var(--stagger, 0.08s);
   transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s ease,
-              border-color 0.3s ease !important;
+    box-shadow 0.3s ease,
+    border-color 0.3s ease !important;
   will-change: transform;
 }
+
 .fx-tilt-card::before {
   content: '';
   position: absolute;
@@ -284,17 +338,20 @@ body {
   transition: opacity 0.3s ease;
   z-index: 0;
 }
+
 .fx-tilt-card:hover::before {
   opacity: 1;
 }
+
 .fx-tilt-card:hover {
   transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.012);
   box-shadow: 0 18px 36px -8px rgba(11, 59, 110, 0.22), 0 0 0 1px rgba(245, 158, 11, 0.55) !important;
 }
+
 .theme-dark .fx-tilt-card:hover {
   box-shadow: 0 20px 42px -8px rgba(0, 0, 0, 0.6),
-              0 0 24px -4px rgba(245, 158, 11, 0.20),
-              0 0 0 1px rgba(251, 191, 36, 0.55) !important;
+    0 0 24px -4px rgba(245, 158, 11, 0.20),
+    0 0 0 1px rgba(251, 191, 36, 0.55) !important;
 }
 
 /* 5. Cursor Spotlight & Smooth Lift on List Rows, Forms & Panels (no tilt on forms) */
@@ -305,9 +362,10 @@ body {
   animation: globalCardIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--stagger, 0.08s);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s ease,
-              border-color 0.28s ease;
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
 }
+
 .fx-glow-surface::before {
   content: '';
   position: absolute;
@@ -318,11 +376,13 @@ body {
   background: radial-gradient(320px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.11), transparent 75%);
   transition: opacity 0.3s ease;
 }
+
 .fx-glow-surface:hover::before {
   opacity: 1;
 }
+
 .transaction.fx-glow-surface:hover,
-.settings-list > a.fx-glow-surface:hover,
+.settings-list>a.fx-glow-surface:hover,
 .professional-attendance-record.fx-glow-surface:hover {
   transform: translateY(-3px) scale(1.005);
   box-shadow: 0 14px 28px -8px rgba(11, 59, 110, 0.18), 0 0 0 1px rgba(245, 158, 11, 0.45) !important;
@@ -334,6 +394,7 @@ select,
 textarea {
   transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.2s ease, background-color 0.22s ease;
 }
+
 input:focus,
 select:focus,
 textarea:focus {
@@ -347,9 +408,10 @@ textarea:focus {
   position: relative;
   overflow: hidden;
   transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.28s ease,
-              filter 0.25s ease !important;
+    box-shadow 0.28s ease,
+    filter 0.25s ease !important;
 }
+
 .primary-btn::after {
   content: '';
   position: absolute;
@@ -362,16 +424,20 @@ textarea:focus {
   transition: left 0.55s ease;
   pointer-events: none;
 }
+
 .primary-btn:hover::after {
   left: 160%;
 }
+
 .primary-btn:hover {
   transform: translateY(-2px) scale(1.015);
   box-shadow: 0 14px 28px -4px rgba(81, 66, 181, 0.48), 0 0 20px rgba(139, 92, 246, 0.28) !important;
 }
+
 .secondary-btn:hover {
   transform: translateY(-2px);
 }
+
 .primary-btn:active,
 .secondary-btn:active {
   transform: scale(0.97);
@@ -379,26 +445,44 @@ textarea:focus {
 
 /* 7. Advanced Floating Glassmorphic Dock Navigation Bar */
 @keyframes navDockRise {
-  from { opacity: 0; transform: translate(-50%, 28px) scale(0.95); }
-  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translate(-50%, 28px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
 }
 
 @keyframes navBorderFlow {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 @keyframes navAddSpinPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 10px 26px rgba(11, 59, 110, 0.55),
-                0 0 0 0 rgba(245, 158, 11, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      0 0 0 0 rgba(245, 158, 11, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
+
   50% {
     box-shadow: 0 14px 32px rgba(245, 158, 11, 0.45),
-                0 0 0 9px rgba(245, 158, 11, 0),
-                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      0 0 0 9px rgba(245, 158, 11, 0),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
 }
 
@@ -415,8 +499,8 @@ textarea:focus {
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
   border: 1px solid rgba(11, 59, 110, 0.16) !important;
   box-shadow: 0 20px 44px -10px rgba(7, 35, 68, 0.24),
-              0 0 0 1px rgba(255, 255, 255, 0.75) inset,
-              0 -2px 18px rgba(245, 158, 11, 0.10) !important;
+    0 0 0 1px rgba(255, 255, 255, 0.75) inset,
+    0 -2px 18px rgba(245, 158, 11, 0.10) !important;
   animation: navDockRise 0.65s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
   overflow: visible !important;
 }
@@ -425,8 +509,8 @@ textarea:focus {
   background: rgba(13, 24, 42, 0.88) !important;
   border: 1px solid rgba(251, 191, 36, 0.26) !important;
   box-shadow: 0 22px 50px -8px rgba(0, 0, 0, 0.72),
-              0 0 28px -6px rgba(11, 59, 110, 0.55),
-              0 1px 0 rgba(255, 255, 255, 0.12) inset !important;
+    0 0 28px -6px rgba(11, 59, 110, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset !important;
 }
 
 /* Animated glowing top gradient line + cursor-following spotlight inside the dock */
@@ -440,6 +524,7 @@ textarea:focus {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
+
 .bottom-nav:hover::before {
   opacity: 1;
 }
@@ -459,9 +544,9 @@ textarea:focus {
 }
 
 /* Individual Dock Tabs */
-.bottom-nav > a:not(.nav-add),
-.bottom-nav > form > button,
-.bottom-nav > .notifications > summary {
+.bottom-nav>a:not(.nav-add),
+.bottom-nav>form>button,
+.bottom-nav>.notifications>summary {
   position: relative;
   display: flex !important;
   flex-direction: column !important;
@@ -475,15 +560,15 @@ textarea:focus {
   font-weight: 600 !important;
   letter-spacing: 0.02em;
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background 0.28s ease,
-              color 0.25s ease,
-              box-shadow 0.28s ease !important;
+    background 0.28s ease,
+    color 0.25s ease,
+    box-shadow 0.28s ease !important;
 }
 
 /* Animated glowing bottom indicator bar on each tab */
-.bottom-nav > a:not(.nav-add)::after,
-.bottom-nav > form > button::after,
-.bottom-nav > .notifications > summary::after {
+.bottom-nav>a:not(.nav-add)::after,
+.bottom-nav>form>button::after,
+.bottom-nav>.notifications>summary::after {
   content: '';
   position: absolute;
   bottom: 4px;
@@ -498,64 +583,68 @@ textarea:focus {
 }
 
 /* Icon spring pop inside tabs */
-.bottom-nav > a:not(.nav-add) svg,
-.bottom-nav > form > button svg,
-.bottom-nav > .notifications > summary svg {
+.bottom-nav>a:not(.nav-add) svg,
+.bottom-nav>form>button svg,
+.bottom-nav>.notifications>summary svg {
   width: 20px;
   height: 20px;
   transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
 }
 
 /* Hover state */
-.bottom-nav > a:not(.nav-add):hover,
-.bottom-nav > form > button:hover,
-.bottom-nav > .notifications > summary:hover {
+.bottom-nav>a:not(.nav-add):hover,
+.bottom-nav>form>button:hover,
+.bottom-nav>.notifications>summary:hover {
   transform: translateY(-4px);
   background: linear-gradient(145deg, rgba(11, 59, 110, 0.10), rgba(245, 158, 11, 0.12)) !important;
   color: var(--primary) !important;
   box-shadow: 0 10px 22px -6px rgba(11, 59, 110, 0.18),
-              inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
 }
-.theme-dark .bottom-nav > a:not(.nav-add):hover,
-.theme-dark .bottom-nav > form > button:hover,
-.theme-dark .bottom-nav > .notifications > summary:hover {
+
+.theme-dark .bottom-nav>a:not(.nav-add):hover,
+.theme-dark .bottom-nav>form>button:hover,
+.theme-dark .bottom-nav>.notifications>summary:hover {
   background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.16)) !important;
   color: #fbbf24 !important;
   box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.55),
-              inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-.bottom-nav > a:not(.nav-add):hover svg,
-.bottom-nav > form > button:hover svg,
-.bottom-nav > .notifications > summary:hover svg {
+.bottom-nav>a:not(.nav-add):hover svg,
+.bottom-nav>form>button:hover svg,
+.bottom-nav>.notifications>summary:hover svg {
   transform: translateY(-2px) scale(1.18);
   filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.35));
 }
 
-.bottom-nav > a:not(.nav-add):hover::after,
-.bottom-nav > form > button:hover::after,
-.bottom-nav > .notifications > summary:hover::after {
+.bottom-nav>a:not(.nav-add):hover::after,
+.bottom-nav>form>button:hover::after,
+.bottom-nav>.notifications>summary:hover::after {
   transform: scaleX(1);
   opacity: 1;
 }
 
 /* Active Route Tab State */
-.bottom-nav > a.is-active:not(.nav-add) {
+.bottom-nav>a.is-active:not(.nav-add) {
   background: linear-gradient(145deg, rgba(11, 59, 110, 0.14), rgba(245, 158, 11, 0.14)) !important;
   color: #0b3b6e !important;
   font-weight: 800 !important;
   box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35), 0 6px 16px -4px rgba(11, 59, 110, 0.16) !important;
 }
-.theme-dark .bottom-nav > a.is-active:not(.nav-add) {
+
+.theme-dark .bottom-nav>a.is-active:not(.nav-add) {
   background: linear-gradient(145deg, rgba(11, 59, 110, 0.55), rgba(245, 158, 11, 0.18)) !important;
   color: #fbbf24 !important;
   box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.38), 0 8px 20px -4px rgba(0, 0, 0, 0.5) !important;
 }
-.bottom-nav > a.is-active:not(.nav-add)::after {
+
+.bottom-nav>a.is-active:not(.nav-add)::after {
   transform: scaleX(1);
   opacity: 1;
 }
-.bottom-nav > a.is-active:not(.nav-add) svg {
+
+.bottom-nav>a.is-active:not(.nav-add) svg {
   transform: translateY(-1px) scale(1.1);
 }
 
@@ -578,16 +667,19 @@ textarea:focus {
   border: 2.5px solid rgba(255, 255, 255, 0.92) !important;
   animation: navAddSpinPulse 2.8s ease-in-out infinite;
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.32s ease,
-              filter 0.28s ease !important;
+    box-shadow 0.32s ease,
+    filter 0.28s ease !important;
 }
+
 .theme-dark .bottom-nav .nav-add {
   border-color: rgba(255, 255, 255, 0.22) !important;
 }
+
 .bottom-nav .nav-add::after {
   content: none !important;
   display: none !important;
 }
+
 .bottom-nav .nav-add i,
 .bottom-nav .nav-add svg {
   display: block !important;
@@ -599,11 +691,12 @@ textarea:focus {
   flex-shrink: 0;
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 .bottom-nav .nav-add:hover {
   transform: scale(1.1) rotate(90deg) !important;
   filter: brightness(1.08);
   box-shadow: 0 12px 28px rgba(245, 158, 11, 0.55),
-              0 0 0 4px rgba(251, 191, 36, 0.25) !important;
+    0 0 0 4px rgba(251, 191, 36, 0.25) !important;
 }
 
 /* 8. Toast Notification Entrance */
@@ -617,6 +710,7 @@ textarea:focus {
    within narrow phone viewports without horizontal overflow or dock overlap.
    ========================================================================== */
 @media (max-width: 768px) {
+
   html,
   body {
     max-width: 100vw !important;
@@ -632,7 +726,7 @@ textarea:focus {
   }
 
   /* Keep top toast notifications clear of the fixed top-right theme toggle button */
-  .app-shell > .toast {
+  .app-shell>.toast {
     margin-right: 54px;
     word-break: break-word;
   }
@@ -643,10 +737,12 @@ textarea:focus {
     gap: 10px !important;
     align-items: center !important;
   }
-  .page-header > .header-icon,
-  .page-header > .credit-sales-page-link {
+
+  .page-header>.header-icon,
+  .page-header>.credit-sales-page-link {
     margin-right: 0 !important;
   }
+
   .page-header h1 {
     font-size: 22px !important;
     line-height: 1.2 !important;
@@ -668,28 +764,34 @@ textarea:focus {
     padding-right: 0 !important;
     min-height: 0 !important;
   }
-  .professional-accounts-page .accounts-page-header > .back {
+
+  .professional-accounts-page .accounts-page-header>.back {
     grid-area: back !important;
   }
-  .professional-accounts-page .accounts-page-header > .account-identity {
+
+  .professional-accounts-page .accounts-page-header>.account-identity {
     grid-area: identity !important;
     padding-right: 50px !important;
     min-width: 0 !important;
   }
+
   .professional-accounts-page .accounts-page-header .account-person-mark {
     flex-shrink: 0 !important;
   }
+
   .professional-accounts-page .accounts-page-header .account-identity h1 {
     font-size: 21px !important;
     white-space: normal !important;
     overflow-wrap: break-word !important;
     word-break: normal !important;
   }
+
   .professional-accounts-page .accounts-page-header .account-identity-meta {
     max-width: 100% !important;
     white-space: normal !important;
   }
-  .professional-accounts-page .accounts-page-header > .account-page-actions {
+
+  .professional-accounts-page .accounts-page-header>.account-page-actions {
     grid-area: actions !important;
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -697,6 +799,7 @@ textarea:focus {
     width: 100% !important;
     margin: 0 !important;
   }
+
   .professional-accounts-page .accounts-page-header .account-history-link,
   .professional-accounts-page .accounts-page-header .account-page-actions .primary-btn,
   .professional-accounts-page .accounts-page-header .account-page-actions .secondary-btn {
@@ -713,9 +816,10 @@ textarea:focus {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
   }
-  .accounts-kpis > div,
-  .accounts-kpis > div:first-child,
-  .accounts-kpis > div:last-child {
+
+  .accounts-kpis>div,
+  .accounts-kpis>div:first-child,
+  .accounts-kpis>div:last-child {
     border-radius: 17px !important;
     border-left: 1px solid var(--neon-violet) !important;
     min-height: auto !important;
@@ -732,10 +836,12 @@ textarea:focus {
   .topbar {
     gap: 10px !important;
   }
+
   .company-home-brand img {
     width: 96px !important;
     height: 48px !important;
   }
+
   .company-home-brand strong.sani-animated-title {
     font-size: 18px !important;
   }
@@ -746,11 +852,13 @@ textarea:focus {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 10px !important;
   }
-  .filter-card > div {
+
+  .filter-card>div {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
   }
+
   .filter-card input,
   .filter-card select,
   .filter-card button {
@@ -763,11 +871,13 @@ textarea:focus {
     flex-wrap: wrap !important;
     padding: 16px !important;
   }
+
   .language-setting-card {
     flex-direction: column !important;
     align-items: stretch !important;
     padding: 14px 16px !important;
   }
+
   .language-setting-form,
   .language-setting-form select {
     width: 100% !important;
@@ -778,16 +888,19 @@ textarea:focus {
   .attendance-heading {
     display: none !important;
   }
+
   .attendance-row {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     padding: 12px !important;
   }
-  .attendance-row > div:first-child {
+
+  .attendance-row>div:first-child {
     grid-column: 1 / -1 !important;
   }
-  .attendance-row > b.attendance-rate {
+
+  .attendance-row>b.attendance-rate {
     grid-column: 1 / -1 !important;
     display: flex !important;
     align-items: center !important;
@@ -796,12 +909,15 @@ textarea:focus {
     border-top: 1px dashed var(--line);
     text-align: left !important;
   }
+
   .attendance-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
+
   .range-picker {
     grid-template-columns: 1fr 1fr !important;
   }
+
   .range-picker .secondary-btn {
     grid-column: 1 / -1 !important;
     width: 100% !important;
@@ -815,18 +931,21 @@ textarea:focus {
     padding: 4px 6px !important;
     border-radius: 20px !important;
   }
-  .bottom-nav > a:not(.nav-add),
-  .bottom-nav > form > button,
-  .bottom-nav > .notifications > summary {
+
+  .bottom-nav>a:not(.nav-add),
+  .bottom-nav>form>button,
+  .bottom-nav>.notifications>summary {
     margin: 2px 1px !important;
     padding: 4px 2px !important;
     font-size: 10px !important;
     border-radius: 13px !important;
   }
+
   .bottom-nav .nav-add {
     width: 44px !important;
     height: 44px !important;
   }
+
   .bottom-nav .nav-add i,
   .bottom-nav .nav-add svg {
     width: 20px !important;
@@ -842,10 +961,12 @@ textarea:focus {
 
 /* 9. Print & Reduced Motion Safety */
 @media print {
+
   .global-ambient,
   .dash-ambient {
     display: none !important;
   }
+
   *,
   *::before,
   *::after {
@@ -856,6 +977,7 @@ textarea:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

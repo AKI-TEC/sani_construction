@@ -250,6 +250,18 @@
     "Open full preview": "সম্পূর্ণ প্রিভিউ খুলুন",
     "Print invoice": "ইনভয়েস প্রিন্ট করুন",
     "Print quotation": "কোটেশন প্রিন্ট করুন",
+    "Items": "আইটেমসমূহ",
+    "Item / service": "আইটেম / কাজের বিবরণ",
+    "Item or service": "আইটেম বা সার্ভিসের নাম",
+    "HSN / SAC": "এইচএসএন / এসএসি (HSN)",
+    "HSN/SAC": "এইচএসএন/এসএসি",
+    "Optional HSN": "ঐচ্ছিক HSN কোড",
+    "Qty": "পরিমাণ (Qty)",
+    "Unit": "একক (Unit)",
+    "Unit price": "একক মূল্য",
+    "Total": "মোট",
+    "Add item": "নতুন আইটেম যোগ করুন",
+    "Remove item": "আইটেম মুছুন",
 
     // Projects Module
     "PROJECT MANAGEMENT": "প্রজেক্ট ব্যবস্থাপনা",
@@ -488,6 +500,7 @@
     const countPatterns = [
       [/^(\d+)\s+invoices?$/i, '$1 টি ইনভয়েস'],
       [/^(\d+)\s+items?$/i, '$1 টি আইটেম'],
+      [/^Item\s+(\d+)$/i, 'আইটেম $1'],
       [/^(\d+)\s+documents?$/i, '$1 টি নথি'],
       [/^(\d+)\s+recorded entries$/i, '$1 টি রেকর্ডকৃত এন্ট্রি'],
       [/^(\d+)\s+awaiting payment$/i, '$1 টি পেমেন্ট বাকি'],

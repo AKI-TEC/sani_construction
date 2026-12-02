@@ -11,7 +11,7 @@
   .quotation-form{gap:18px}.sales-type-panel{grid-column:1/-1;padding:20px 22px;border:1px solid #e8e3f5;border-radius:18px;background:#ffffffb8}.sales-type-panel{display:flex;align-items:center;justify-content:space-between;gap:18px}.sales-type-panel h2,.pricing-panel h2{margin:3px 0 0;font-size:18px}.sales-type-panel p{margin:5px 0 0;color:var(--muted);font-size:12px}.tax-choice,.discount-choice{display:flex;gap:7px;border:0;margin:0;padding:0}.tax-choice legend,.discount-choice legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tax-mode-button,.discount-mode-button{min-height:40px;margin:0;padding:0 14px;border:1px solid #d7d1ef;border-radius:11px;background:#fff;color:var(--primary);font:700 12px 'Plus Jakarta Sans';cursor:pointer}.tax-mode-button.active,.discount-mode-button.active{border-color:var(--primary);background:var(--primary);color:#fff;box-shadow:0 7px 14px #5142b52b}.line-items .pricing-panel{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(320px,1.2fr);gap:28px;align-items:center;margin-top:8px;padding:24px;border:1px solid #ded6fa;border-radius:16px;background:linear-gradient(135deg,#fcfbff,#f4f0ff);box-shadow:inset 0 1px #fff,0 8px 20px #46377d0a}.pricing-panel .field-label{max-width:250px}.pricing-summary{display:grid;gap:8px;padding:16px 18px;border-radius:14px;background:#f5f2ff}.pricing-summary div{display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:13px}.pricing-summary strong{color:var(--ink)}.pricing-summary .grand-total{margin-top:3px;padding-top:10px;border-top:1px solid #dcd4f4;color:var(--ink);font-size:16px}.pricing-summary .grand-total strong{color:var(--primary);font-size:20px}.pricing-summary [hidden],.tax-rate-field[hidden]{display:none}@media(max-width:620px){.sales-type-panel{display:grid;gap:14px}.tax-choice,.discount-choice{width:100%}.tax-mode-button,.discount-mode-button{flex:1;padding:0 10px}.line-items .pricing-panel{grid-template-columns:1fr;gap:16px;padding:17px}.pricing-panel .field-label{max-width:none}}
 </style>
 <style>
-  .line-row{position:relative}.line-items.is-gst .line-heading,.line-items.is-gst .line-row{grid-template-columns:minmax(0,1fr) 94px 60px 90px 90px 42px}.line-hsn-input{width:100%;min-width:0}.item-suggestions{position:absolute;z-index:9;top:calc(100% - 4px);left:7px;width:min(390px,calc(100% - 14px));overflow:hidden;border:1px solid #dcd4f4;border-radius:12px;background:#fff;box-shadow:0 14px 30px #352b611f}.item-suggestion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #f0edf8;background:#fff;color:var(--ink);text-align:left;cursor:pointer}.item-suggestion:last-child{border-bottom:0}.item-suggestion:hover{background:#f5f2ff}.item-suggestion strong{font-size:13px}.item-suggestion small{color:var(--muted);font-size:10px}
+  .line-row{position:relative}.line-field{position:relative;min-width:0}.line-card-head,.line-field-label{display:none}.line-items:not(.is-gst) .line-field-hsn,.line-items:not(.is-gst) .line-heading .line-hsn,.line-items .line-field[hidden]{display:none!important}.line-items:not(.is-gst) .line-heading,.line-items:not(.is-gst) .line-row{grid-template-columns:minmax(0,1fr) 82px 110px 136px 38px;gap:10px;align-items:center}.line-items.is-gst .line-heading,.line-items.is-gst .line-row{grid-template-columns:minmax(0,1fr) 108px 82px 110px 136px 38px;gap:10px;align-items:center}.line-row input,.line-row select[name="unit[]"]{height:43px;min-height:43px;padding:0 11px;border-radius:12px;font-size:14px}.line-hsn-input{width:100%;min-width:0}.line-price-wrap{position:relative;display:flex;align-items:center;width:100%;min-width:0}.line-rupee{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font:600 13px 'DM Sans',sans-serif;pointer-events:none;z-index:1}.line-row .line-price-wrap input[name="unit_price[]"]{padding-left:25px!important}.item-suggestions{position:absolute;z-index:20;top:calc(100% + 5px);left:0;width:min(390px,90vw);max-height:220px;overflow-y:auto;border:1px solid #dcd4f4;border-radius:12px;background:#fff;box-shadow:0 14px 30px #352b611f}.item-suggestion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #f0edf8;background:#fff;color:var(--ink);text-align:left;cursor:pointer}.item-suggestion:last-child{border-bottom:0}.item-suggestion:hover{background:#f5f2ff}.item-suggestion strong{font-size:13px}.item-suggestion small{color:var(--muted);font-size:10px}
 
   /* Keep pricing directly after the items table in the document flow. */
   @media (min-width:760px) {
@@ -24,7 +24,7 @@
     .line-items .pricing-panel { grid-column:1 / -1; }
   }
   .sales-type-panel { background:linear-gradient(135deg,#f3f0ff,#fff); }
-  .line-items h2:after { content:'Add products or services, then apply a discount and review the total below.'; display:block; margin-top:4px; color:var(--muted); font:400 12px 'DM Sans'; }
+  .line-items > h2:after { content:'Add products or services, then apply a discount and review the total below.'; display:block; margin-top:4px; color:var(--muted); font:400 12px 'DM Sans'; }
   .pricing-summary { border:1px solid #e2dafc; background:linear-gradient(145deg,#faf9ff,#f1edff); }
   .pricing-summary .grand-total { color:#29234e; }
   .save-btn { position:relative; }
@@ -39,137 +39,148 @@
 
 </style>
 <style>
-  /* Responsive Mobile Items Layout (Below 768px): 2-Row Card Format */
-  @media (max-width: 768px) {
+  /* Responsive Mobile/Tablet Items Layout (<= 820px): Labeled Card Format */
+  @media (max-width: 820px) {
     .line-items .line-heading {
       display: none !important;
     }
     .line-items .line-row {
       display: grid !important;
-      grid-template-columns: repeat(12, 1fr) !important;
-      gap: 8px !important;
-      padding: 12px 14px !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      gap: 11px 10px !important;
+      padding: 12px 13px 14px !important;
       border: 1px solid #ded6fa !important;
       border-radius: 16px !important;
-      background: #ffffffc7 !important;
-      margin-bottom: 12px !important;
+      background: linear-gradient(180deg, #ffffff, #faf8ff) !important;
+      box-shadow: 0 6px 18px rgba(70, 55, 125, 0.06) !important;
+      margin-bottom: 4px !important;
       position: relative !important;
-      align-items: center !important;
+      align-items: end !important;
       width: 100% !important;
       min-width: 0 !important;
     }
     .theme-dark .line-items .line-row {
-      background: rgba(255, 255, 255, 0.04) !important;
-      border-color: #3b335c !important;
+      background: linear-gradient(180deg, #272236, #211d2e) !important;
+      border-color: #453d5e !important;
+      box-shadow: 0 8px 20px rgba(5, 3, 12, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
     }
 
-    /* Row 1: Full-width Description & Delete Button */
-    .line-items .line-row [name="description[]"] {
-      grid-column: 1 / 12 !important;
-      grid-row: 1 !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      min-height: 44px !important;
-      font-size: 14px !important;
-      padding: 10px 12px !important;
-    }
-    .line-items .line-row .remove-item {
-      grid-column: 12 / 13 !important;
-      grid-row: 1 !important;
-      justify-self: end !important;
-      width: 36px !important;
-      height: 36px !important;
-      min-height: 36px !important;
-      border-radius: 10px !important;
+    .line-items .line-card-head {
+      grid-column: 1 / -1 !important;
       display: flex !important;
       align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      min-height: 42px !important;
+      padding: 0 40px 10px 0 !important;
+      border-bottom: 1px solid rgba(125, 92, 255, 0.14) !important;
+    }
+    .theme-dark .line-items .line-card-head {
+      border-bottom-color: rgba(169, 148, 255, 0.16) !important;
+    }
+    .line-items .line-item-badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 9px;
+      border-radius: 99px;
+      background: #eeeaff;
+      color: var(--primary);
+      font: 700 11px 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .theme-dark .line-items .line-item-badge {
+      background: #352d54;
+      border: 1px solid #52467d;
+      color: #d4c7ff;
+    }
+    .line-items .line-item-amount {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .line-items .line-item-amount strong {
+      font-size: 13px;
+      color: var(--primary);
+    }
+    .theme-dark .line-items .line-item-amount strong {
+      color: #cfc2ff;
+    }
+
+    .line-items .line-row .remove-item {
+      position: absolute !important;
+      top: 12px !important;
+      right: 13px !important;
+      width: 32px !important;
+      height: 32px !important;
+      min-height: 32px !important;
+      border-radius: 9px !important;
+      display: inline-flex !important;
+      align-items: center !important;
       justify-content: center !important;
+      margin: 0 !important;
     }
 
-    /* Row 2 (GST Mode): HSN (3 cols), Qty (2 cols), Unit (3 cols), Price (4 cols) */
-    .line-items.is-gst .line-row .line-hsn-input {
-      grid-column: 1 / 4 !important;
-      grid-row: 2 !important;
-      width: 100% !important;
+    .line-items .line-field {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 5px !important;
       min-width: 0 !important;
-      min-height: 42px !important;
-      font-size: 13px !important;
-      padding: 8px 6px !important;
-      text-align: center !important;
+      width: 100% !important;
     }
-    .line-items.is-gst .line-row [name="quantity[]"] {
-      grid-column: 4 / 6 !important;
-      grid-row: 2 !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      min-height: 42px !important;
-      font-size: 13px !important;
-      padding: 8px 4px !important;
-      text-align: center !important;
-    }
-    .line-items.is-gst .line-row [name="unit[]"] {
-      grid-column: 6 / 9 !important;
-      grid-row: 2 !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      min-height: 42px !important;
-      font-size: 12px !important;
-      padding: 8px 4px !important;
-    }
-    .line-items.is-gst .line-row [name="unit_price[]"] {
-      grid-column: 9 / 13 !important;
-      grid-row: 2 !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      min-height: 42px !important;
-      font-size: 13px !important;
-      padding: 8px 8px !important;
+    .line-items .line-field-label {
+      display: block !important;
+      font: 700 11px/1.2 'DM Sans', sans-serif !important;
+      letter-spacing: 0.02em !important;
+      color: var(--muted) !important;
     }
 
-    /* Row 2 (Simple Mode): Qty (3 cols), Unit (4 cols), Price (5 cols) */
-    .line-items:not(.is-gst) .line-row [name="quantity[]"] {
-      grid-column: 1 / 4 !important;
-      grid-row: 2 !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      min-height: 42px !important;
-      font-size: 13px !important;
-      padding: 8px 6px !important;
-      text-align: center !important;
+    .line-items .line-field-desc {
+      grid-column: 1 / -1 !important;
     }
-    .line-items:not(.is-gst) .line-row [name="unit[]"] {
-      grid-column: 4 / 8 !important;
-      grid-row: 2 !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      min-height: 42px !important;
-      font-size: 12px !important;
-      padding: 8px 4px !important;
+    .line-items:not(.is-gst) .line-field-hsn,
+    .line-items .line-field[hidden] {
+      display: none !important;
     }
-    .line-items:not(.is-gst) .line-row [name="unit_price[]"] {
-      grid-column: 8 / 13 !important;
-      grid-row: 2 !important;
+    .line-items:not(.is-gst) .line-field-price {
+      grid-column: 1 / -1 !important;
+    }
+
+    .line-items .line-row input,
+    .line-items .line-row select[name="unit[]"] {
       width: 100% !important;
       min-width: 0 !important;
-      min-height: 42px !important;
-      font-size: 13px !important;
-      padding: 8px 8px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      padding: 0 12px !important;
+      border-radius: 12px !important;
+      font-size: 14px !important;
+      text-align: left !important;
+    }
+    .line-items .line-row .line-price-wrap input[name="unit_price[]"] {
+      padding-left: 26px !important;
     }
 
     .line-items .add-item {
       width: 100% !important;
       justify-content: center !important;
-      min-height: 44px !important;
+      min-height: 46px !important;
+      margin-top: 2px !important;
     }
-    .item-suggestions {
-      top: 56px !important;
-      left: 10px !important;
-      right: 10px !important;
-      width: auto !important;
+    .line-items .item-suggestions {
+      top: calc(100% + 5px) !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
     }
   }
-</style>
-<style>
+
   /* Every quotation control remains within the viewport on phones. */
   @media (max-width: 768px) {
     .quotation-form,
@@ -180,7 +191,7 @@
       width: 100% !important;
       padding: 8px !important;
       gap: 14px !important;
-      overflow: hidden;
+      overflow-x: clip;
     }
     .quotation-form > * {
       grid-column: 1 / -1 !important;
@@ -205,8 +216,7 @@
     .quotation-form select,
     .quotation-form textarea { width: 100%; max-width: 100%; font-size: 15px; }
     .quotation-form .customer-document-fields label:has(textarea) { grid-column: auto; }
-    .quotation-form .customer-suggestions,
-    .quotation-form .item-suggestions { max-width: calc(100vw - 40px); }
+    .quotation-form .customer-suggestions { max-width: calc(100vw - 40px); }
     .line-items .pricing-panel {
       display: grid !important;
       grid-template-columns: minmax(0, 1fr) !important;
@@ -232,31 +242,21 @@
       font-size: 12px !important;
     }
   }
-
-  /* Avoid tiny four-column item inputs on very narrow phones. */
-  @media (max-width: 420px) {
-    .line-items.is-gst .line-row .line-hsn-input { grid-column: 1 / 7 !important; grid-row: 2 !important; }
-    .line-items.is-gst .line-row [name="quantity[]"] { grid-column: 7 / 13 !important; grid-row: 2 !important; }
-    .line-items.is-gst .line-row [name="unit[]"] { grid-column: 1 / 7 !important; grid-row: 3 !important; }
-    .line-items.is-gst .line-row [name="unit_price[]"] { grid-column: 7 / 13 !important; grid-row: 3 !important; }
-    .line-items .line-row { padding: 12px !important; }
-  }
 </style>
 <header class="page-header"><a class="back" href="{{ url_for('sales.quotation_detail', quotation_id=quotation.id) if quotation else url_for('sales.index') }}"><i data-lucide="chevron-left"></i></a><div><p class="eyebrow">SALES WORKFLOW</p><h1>{{ 'Edit' if quotation else 'Create quotation' }}</h1></div></header>
 <form method="post" class="expense-form glass sales-form quotation-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <section class="sales-type-panel"><div><p class="eyebrow">BILLING TYPE</p><h2>Choose sales type</h2><p>Use GST Sales for tax invoices, or Simple Sales for tax-free transactions.</p></div><fieldset class="tax-choice"><legend>Sales type</legend><input id="tax-mode" type="hidden" name="tax_mode" value="{{ selected_tax_mode }}"><button type="button" class="tax-mode-button" data-tax-mode="simple">Simple Sales</button><button type="button" class="tax-mode-button" data-tax-mode="gst">GST Sales</button></fieldset></section>
   <section class="sales-form-section customer-details"><h2>Customer &amp; quotation details</h2><label class="field-label customer-name customer-lookup">Customer name<input id="customer-name" name="customer_name" required autocomplete="off" value="{{ request.form.get('customer_name', quotation.customer_name if quotation else '') }}" placeholder="Start typing a saved customer or company name"><div id="customer-suggestions" class="customer-suggestions" hidden></div></label><label class="field-label">Quotation date<input name="quotation_date" type="date" required value="{{ request.form.get('quotation_date', quotation.quotation_date.isoformat() if quotation else today.isoformat()) }}"></label><label class="field-label">Email<input name="customer_email" type="email" value="{{ request.form.get('customer_email', quotation.customer_email if quotation else '') }}" placeholder="Optional email"></label><label class="field-label">Phone<input name="customer_phone" value="{{ request.form.get('customer_phone', quotation.customer_phone if quotation else '') }}" placeholder="Optional phone"></label><label class="field-label">Valid until<input name="valid_until" type="date" value="{{ request.form.get('valid_until', quotation.valid_until.isoformat() if quotation and quotation.valid_until else default_valid_until.isoformat()) }}"></label><label class="field-label tax-rate-field" id="tax-rate-field">GST rate %<select id="tax-rate" name="tax_rate" required>{% if selected_gst_rate|float not in gst_rates %}<option value="{{ selected_gst_rate }}" selected>{{ selected_gst_rate }}% (custom)</option>{% endif %}{% for rate in gst_rates %}<option value="{{ rate }}" {% if selected_gst_rate|float == rate %}selected{% endif %}>{{ rate }}%{% if rate == 0 %} (Exempt){% endif %}</option>{% endfor %}</select></label><label class="field-label tax-rate-field" id="hsn-field">HSN/SAC code<input id="hsn-sac" name="hsn_sac" maxlength="30" value="{{ request.form.get('hsn_sac', quotation.hsn_sac if quotation else '') }}" placeholder="Optional HSN/SAC code"></label><div class="customer-document-fields"><h3>Billing details</h3><label class="field-label">Billing address<textarea name="customer_address" placeholder="Street, locality, city and PIN">{{ request.form.get('customer_address', quotation.customer_address if quotation else '') }}</textarea></label><label class="field-label">GSTIN / UIN<input name="customer_gstin" maxlength="30" value="{{ request.form.get('customer_gstin', quotation.customer_gstin if quotation else '') }}" placeholder="Optional GSTIN"></label><label class="field-label">State<input name="customer_state" value="{{ request.form.get('customer_state', quotation.customer_state if quotation else '') }}" placeholder="e.g. West Bengal"></label><label class="field-label">State code<input name="customer_state_code" maxlength="5" value="{{ request.form.get('customer_state_code', quotation.customer_state if quotation else '') }}" placeholder="e.g. 19"></label><h3>Ship-to details</h3><label class="field-label">Consignee name<input name="shipping_name" value="{{ request.form.get('shipping_name', quotation.shipping_name if quotation else '') }}" placeholder="Leave blank to use buyer name"></label><label class="field-label">Shipping address<textarea name="shipping_address" placeholder="Delivery address">{{ request.form.get('shipping_address', quotation.shipping_address if quotation else '') }}</textarea></label><label class="field-label">Ship-to GSTIN / UIN<input name="shipping_gstin" maxlength="30" value="{{ request.form.get('shipping_gstin', quotation.shipping_gstin if quotation else '') }}"></label><label class="field-label">Ship-to state<input name="shipping_state" value="{{ request.form.get('shipping_state', quotation.shipping_state if quotation else '') }}"></label><label class="field-label">Ship-to state code<input name="shipping_state_code" maxlength="5" value="{{ request.form.get('shipping_state_code', quotation.shipping_state_code if quotation else '') }}"></label><h3>Order reference</h3><label class="field-label">Buyer order no.<input name="buyer_order_number" value="{{ request.form.get('buyer_order_number', quotation.buyer_order_number if quotation else '') }}"></label><label class="field-label">Buyer order date<input name="buyer_order_date" type="date" value="{{ request.form.get('buyer_order_date', quotation.buyer_order_date.isoformat() if quotation and quotation.buyer_order_date else '') }}"></label><label class="field-label">Payment terms<input name="payment_terms" value="{{ request.form.get('payment_terms', quotation.payment_terms if quotation else '') }}" placeholder="e.g. 30 days"></label></div></section>
-  <section class="sales-form-section line-items"><h2>Items</h2><div class="line-heading"><span>Description</span><span>Qty</span><span>Unit</span><span>Unit price</span><span aria-hidden="true"></span></div>{% for i in range(item_count) %}<div class="line-row"><input name="description[]" value="{{ request.form.getlist('description[]')[i] if request.form.getlist('description[]')|length > i else (existing_items[i].description if i < existing_items|length else '') }}" placeholder="Item or service"><input name="quantity[]" type="number" min="0.01" step="0.01" value="{{ request.form.getlist('quantity[]')[i] if request.form.getlist('quantity[]')|length > i else (existing_items[i].quantity if i < existing_items|length else '') }}" placeholder="1"><select name="unit[]" aria-label="Unit">{% for unit in ['PCS','NOS','SQFT','SQM','RFT','MTR','KG','TON','SET','JOB','LUMP SUM','BOX','ROLL','SHEET','LOT'] %}<option value="{{ unit }}" {% if (request.form.getlist('unit[]')[i] if request.form.getlist('unit[]')|length > i else (existing_items[i].unit if i < existing_items|length else 'PCS')) == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}</select><input name="unit_price[]" type="number" min="0" step="0.01" value="{{ request.form.getlist('unit_price[]')[i] if request.form.getlist('unit_price[]')|length > i else (existing_items[i].unit_price if i < existing_items|length else '') }}" placeholder="0.00"><button type="button" class="icon-button remove-item" aria-label="Remove item" onclick="removeQuotationItem(this)"><i data-lucide="x"></i></button></div>{% endfor %}<button type="button" class="secondary-btn add-item" id="add-item"><i data-lucide="plus"></i>Add item</button><section class="pricing-panel"><div><p class="eyebrow">DISCOUNT</p><h2>Apply a discount</h2><fieldset class="discount-choice"><legend>Discount method</legend><input id="discount-mode" type="hidden" name="discount_mode" value="{{ selected_discount_mode }}"><button type="button" class="discount-mode-button" data-discount-mode="percentage">By %</button><button type="button" class="discount-mode-button" data-discount-mode="amount">By amount</button></fieldset><label class="field-label"><span id="discount-label">Discount %</span><input id="discount-value" name="discount_value" type="number" min="0" step="0.01" value="{{ selected_discount_value }}"></label></div><div class="pricing-summary" aria-live="polite"><div><span>Gross subtotal</span><strong id="gross-total">₹0.00</strong></div><div><span id="discount-summary-label">Discount</span><strong id="discount-total">− ₹0.00</strong></div><div><span>Taxable / net value</span><strong id="net-total">₹0.00</strong></div><div id="gst-summary"><span id="gst-summary-label">GST</span><strong id="gst-total">+ ₹0.00</strong></div><div class="grand-total"><span>Grand total</span><strong id="grand-total">₹0.00</strong></div></div></section></section>
+  <section class="sales-form-section line-items {{ 'is-gst' if selected_tax_mode == 'gst' else '' }}"><h2>Items</h2><div class="line-heading"><span>Description</span><span class="line-hsn" {% if selected_tax_mode != 'gst' %}hidden{% endif %}>HSN/SAC</span><span>Qty</span><span>Unit</span><span>Unit price</span><span aria-hidden="true"></span></div>{% for i in range(item_count) %}<div class="line-row"><div class="line-card-head"><span class="line-item-badge">Item {{ loop.index }}</span><span class="line-item-amount"><span>Total</span><strong>₹0.00</strong></span></div><div class="line-field line-field-desc"><span class="line-field-label">Item / service</span><input name="description[]" value="{{ request.form.getlist('description[]')[i] if request.form.getlist('description[]')|length > i else (existing_items[i].description if i < existing_items|length else '') }}" placeholder="Item or service"></div><div class="line-field line-field-hsn" {% if selected_tax_mode != 'gst' %}hidden{% endif %}><span class="line-field-label">HSN / SAC</span><input name="hsn_sac[]" class="line-hsn-input" maxlength="30" value="{{ request.form.getlist('hsn_sac[]')[i] if request.form.getlist('hsn_sac[]')|length > i else (existing_items[i].hsn_sac or '' if i < existing_items|length else '') }}" placeholder="Optional HSN" {% if selected_tax_mode != 'gst' %}disabled{% endif %}></div><div class="line-field line-field-qty"><span class="line-field-label">Qty</span><input name="quantity[]" type="number" min="1" step="1" inputmode="numeric" value="{{ request.form.getlist('quantity[]')[i] if request.form.getlist('quantity[]')|length > i else (existing_items[i].quantity if i < existing_items|length else '') }}" placeholder="1"></div><div class="line-field line-field-unit"><span class="line-field-label">Unit</span><select name="unit[]" aria-label="Unit">{% for unit in ['PCS','NOS','SQFT','SQM','RFT','MTR','KG','TON','SET','JOB','LUMP SUM','BOX','ROLL','SHEET','LOT'] %}<option value="{{ unit }}" {% if (request.form.getlist('unit[]')[i] if request.form.getlist('unit[]')|length > i else (existing_items[i].unit if i < existing_items|length else 'PCS')) == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}</select></div><div class="line-field line-field-price"><span class="line-field-label">Unit price</span><div class="line-price-wrap"><span class="line-rupee" aria-hidden="true">₹</span><input name="unit_price[]" type="number" min="0" step="0.01" inputmode="decimal" value="{{ request.form.getlist('unit_price[]')[i] if request.form.getlist('unit_price[]')|length > i else (existing_items[i].unit_price if i < existing_items|length else '') }}" placeholder="0.00"></div></div><button type="button" class="icon-button remove-item" aria-label="Remove item" onclick="removeQuotationItem(this)"><i data-lucide="x"></i></button></div>{% endfor %}<button type="button" class="secondary-btn add-item" id="add-item"><i data-lucide="plus"></i>Add item</button><section class="pricing-panel"><div><p class="eyebrow">DISCOUNT</p><h2>Apply a discount</h2><fieldset class="discount-choice"><legend>Discount method</legend><input id="discount-mode" type="hidden" name="discount_mode" value="{{ selected_discount_mode }}"><button type="button" class="discount-mode-button" data-discount-mode="percentage">By %</button><button type="button" class="discount-mode-button" data-discount-mode="amount">By amount</button></fieldset><label class="field-label"><span id="discount-label">Discount %</span><input id="discount-value" name="discount_value" type="number" min="0" step="0.01" value="{{ selected_discount_value }}"></label></div><div class="pricing-summary" aria-live="polite"><div><span>Gross subtotal</span><strong id="gross-total">₹0.00</strong></div><div><span id="discount-summary-label">Discount</span><strong id="discount-total">− ₹0.00</strong></div><div><span>Taxable / net value</span><strong id="net-total">₹0.00</strong></div><div id="gst-summary"><span id="gst-summary-label">GST</span><strong id="gst-total">+ ₹0.00</strong></div><div class="grand-total"><span>Grand total</span><strong id="grand-total">₹0.00</strong></div></div></section></section>
   <label class="field-label sales-notes">Work details<textarea name="notes" placeholder="Describe the work, scope, or site details">{{ request.form.get('notes', quotation.notes if quotation else '') }}</textarea></label>
   <div class="quotation-document-fields"><label class="field-label">Mode/Terms of Payment<input name="payment_terms" value="{{ request.form.get('payment_terms', quotation.payment_terms if quotation else '') }}" placeholder="e.g. Cash, 30 days"></label><label class="field-label">Buyer's Order No.<input name="buyer_order_number" value="{{ request.form.get('buyer_order_number', quotation.buyer_order_number if quotation else '') }}" placeholder="Optional order number"></label><label class="field-label">Dated<input name="buyer_order_date" type="date" value="{{ request.form.get('buyer_order_date', quotation.buyer_order_date.isoformat() if quotation and quotation.buyer_order_date else '') }}"></label></div><button class="primary-btn save-btn" type="submit"><i data-lucide="file-check-2"></i>{{ 'Update quotation' if quotation else 'Save quotation' }}</button>
 </form>
 {% endblock %}
 {% block scripts %}<script>
 const itemList=document.querySelector('.line-items'),addItem=document.getElementById('add-item'),taxMode=document.getElementById('tax-mode'),taxRateField=document.getElementById('tax-rate-field'),taxRate=document.getElementById('tax-rate'),hsnField=document.getElementById('hsn-field'),hsnSac=document.getElementById('hsn-sac'),customerGstin=document.querySelector('[name="customer_gstin"]'),customerGstinLabel=customerGstin?.closest('label'),taxModeButtons=document.querySelectorAll('[data-tax-mode]'),discountMode=document.getElementById('discount-mode'),discountValue=document.getElementById('discount-value'),discountLabel=document.getElementById('discount-label'),discountButtons=document.querySelectorAll('[data-discount-mode]');
-const savedItemHsns={{ request.form.getlist('hsn_sac[]')|tojson if request.form.getlist('hsn_sac[]') else existing_items|map(attribute='hsn_sac')|list|tojson }};
 document.querySelectorAll('.customer-document-fields [name="payment_terms"],.customer-document-fields [name="buyer_order_number"],.customer-document-fields [name="buyer_order_date"],.customer-document-fields [name="delivery_note"]').forEach(field=>field.removeAttribute('name'));
 const quotationDocumentFields=document.querySelector('.quotation-document-fields'),customerDetails=document.querySelector('.customer-details');if(quotationDocumentFields&&customerDetails){const waybillLabel=document.createElement('label');waybillLabel.className='field-label';waybillLabel.innerHTML=`Waybill No.<input name="delivery_note" value={{ request.form.get('delivery_note', quotation.delivery_note if quotation else '')|tojson }} placeholder="Optional waybill number">`;const deliveryTermsLabel=document.createElement('label');deliveryTermsLabel.className='field-label';deliveryTermsLabel.innerHTML=`Terms of Delivery<input name="delivery_terms" value={{ request.form.get('delivery_terms', quotation.delivery_terms if quotation else '')|tojson }} placeholder="e.g. Door delivery">`;quotationDocumentFields.insertBefore(waybillLabel,quotationDocumentFields.firstElementChild);quotationDocumentFields.append(deliveryTermsLabel);customerDetails.append(quotationDocumentFields)}
-function setupLineHsn(gst){const heading=itemList.querySelector('.line-heading');let header=heading.querySelector('.line-hsn');if(!header){header=document.createElement('span');header.className='line-hsn';header.textContent='HSN/SAC';heading.insertBefore(header,heading.children[1])}header.hidden=!gst;itemList.classList.toggle('is-gst',gst);itemList.querySelectorAll('.line-row').forEach((row,index)=>{let input=row.querySelector('[name="hsn_sac[]"]');if(!input){input=document.createElement('input');input.name='hsn_sac[]';input.className='line-hsn-input';input.maxLength=30;input.placeholder='HSN';input.value=savedItemHsns[index]||'';row.insertBefore(input,row.querySelector('[name="quantity[]"]'))}input.hidden=!gst;input.disabled=!gst})}
+function setupLineHsn(gst){const header=itemList.querySelector('.line-heading .line-hsn');if(header)header.hidden=!gst;itemList.classList.toggle('is-gst',gst);itemList.querySelectorAll('.line-row').forEach(row=>{const wrap=row.querySelector('.line-field-hsn'),input=row.querySelector('[name="hsn_sac[]"]');if(wrap)wrap.hidden=!gst;if(input){input.hidden=!gst;input.disabled=!gst}})}
 function setupQuantities(){itemList.querySelectorAll('[name="quantity[]"]').forEach(input=>{input.min='1';input.step='1';input.inputMode='numeric';if(input.value&&Number.isInteger(Number(input.value)))input.value=String(Number(input.value))})}
 const customerName=document.getElementById('customer-name'),customerSuggestions=document.getElementById('customer-suggestions');let customerSearchTimer;
 const indianStates={{ indian_states|tojson }};
@@ -273,15 +273,16 @@ function copySavedBilling(customer){billingCustomerFields.forEach(field=>{const 
 function fillCustomer(customer){selectedCustomerForBilling=customer;Object.entries(customer).forEach(([field,value])=>{if(billingCustomerFields.includes(field)&&!billingSameInput.checked)return;const input=document.querySelector(`[name="${field}"]`);if(input&&value!==null)input.value=value});syncState(billingState,billingCode,billingState);syncState(shippingState,shippingCode,shippingState);customerSuggestions.hidden=true;customerSuggestions.replaceChildren()}
 billingSameInput.addEventListener('change',()=>{if(billingSameInput.checked&&selectedCustomerForBilling)copySavedBilling(selectedCustomerForBilling)});
 function showCustomerSuggestions(customers){customerSuggestions.replaceChildren();customers.forEach(customer=>{const button=document.createElement('button');button.type='button';button.className='customer-suggestion';button.innerHTML=`<strong>${customer.name}</strong><small>${[customer.phone,customer.email,customer.customer_gstin].filter(Boolean).join(' · ')||'Saved customer'}</small>`;button.addEventListener('click',()=>fillCustomer(customer));customerSuggestions.append(button)});customerSuggestions.hidden=!customers.length}
-customerName.addEventListener('input',()=>{clearTimeout(customerSearchTimer);customerSearchTimer=setTimeout(async()=>{const query=customerName.value.trim();if(!query){showCustomerSuggestions([]);return}const response=await fetch(`{{ url_for('sales.customer_suggestions') }}?q=${encodeURIComponent(query)}`);if(response.ok)showCustomerSuggestions(await response.json())},180)});document.addEventListener('click',event=>{if(!event.target.closest('.customer-lookup'))customerSuggestions.hidden=true});
+customerName.addEventListener('input',()=>{clearTimeout(customerSearchTimer);customerSearchTimer=setTimeout(async()=>{const query=customerName.value.trim();if(!query){showCustomerSuggestions([]);return}const response=await fetch(`{{ url_for('sales.customer_suggestions') }}?q=${encodeURIComponent(query)}`);if(response.ok)showCustomerSuggestions(await response.json())},180)});
+document.addEventListener('click',event=>{if(!event.target.closest('.customer-lookup'))customerSuggestions.hidden=true;if(!event.target.closest('.line-field-desc'))document.querySelectorAll('.item-suggestions').forEach(menu=>menu.remove())});
 const money=value=>`₹${Math.max(0,value).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 function setTaxMode(mode){taxMode.value=mode;const gst=mode==='gst';taxRateField.hidden=!gst;taxRate.disabled=!gst;hsnField.hidden=!gst;hsnSac.disabled=!gst;if(customerGstin&&customerGstinLabel){customerGstinLabel.hidden=!gst;customerGstin.required=gst;customerGstin.disabled=!gst}setupLineHsn(gst);document.getElementById('gst-summary').hidden=!gst;taxModeButtons.forEach(button=>button.classList.toggle('active',button.dataset.taxMode===mode));recalculate()}
 function setDiscountMode(mode){discountMode.value=mode;discountLabel.textContent=mode==='percentage'?'Discount %':'Discount amount (₹)';discountButtons.forEach(button=>button.classList.toggle('active',button.dataset.discountMode===mode));recalculate()}
 function roundMoney(value){return Math.round((value+Number.EPSILON)*100)/100}
-function recalculate(){let gross=0;document.querySelectorAll('.line-row').forEach(row=>{const quantity=roundMoney(Number(row.querySelector('[name="quantity[]"]').value)||0),price=roundMoney(Number(row.querySelector('[name="unit_price[]"]').value)||0);gross+=roundMoney(quantity*price)});gross=roundMoney(gross);const value=Number(discountValue.value)||0;let discount=discountMode.value==='percentage'?roundMoney(gross*Math.min(value,100)/100):roundMoney(value);discount=roundMoney(Math.min(Math.max(discount,0),gross));const net=roundMoney(gross-discount),rate=taxMode.value==='gst'?(Number(taxRate.value)||0):0,tax=roundMoney(net*rate/100),total=roundMoney(net+tax);document.getElementById('gross-total').textContent=money(gross);document.getElementById('discount-total').textContent=`− ${money(discount)}`;document.getElementById('discount-summary-label').textContent=discountMode.value==='percentage'?`Discount (${value||0}%)`:'Discount';document.getElementById('net-total').textContent=money(net);document.getElementById('gst-summary-label').textContent=`GST (${rate}%)`;document.getElementById('gst-total').textContent=`+ ${money(tax)}`;document.getElementById('grand-total').textContent=money(total)}
+function recalculate(){let gross=0;document.querySelectorAll('.line-row').forEach((row,index)=>{const quantity=roundMoney(Number(row.querySelector('[name="quantity[]"]').value)||0),price=roundMoney(Number(row.querySelector('[name="unit_price[]"]').value)||0),lineTotal=roundMoney(quantity*price);gross+=lineTotal;const badge=row.querySelector('.line-item-badge'),amountEl=row.querySelector('.line-item-amount strong');if(badge)badge.textContent=`Item ${index+1}`;if(amountEl)amountEl.textContent=money(lineTotal)});gross=roundMoney(gross);const value=Number(discountValue.value)||0;let discount=discountMode.value==='percentage'?roundMoney(gross*Math.min(value,100)/100):roundMoney(value);discount=roundMoney(Math.min(Math.max(discount,0),gross));const net=roundMoney(gross-discount),rate=taxMode.value==='gst'?(Number(taxRate.value)||0):0,tax=roundMoney(net*rate/100),total=roundMoney(net+tax);document.getElementById('gross-total').textContent=money(gross);document.getElementById('discount-total').textContent=`− ${money(discount)}`;document.getElementById('discount-summary-label').textContent=discountMode.value==='percentage'?`Discount (${value||0}%)`:'Discount';document.getElementById('net-total').textContent=money(net);document.getElementById('gst-summary-label').textContent=`GST (${rate}%)`;document.getElementById('gst-total').textContent=`+ ${money(tax)}`;document.getElementById('grand-total').textContent=money(total)}
 function fillItem(row,item){row.querySelector('[name="description[]"]').value=item.description;row.querySelector('[name="unit[]"]').value=item.unit||'PCS';row.querySelector('[name="unit_price[]"]').value=item.unit_price||'';const hsn=row.querySelector('[name="hsn_sac[]"]');if(item.hsn_sac&&hsn)hsn.value=item.hsn_sac;row.querySelector('.item-suggestions')?.remove();recalculate()}
-function bindItemSuggestions(input){let timer;input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(async()=>{const query=input.value.trim(),row=input.closest('.line-row');row.querySelector('.item-suggestions')?.remove();if(!query)return;const response=await fetch(`{{ url_for('sales.item_suggestions') }}?q=${encodeURIComponent(query)}`);if(!response.ok)return;const items=await response.json();if(!items.length)return;const menu=document.createElement('div');menu.className='item-suggestions';items.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='item-suggestion';const name=document.createElement('strong');name.textContent=item.description;const details=document.createElement('small');details.textContent=[item.hsn_sac,item.unit,`₹${item.unit_price}`].filter(Boolean).join(' · ');button.append(name,details);button.addEventListener('click',()=>fillItem(row,item));menu.append(button)});row.append(menu)},180)})}
-function addQuotationItem(){const row=document.createElement('div');row.className='line-row';row.innerHTML='<input name="description[]" placeholder="Item or service"><input name="quantity[]" type="number" min="1" step="1" inputmode="numeric" placeholder="1"><select name="unit[]" aria-label="Unit"><option>PCS</option><option>NOS</option><option>SQFT</option><option>SQM</option><option>RFT</option><option>MTR</option><option>KG</option><option>TON</option><option>SET</option><option>JOB</option><option>LUMP SUM</option><option>BOX</option><option>ROLL</option><option>SHEET</option><option>LOT</option></select><input name="unit_price[]" type="number" min="0" step="0.01" placeholder="0.00"><button type="button" class="icon-button remove-item" aria-label="Remove item" onclick="removeQuotationItem(this)"><i data-lucide="x"></i></button>';itemList.insertBefore(row,addItem);setupLineHsn(taxMode.value==='gst');setupQuantities();bindItemSuggestions(row.querySelector('[name="description[]"]'));if(window.lucide){lucide.createIcons()}row.querySelector('input').focus();recalculate()}
-function removeQuotationItem(button){button.closest('.line-row').remove();recalculate()}
+function bindItemSuggestions(input){let timer;input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(async()=>{const query=input.value.trim(),row=input.closest('.line-row'),descWrap=input.closest('.line-field-desc')||row;row.querySelector('.item-suggestions')?.remove();if(!query)return;const response=await fetch(`{{ url_for('sales.item_suggestions') }}?q=${encodeURIComponent(query)}`);if(!response.ok)return;const items=await response.json();if(!items.length)return;const menu=document.createElement('div');menu.className='item-suggestions';items.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='item-suggestion';const name=document.createElement('strong');name.textContent=item.description;const details=document.createElement('small');details.textContent=[item.hsn_sac,item.unit,`₹${item.unit_price}`].filter(Boolean).join(' · ');button.append(name,details);button.addEventListener('click',()=>fillItem(row,item));menu.append(button)});descWrap.append(menu)},180)})}
+function addQuotationItem(){const nextNum=itemList.querySelectorAll('.line-row').length+1,row=document.createElement('div');row.className='line-row';row.innerHTML=`<div class="line-card-head"><span class="line-item-badge">Item ${nextNum}</span><span class="line-item-amount"><span>Total</span><strong>₹0.00</strong></span></div><div class="line-field line-field-desc"><span class="line-field-label">Item / service</span><input name="description[]" placeholder="Item or service"></div><div class="line-field line-field-hsn"><span class="line-field-label">HSN / SAC</span><input name="hsn_sac[]" class="line-hsn-input" maxlength="30" placeholder="Optional HSN"></div><div class="line-field line-field-qty"><span class="line-field-label">Qty</span><input name="quantity[]" type="number" min="1" step="1" inputmode="numeric" placeholder="1"></div><div class="line-field line-field-unit"><span class="line-field-label">Unit</span><select name="unit[]" aria-label="Unit"><option value="PCS">PCS</option><option value="NOS">NOS</option><option value="SQFT">SQFT</option><option value="SQM">SQM</option><option value="RFT">RFT</option><option value="MTR">MTR</option><option value="KG">KG</option><option value="TON">TON</option><option value="SET">SET</option><option value="JOB">JOB</option><option value="LUMP SUM">LUMP SUM</option><option value="BOX">BOX</option><option value="ROLL">ROLL</option><option value="SHEET">SHEET</option><option value="LOT">LOT</option></select></div><div class="line-field line-field-price"><span class="line-field-label">Unit price</span><div class="line-price-wrap"><span class="line-rupee" aria-hidden="true">₹</span><input name="unit_price[]" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div><button type="button" class="icon-button remove-item" aria-label="Remove item" onclick="removeQuotationItem(this)"><i data-lucide="x"></i></button>`;itemList.insertBefore(row,addItem);setupLineHsn(taxMode.value==='gst');setupQuantities();bindItemSuggestions(row.querySelector('[name="description[]"]'));if(window.lucide){lucide.createIcons()}row.querySelector('[name="description[]"]').focus();recalculate()}
+function removeQuotationItem(button){const rows=itemList.querySelectorAll('.line-row'),row=button.closest('.line-row');if(rows.length>1){row.remove()}else{row.querySelectorAll('input').forEach(inp=>{inp.value=''});const unit=row.querySelector('[name="unit[]"]');if(unit)unit.value='PCS';row.querySelector('[name="description[]"]')?.focus()}recalculate()}
 document.querySelectorAll('.line-row [name="description[]"]').forEach(bindItemSuggestions);setupQuantities();addItem.addEventListener('click',addQuotationItem);taxModeButtons.forEach(button=>button.addEventListener('click',()=>setTaxMode(button.dataset.taxMode)));discountButtons.forEach(button=>button.addEventListener('click',()=>setDiscountMode(button.dataset.discountMode)));document.querySelector('.quotation-form').addEventListener('input',recalculate);taxRate.addEventListener('change',recalculate);setDiscountMode(discountMode.value);setTaxMode(taxMode.value);
 </script>{% endblock %}
