@@ -611,6 +611,235 @@ textarea:focus {
   animation: globalSlideDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ==========================================================================
+   10. Comprehensive Mobile Viewport Containment & Responsive Polish
+   Ensures all headers, buttons, forms, KPIs, and sticky controls fit cleanly
+   within narrow phone viewports without horizontal overflow or dock overlap.
+   ========================================================================== */
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Leave generous bottom space so no card, button, or sticky bar is hidden behind the floating dock */
+  .app-shell {
+    width: 100% !important;
+    max-width: 100vw !important;
+    padding: 18px 14px 124px !important;
+    overflow-x: clip;
+  }
+
+  /* Keep top toast notifications clear of the fixed top-right theme toggle button */
+  .app-shell > .toast {
+    margin-right: 54px;
+    word-break: break-word;
+  }
+
+  /* Page headers: leave room for top-right theme button and wrap cleanly */
+  .page-header {
+    padding-right: 52px !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+  .page-header > .header-icon,
+  .page-header > .credit-sales-page-link {
+    margin-right: 0 !important;
+  }
+  .page-header h1 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  /* Fix Labour Accounts Header (/labour/<id>/accounts):
+     Row 1 = Back button + Employee Avatar & Name (full width)
+     Row 2 = History + Add Expense buttons side-by-side inside viewport */
+  .professional-accounts-page .accounts-page-header {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    grid-template-areas:
+      "back identity"
+      "actions actions" !important;
+    align-items: center !important;
+    gap: 12px 10px !important;
+    padding-right: 0 !important;
+    min-height: 0 !important;
+  }
+  .professional-accounts-page .accounts-page-header > .back {
+    grid-area: back !important;
+  }
+  .professional-accounts-page .accounts-page-header > .account-identity {
+    grid-area: identity !important;
+    padding-right: 50px !important;
+    min-width: 0 !important;
+  }
+  .professional-accounts-page .accounts-page-header .account-person-mark {
+    flex-shrink: 0 !important;
+  }
+  .professional-accounts-page .accounts-page-header .account-identity h1 {
+    font-size: 21px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+  .professional-accounts-page .accounts-page-header .account-identity-meta {
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+  .professional-accounts-page .accounts-page-header > .account-page-actions {
+    grid-area: actions !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .professional-accounts-page .accounts-page-header .account-history-link,
+  .professional-accounts-page .accounts-page-header .account-page-actions .primary-btn,
+  .professional-accounts-page .accounts-page-header .account-page-actions .secondary-btn {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    min-height: 42px !important;
+    justify-content: center !important;
+  }
+
+  /* Fix stacked KPI cards border radius when stacked into 1 column on mobile */
+  .accounts-kpis {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .accounts-kpis > div,
+  .accounts-kpis > div:first-child,
+  .accounts-kpis > div:last-child {
+    border-radius: 17px !important;
+    border-left: 1px solid var(--neon-violet) !important;
+    min-height: auto !important;
+    padding: 15px 16px !important;
+  }
+
+  /* Keep Sticky Save bars above the floating bottom navigation dock */
+  .sticky-save {
+    bottom: 94px !important;
+    z-index: 15 !important;
+  }
+
+  /* Dashboard topbar mobile fit */
+  .topbar {
+    gap: 10px !important;
+  }
+  .company-home-brand img {
+    width: 96px !important;
+    height: 48px !important;
+  }
+  .company-home-brand strong.sani-animated-title {
+    font-size: 18px !important;
+  }
+
+  /* Expense & Filter cards mobile stacking */
+  .filter-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  .filter-card > div {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .filter-card input,
+  .filter-card select,
+  .filter-card button {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Settings language card & company hero on mobile */
+  .company-hero {
+    flex-wrap: wrap !important;
+    padding: 16px !important;
+  }
+  .language-setting-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 14px 16px !important;
+  }
+  .language-setting-form,
+  .language-setting-form select {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Attendance Entry rows: clean 2-row card layout on narrow phones so dropdowns never clip */
+  .attendance-heading {
+    display: none !important;
+  }
+  .attendance-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+  .attendance-row > div:first-child {
+    grid-column: 1 / -1 !important;
+  }
+  .attendance-row > b.attendance-rate {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line);
+    text-align: left !important;
+  }
+  .attendance-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .range-picker {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .range-picker .secondary-btn {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+
+  /* Compact bottom nav dock on small phones so all 6 items fit comfortably */
+  .bottom-nav {
+    bottom: 8px !important;
+    width: calc(100% - 16px) !important;
+    height: 70px !important;
+    padding: 4px 6px !important;
+    border-radius: 20px !important;
+  }
+  .bottom-nav > a:not(.nav-add),
+  .bottom-nav > form > button,
+  .bottom-nav > .notifications > summary {
+    margin: 2px 1px !important;
+    padding: 4px 2px !important;
+    font-size: 10px !important;
+    border-radius: 13px !important;
+  }
+  .bottom-nav .nav-add {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .bottom-nav .nav-add i,
+  .bottom-nav .nav-add svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* Disable 3D tilt hover offset on touch screens so cards stay strictly inside viewport */
+  .fx-tilt-card,
+  .fx-tilt-card:hover {
+    transform: none !important;
+  }
+}
+
 /* 9. Print & Reduced Motion Safety */
 @media print {
   .global-ambient,

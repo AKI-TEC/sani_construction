@@ -8,7 +8,9 @@
     inset: 0;
     z-index: 1;
     min-height: 100dvh;
-    padding: 20px;
+    padding: 72px 16px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   /* Decorative orbs must not become grid items; otherwise they push the card downward. */
@@ -19,17 +21,46 @@
 
   .app-shell>.toast {
     position: fixed;
-    z-index: 2;
-    top: 24px;
-    left: 50%;
-    width: min(calc(100% - 40px), 780px);
-    margin: 0;
-    transform: translateX(-50%);
+    z-index: 25;
+    top: 16px;
+    left: 16px;
+    right: 66px;
+    width: auto;
+    max-width: 780px;
+    margin: 0 auto;
+    transform: none;
   }
 
   @media (min-width:900px) {
+    .login-page {
+      padding: 24px;
+    }
     .app-shell>.toast {
+      top: 24px;
+      left: 50%;
+      right: auto;
       width: min(calc(100% - 72px), 1180px);
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .login-card {
+      width: 100% !important;
+      padding: 24px 18px !important;
+      border-radius: 22px !important;
+    }
+    .login-brand {
+      gap: 11px;
+      min-height: 60px;
+    }
+    .login-brand img {
+      width: 96px !important;
+      height: 52px !important;
+      flex-shrink: 0;
+    }
+    .login-brand strong {
+      font-size: 16px !important;
     }
   }
 

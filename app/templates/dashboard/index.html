@@ -296,11 +296,44 @@
   .module b svg { width:14px; height:14px; transition:transform .25s ease; }
   .module:hover b svg { transform:translate(2px,-2px); }
 
-  @media (max-width:899px){
-    .topbar{position:relative;flex-wrap:wrap;align-items:flex-end}
-    .topbar .avatar{margin:0 auto!important;align-self:flex-end}
+  .dash-greeting-row {
+    display: flex;
+    align-items: center;
   }
-  @media (min-width:900px){.topbar{padding-right:530px;margin-bottom:16px}.company-home-brand{margin-bottom:13px}.hero-card{min-height:108px}.module-section{margin-top:20px}.module-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.module{min-height:132px;padding:16px;border-radius:19px}.module>i,.module>svg{width:38px;height:38px;padding:9px}.module strong{margin-top:10px;font-size:14px}.module small{font-size:11px}.module.active b{margin-top:9px}.section-head{margin-bottom:10px}}
+
+  @media (max-width:899px){
+    .topbar {
+      position: relative;
+      display: block !important;
+      padding-right: 0 !important;
+      margin-bottom: 14px !important;
+    }
+    .company-home-brand {
+      padding-right: 48px;
+      margin-bottom: 12px;
+    }
+    .dash-greeting-row {
+      position: relative;
+      min-height: 50px;
+      justify-content: flex-start;
+    }
+    .dash-greeting-row .avatar {
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      margin: 0 !important;
+    }
+    .dash-greeting-row .avatar:hover {
+      transform: translate(-50%, calc(-50% - 2px)) scale(1.06) !important;
+    }
+  }
+  @media (min-width:900px){
+    .topbar{padding-right:530px;margin-bottom:16px}
+    .dash-greeting-row{width:100%;justify-content:space-between}
+    .topbar > div:first-child{width:100%}
+    .company-home-brand{margin-bottom:13px}.hero-card{min-height:108px}.module-section{margin-top:20px}.module-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.module{min-height:132px;padding:16px;border-radius:19px}.module>i,.module>svg{width:38px;height:38px;padding:9px}.module strong{margin-top:10px;font-size:14px}.module small{font-size:11px}.module.active b{margin-top:9px}.section-head{margin-bottom:10px}
+  }
   @media (min-width:1200px){.module-grid{gap:14px}.module{min-height:138px;padding:17px}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -311,7 +344,7 @@
   <div class="amb-orb amb-3"></div>
 </div>
 
-<header class="topbar"><div><div class="company-home-brand"><img src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}" alt="{{ company.name if company else 'Sani Construction' }} logo"><div><small>YOUR WORKSPACE</small><strong class="sani-animated-title" data-brand-wave="{{ company.name if company else 'Sani Construction' }}">{{ company.name if company else 'Sani Construction' }}</strong></div></div><p class="eyebrow">GOOD TO SEE YOU</p><h1>{{ current_user.username }}</h1></div><div class="avatar">{% if current_user.avatar_path %}<img src="{{ url_for('static', filename=current_user.avatar_path) }}" alt="{{ current_user.username }} profile photo">{% else %}{{ current_user.username[0]|upper }}{% endif %}</div></header>
+<header class="topbar"><div><div class="company-home-brand"><img src="{{ url_for('static', filename=company.logo_path if company and company.logo_path else 'uploads/company_sc_Logo.png') }}" alt="{{ company.name if company else 'Sani Construction' }} logo"><div><small>YOUR WORKSPACE</small><strong class="sani-animated-title" data-brand-wave="{{ company.name if company else 'Sani Construction' }}">{{ company.name if company else 'Sani Construction' }}</strong></div></div><div class="dash-greeting-row"><div><p class="eyebrow">GOOD TO SEE YOU</p><h1>{{ current_user.username }}</h1></div><div class="avatar">{% if current_user.avatar_path %}<img src="{{ url_for('static', filename=current_user.avatar_path) }}" alt="{{ current_user.username }} profile photo">{% else %}{{ current_user.username[0]|upper }}{% endif %}</div></div></div></header>
 <section class="hero-card"><div><p class="hero-brand-pill"><span>{{ company.name if company else 'Sani Construction' }} · every rupee, clear</span></p><h2>What would you like<br>to manage today?</h2></div><i data-lucide="sparkles"></i></section>
 <section class="module-section"><div class="section-head"><h2>Your workspace</h2><span>9 modules</span></div><div class="module-grid"><a class="module active" href="{{ url_for('expenses.new') }}"><i data-lucide="wallet-cards"></i><div><strong>Expense</strong><small>Log a transaction</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('labour.index') }}"><i data-lucide="hard-hat"></i><div><strong>Labour</strong><small>Manage your team</small></div><b>Explore <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('attendance.index') }}"><i data-lucide="calendar-check"></i><div><strong>Attendance</strong><small>Record work time</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('sales.index') }}"><i data-lucide="chart-no-axes-combined"></i><div><strong>Sales</strong><small>Quotes and invoices</small></div><b>Manage <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('purchases.index') }}"><i data-lucide="shopping-cart"></i><div><strong>Purchase</strong><small>Supplier bills and GST input</small></div><b>Track <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('gst.index') }}"><i data-lucide="receipt-indian-rupee"></i><div><strong>GST</strong><small>Returns, ledgers, exports</small></div><b>View <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('projects.index') }}"><i data-lucide="folder-kanban"></i><div><strong>Projects</strong><small>Project delivery</small></div><b>Open <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('accounting.index') }}"><i data-lucide="landmark"></i><div><strong>Accounting</strong><small>Financial control centre</small></div><b>Review <i data-lucide="arrow-up-right"></i></b></a><a class="module" href="{{ url_for('settings.index') }}"><i data-lucide="settings-2"></i><div><strong>Settings</strong><small>Company configuration</small></div><b>Configure <i data-lucide="arrow-up-right"></i></b></a></div></section>
 

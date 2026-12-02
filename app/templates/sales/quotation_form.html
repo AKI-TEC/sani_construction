@@ -173,17 +173,64 @@
   /* Every quotation control remains within the viewport on phones. */
   @media (max-width: 768px) {
     .quotation-form,
-    .quotation-form * { min-width: 0; }
-    .quotation-form { width: 100%; overflow: hidden; }
+    .quotation-form * { min-width: 0; box-sizing: border-box; }
+    .quotation-form {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      width: 100% !important;
+      padding: 8px !important;
+      gap: 14px !important;
+      overflow: hidden;
+    }
+    .quotation-form > * {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
     .quotation-form .sales-form-section,
     .quotation-form .customer-details,
-    .quotation-form .customer-document-fields { grid-template-columns: minmax(0, 1fr) !important; }
+    .quotation-form .customer-document-fields,
+    .quotation-form .quotation-document-fields {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      padding: 15px 14px !important;
+    }
+    .quotation-form .customer-document-fields {
+      display: contents !important;
+    }
+    .quotation-form .quotation-document-fields {
+      padding: 0 !important;
+    }
     .quotation-form input,
     .quotation-form select,
-    .quotation-form textarea { width: 100%; max-width: 100%; font-size: 16px; }
+    .quotation-form textarea { width: 100%; max-width: 100%; font-size: 15px; }
     .quotation-form .customer-document-fields label:has(textarea) { grid-column: auto; }
     .quotation-form .customer-suggestions,
     .quotation-form .item-suggestions { max-width: calc(100vw - 40px); }
+    .line-items .pricing-panel {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
+      padding: 14px !important;
+      width: 100% !important;
+    }
+    .line-items .pricing-panel > * {
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .discount-choice, .tax-choice {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    .discount-mode-button, .tax-mode-button {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding: 0 8px !important;
+      font-size: 12px !important;
+    }
   }
 
   /* Avoid tiny four-column item inputs on very narrow phones. */
